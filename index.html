@@ -147,6 +147,37 @@ details.acc .b{padding:0 16px 16px}
 .table td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--az);border-radius:50%;animation:sp 0.8s linear infinite;margin:40vh auto 0}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+.ic{color:var(--az2)} .ic.g{color:var(--vd)} .ic.d{color:var(--dor)} .ic.r{color:#FF7A7E}
+.ic svg,.i svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.i{display:inline-flex;vertical-align:-5px}
+.i.s svg{width:17px;height:17px}
+.btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.list-btn .ch svg{width:18px;height:18px;stroke:var(--tx3);fill:none;stroke-width:2}
+.pill svg,.lock svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0}
+.rc .im{aspect-ratio:4/3;background:var(--card2) center/cover no-repeat}
+.rc .tx{padding:10px 11px 12px}
+.rc .tx b{display:block;font-size:14px;line-height:1.25}
+.rc .tx span{font-size:12px;color:var(--tx3)}
+.rc.lk .im{filter:blur(3px) brightness(.55)}
+.rc.lk:after{content:"";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(11,15,28,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8C27A' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/16px no-repeat}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .rc{flex:none;width:150px}
+.hero{height:210px;border-radius:20px;background:var(--card2) center/cover no-repeat;margin-bottom:16px;position:relative;overflow:hidden}
+.hero.sm{height:150px}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(11,15,28,.92));display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.unlock{background:linear-gradient(145deg,#2B2618 0%,#161D33 80%);border:1px solid #4A3F25;border-radius:18px;padding:16px;margin:12px 0}
+.unlock .pr{font-size:26px;font-weight:900;color:var(--dor)}
+.btn.gold{background:var(--dor);color:#1A1406}
+ul.ok{list-style:none;padding:0;margin:10px 0}
+ul.ok li{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;font-size:14.5px}
+ul.ok li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--vds) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233DD68C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:8px 0}
+.seg button{flex:1;padding:9px 4px;border-radius:9px;font-size:13px;font-weight:700;color:var(--tx2)}
+.seg button.on{background:var(--az);color:#fff}
 </style>
 </head>
 <body>
@@ -157,7 +188,7 @@ details.acc .b{padding:0 16px 16px}
 const CFG = {
   supabaseUrl: "https://bzdiaskhvebakqlfjvmk.supabase.co",
   supabaseKey: "sb_publishable_UfSrUzWX-j_ym0WxbhMFlA_gCCGWfnB",
-  whatsapp: "5492212209068",
+  whatsapp: "5492212209068", // solo se muestra a miembros Plan Pro
   marca: "Método Firme",
   doctor: "Dr. Ramírez"
 };
@@ -171,25 +202,68 @@ const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.get
 const addDias = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 const diffDias = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
 const toast = t => { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); };
-const waLink = txt => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt || "Hola! Soy miembro de Método Firme y tengo una consulta:")}`;
+const waLink = txt => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt || "Hola! Soy miembro del Plan Pro de Método Firme y tengo una consulta:")}`;
+const safeUrl = u => /^https:\/\//.test(String(u || "")) ? String(u) : "#";
+
+/* ===== Íconos (trazos SVG) ===== */
 const IC = {
   hoy: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   ent: '<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
   com: '<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 0-3 2.5-3 6s1 4 3 4v8"/>',
   pro: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  mas: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
+  mas: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  play: '<path d="M7 4v16l13-8z"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
+  flame: '<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-9-1 2-2 3-4 3 0-2-1-4-3-6 0 4-4 6-4 12 0 4 3 7 8 7z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  cup: '<path d="M6 8h12l-1.5 13h-9z"/><path d="M5 8h14M12 8l2-5h3"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
+  book: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  trend: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  crown: '<path d="M3 7l4 5 5-7 5 7 4-5-2 12H5z"/>',
+  cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',
+  chef: '<path d="M6 14a4 4 0 0 1-1-7.9A5 5 0 0 1 14.5 4 4 4 0 1 1 18 14v6H6z"/><path d="M6 17h12"/>',
+  run: '<circle cx="14" cy="4" r="2"/><path d="M5 20l4-5 3 2 1-6 4 3M8 9l4-2 3 1"/>',
+  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/>',
+  leaf: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  back: '<path d="M15 6l-6 6 6 6"/>',
+  star: '<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'
 };
 const svg = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+const ic = (n, cl = "") => `<div class="ic ${cl}">${svg(IC[n])}</div>`;
+const i = (n, cl = "") => `<span class="i ${cl}">${svg(IC[n])}</span>`;
+const chev = `<span class="ch">${svg(IC.chev)}</span>`;
 
-/* ===== Datos (Supabase, o demo local con ?demo y contenido.json al lado) ===== */
+/* ===== Datos (Supabase, o demo local con ?demo y los .json al lado) ===== */
 const DEMO = new URLSearchParams(location.search).has("demo");
 let sb = null;
-const S = { user: null, perfil: null, C: null, reg: {}, tests: [], admin: false, tab: "hoy", stack: [] };
+const S = { user: null, perfil: null, C: null, R: null, P: null, extras: [], reg: {}, tests: [], admin: false, tab: "hoy", stack: [], verComo: null };
 
 const API = {
   async init() {
     if (DEMO) {
       S.C = await (await fetch("contenido.json")).json();
+      S.R = await (await fetch("recetario.json")).json().catch(() => null);
+      S.P = await (await fetch("pro.json")).json().catch(() => null);
       const u = JSON.parse(localStorage.getItem("mf_demo_user") || "null");
       if (u) { S.user = u; await API.cargar(); }
       return;
@@ -220,18 +294,22 @@ const API = {
       S.perfil = JSON.parse(localStorage.getItem("mf_demo_perfil") || "null");
       S.reg = JSON.parse(localStorage.getItem("mf_demo_reg") || "{}");
       S.tests = JSON.parse(localStorage.getItem("mf_demo_tests") || "[]");
-      S.admin = true; return;
+      S.admin = true; S.verComo = localStorage.getItem("mf_ver") || "base"; return;
     }
-    const [c, p, r, t, a] = await Promise.all([
-      sb.from("mf_contenido").select("data").eq("clave", "app").maybeSingle(),
+    const [c, p, r, t, a, m] = await Promise.all([
+      sb.from("mf_contenido").select("clave,data").in("clave", ["app", "recetario", "pro"]),
       sb.from("mf_perfiles").select("*").eq("user_id", S.user.id).maybeSingle(),
-      sb.from("mf_registros").select("*").eq("user_id", S.user.id).gte("fecha", addDias(hoyISO(), -120)),
+      sb.from("mf_registros").select("*").eq("user_id", S.user.id).gte("fecha", addDias(hoyISO(), -200)),
       sb.from("mf_tests").select("*").eq("user_id", S.user.id).order("creado_en"),
-      sb.rpc("mf_es_admin")
+      sb.rpc("mf_es_admin"),
+      sb.from("mf_miembros").select("extras").eq("email", (S.user.email || "").toLowerCase()).maybeSingle()
     ]);
-    if (!c.data) { S.sinAcceso = true; return; }
+    const rows = {}; (c.data || []).forEach(x => rows[x.clave] = x.data);
+    if (!rows.app) { S.sinAcceso = true; return; }
     S.sinAcceso = false;
-    S.C = c.data.data; S.perfil = p.data || null; S.admin = !!a.data;
+    S.C = rows.app; S.R = rows.recetario || null; S.P = rows.pro || null;
+    S.perfil = p.data || null; S.admin = !!a.data; S.extras = m.data?.extras || [];
+    if (S.admin) S.verComo = localStorage.getItem("mf_ver") || "pro";
     S.reg = {}; (r.data || []).forEach(x => S.reg[x.fecha] = x);
     S.tests = t.data || [];
   },
@@ -255,11 +333,21 @@ const API = {
   }
 };
 
+/* ===== Accesos: base, recetario, pro (pro incluye recetario) ===== */
+function tiene(sku) {
+  if (S.verComo) { if (S.verComo === "pro") return true; return S.verComo === sku; }
+  const x = S.extras || [];
+  return x.includes("pro") || x.includes(sku);
+}
+const okRec = () => tiene("recetario") && !!S.R;
+const okPro = () => tiene("pro") && !!S.P;
+
 /* ===== Lógica del plan ===== */
+const todosNiveles = () => [...S.C.niveles, ...(okPro() ? S.P.niveles : [])];
 const diaPlan = () => S.perfil ? Math.max(1, diffDias(S.perfil.inicio, hoyISO()) + 1) : 1;
 const diaCiclo = () => Math.min(28, diaPlan());
 const semana = () => Math.min(4, Math.ceil(diaCiclo() / 7));
-const nivel = () => S.C.niveles.find(n => n.id === (S.perfil?.nivel || 1));
+const nivel = () => todosNiveles().find(n => n.id === (S.perfil?.nivel || 1)) || S.C.niveles[S.C.niveles.length - 1];
 const cfgSemana = () => nivel().semanas[semana() - 1];
 const fechaDeDia = d => addDias(S.perfil.inicio, d - 1);
 const racha = () => { let n = 0, f = hoyISO(); if (!S.reg[f]?.sesion) f = addDias(f, -1); while (S.reg[f]?.sesion) { n++; f = addDias(f, -1); } return n; };
@@ -297,6 +385,7 @@ const durSesion = cfg => Math.round(armarSesion(cfg).reduce((a, p) => a + p.seg,
 
 /* ===== Render ===== */
 const root = $("#root");
+const marca = (sub = "Salud Masculina", nom = CFG.doctor + ":") => `<div class="brand"><div class="dr">Dr.</div><div><b>${nom}</b><span>${sub}</span></div></div>`;
 function render() {
   if (!S.user) return renderLogin();
   if (S.sinAcceso) return renderSinAcceso();
@@ -314,7 +403,7 @@ function bind(el) {
     const k = b.dataset.mark, f = b.dataset.fecha || hoyISO();
     const val = !(S.reg[f]?.[k]);
     await API.marcar(f, { [k]: val });
-    if (val) { vib(30); toast(["¡Bien ahí!", "Sumado ✔", "Así se construye"][Math.floor(Math.random() * 3)]); }
+    if (val) { vib(30); toast(["¡Bien ahí!", "Sumado", "Así se construye"][Math.floor(Math.random() * 3)]); }
     refrescar();
   });
 }
@@ -323,13 +412,13 @@ function refrescar() { if (S.stack.length) pintarScr(); else render(); }
 /* --- Login --- */
 function renderLogin(modo = "login", msg = "") {
   root.innerHTML = `<div class="app" style="padding:0"><div class="login"><div class="glow"></div>
-    <div class="brand" style="margin-bottom:34px"><div class="dr">Dr.</div><div><b>${CFG.doctor}:</b><span>Salud Masculina</span></div></div>
-    <span class="badge-premium">🔒 Área privada de miembros</span>
+    <div style="margin-bottom:34px">${marca()}</div>
+    <span class="badge-premium">${i("lock")} Área privada de miembros</span>
     <h1 style="margin-top:14px">${modo === "login" ? "Tu plan Método Firme" : "Activá tu acceso"}</h1>
     <p class="mut">${modo === "login" ? "Ingresá con el mail con el que compraste." : "Usá el mail de tu compra y el número de pedido que te llegó en la confirmación. Elegí tu contraseña y listo. Sirve también si te olvidaste la contraseña."}</p>
     <form id="f" style="margin-top:18px">
       <div class="field"><label>Mail</label><input name="email" type="email" autocomplete="email" required placeholder="tumail@ejemplo.com"></div>
-      ${modo === "acceso" ? `<div class="field"><label>Número de pedido</label><input name="pedido" required placeholder="Ej: 1024"></div>` : ""}
+      ${modo === "acceso" ? `<div class="field"><label>Número de pedido</label><input name="pedido" required placeholder="Está en el mail de tu compra"></div>` : ""}
       <div class="field"><label>${modo === "acceso" ? "Creá tu contraseña" : "Contraseña"}</label><input name="password" type="password" minlength="${modo === "acceso" ? 8 : 1}" autocomplete="${modo === "acceso" ? "new-password" : "current-password"}" required placeholder="${modo === "acceso" ? "Mínimo 8 caracteres" : "••••••••"}"></div>
       <div class="err" id="er">${esc(msg)}</div>
       <button class="btn" id="go">${modo === "login" ? "Ingresar" : "Activar y entrar"}</button>
@@ -339,7 +428,6 @@ function renderLogin(modo = "login", msg = "") {
         ? `<button class="linkbtn" id="sw">¿Primera vez o te olvidaste la contraseña? <b>Activá tu acceso</b></button>`
         : `<button class="linkbtn" id="sw">Ya tengo contraseña, <b>ingresar</b></button>`}
     </div>
-    <a class="btn ghost" style="margin-top:22px;text-decoration:none" href="${waLink("Hola! Compré Método Firme y necesito ayuda para entrar a la app.")}" target="_blank" rel="noopener">💬 ¿Problemas para entrar? Escribinos</a>
   </div></div>`;
   $("#sw").onclick = () => renderLogin(modo === "login" ? "acceso" : "login");
   $("#f").onsubmit = async e => {
@@ -354,10 +442,9 @@ function renderLogin(modo = "login", msg = "") {
   };
 }
 function renderSinAcceso() {
-  root.innerHTML = `<div class="app"><div class="login"><div class="brand" style="margin-bottom:30px"><div class="dr">Dr.</div><div><b>${CFG.doctor}:</b><span>Salud Masculina</span></div></div>
-  <h1>Tu acceso no está activo</h1><p class="mut">La cuenta ${esc(S.user.email)} no tiene una compra activa de Método Firme. Si compraste con otro mail, ingresá con ese. Si creés que es un error, escribinos.</p>
-  <a class="btn wa" style="text-decoration:none;margin-top:16px" href="${waLink("Hola! Compré Método Firme y la app me dice que mi acceso no está activo. Mi mail es " + S.user.email)}" target="_blank" rel="noopener">Hablar por WhatsApp</a>
-  <button class="btn ghost" style="margin-top:10px" id="out">Salir</button></div></div>`;
+  root.innerHTML = `<div class="app"><div class="login"><div style="margin-bottom:30px">${marca()}</div>
+  <h1>Tu acceso no está activo</h1><p class="mut">La cuenta ${esc(S.user.email)} no tiene una compra activa de Método Firme. Si compraste con otro mail, salí e ingresá con ese.</p>
+  <button class="btn ghost" style="margin-top:16px" id="out">Salir</button></div></div>`;
   $("#out").onclick = API.logout;
 }
 
@@ -366,7 +453,7 @@ function renderOnboarding(paso = 0, data = { resp: [] }) {
   const T = S.C.test_nivel;
   if (paso === 0) {
     root.innerHTML = `<div class="app"><div class="login">
-      <span class="badge-premium">✦ Bienvenido</span>
+      <span class="badge-premium">${i("star")} Bienvenido</span>
       <h1 style="margin-top:14px">Armemos tu plan</h1>
       <p class="mut">4 preguntas rápidas para saber desde qué nivel arrancás. Lo podés cambiar cuando quieras.</p>
       <div class="field" style="margin-top:18px"><label>¿Cómo te llamamos?</label><input id="nom" placeholder="Tu nombre" value="${esc(S.user.user_metadata?.nombre || "")}"></div>
@@ -379,20 +466,20 @@ function renderOnboarding(paso = 0, data = { resp: [] }) {
     root.innerHTML = `<div class="app"><div class="login">
       <div class="pbar" style="margin-bottom:26px"><i style="width:${(paso / T.length) * 100}%"></i></div>
       <div class="tag">Pregunta ${paso} de ${T.length}</div><h2 style="margin-bottom:18px">${esc(q.q)}</h2>
-      ${q.ops.map((o, i) => `<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("")}</div></div>`;
+      ${q.ops.map((o, k) => `<button class="opt" data-i="${k}">${esc(o[0])}</button>`).join("")}</div></div>`;
     root.querySelectorAll(".opt").forEach(b => b.onclick = () => { data.resp[paso - 1] = q.ops[b.dataset.i][1]; renderOnboarding(paso + 1, data); });
     return;
   }
   const pts = data.resp.reduce((a, b) => a + b, 0);
-  const niv = pts <= 2 ? 1 : pts <= 5 ? 2 : 3;
-  const N = S.C.niveles.find(n => n.id === niv);
+  const niv = Math.min(pts <= 3 ? 1 : 2, Math.max(...todosNiveles().map(n => n.id)));
+  const N = todosNiveles().find(n => n.id === niv);
   root.innerHTML = `<div class="app"><div class="login">
-    <span class="badge-premium">✦ Tu plan está listo</span>
+    <span class="badge-premium">${i("check")} Tu plan está listo</span>
     <h1 style="margin-top:14px">${esc(data.nombre)}, arrancás en el nivel ${N.id}: ${esc(N.nombre)}</h1>
     <p class="mut">${esc(N.sub)}. ${esc(N.para)}</p>
-    <div class="card hi" style="margin-top:12px"><div class="row"><div class="ic">⏱</div><div><b>${durSesion(N.semanas[0])} minutos por día</b><div class="mut sm">Sesión guiada con contador, voz y vibración</div></div></div>
-    <div class="hr"></div><div class="row"><div class="ic g">📅</div><div><b>28 días</b><div class="mut sm">Sube la dificultad cada semana</div></div></div>
-    <div class="hr"></div><div class="row"><div class="ic d">🥗</div><div><b>Alimentación, batidos y desafíos</b><div class="mut sm">Todo en un solo lugar</div></div></div></div>
+    <div class="card hi" style="margin-top:12px"><div class="row">${ic("clock")}<div><b>${durSesion(N.semanas[0])} minutos por día</b><div class="mut sm">Sesión guiada con contador, voz y vibración</div></div></div>
+    <div class="hr"></div><div class="row">${ic("cal", "g")}<div><b>28 días</b><div class="mut sm">Sube la dificultad cada semana</div></div></div>
+    <div class="hr"></div><div class="row">${ic("leaf", "d")}<div><b>Alimentación, recetas y batidos</b><div class="mut sm">Todo en un solo lugar</div></div></div></div>
     <button class="btn" id="go" style="margin-top:10px">Empezar el día 1</button></div></div>`;
   $("#go").onclick = async () => { await API.guardarPerfil({ nombre: data.nombre, nivel: niv, inicio: hoyISO(), ciclo: 1, sonido: true, voz: true, vibracion: true }); S.tab = "hoy"; render(); };
 }
@@ -403,171 +490,169 @@ function vHoy() {
   const des = S.C.desafios[d - 1];
   const hechos = ["sesion", "desafio", "cardio"].filter(k => r[k]).length;
   const pct = hechos / 3, C = 2 * Math.PI * 52;
-  const secreto = S.C.secretos[(diaPlan() - 1) % S.C.secretos.length];
   const bi = (diaPlan() - 1) % S.C.batidos.length, batido = S.C.batidos[bi];
   const terminado = diaPlan() > 28;
   const h = new Date().getHours(), saludo = h < 12 ? "Buen día" : h < 20 ? "Buenas tardes" : "Buenas noches";
   return `
-  <div class="top"><div class="brand"><div class="dr">Dr.</div><div><b>${CFG.marca}</b><span>${CFG.doctor}</span></div></div>
+  <div class="top">${marca(CFG.doctor, CFG.marca)}
     <button class="av" data-go="perfil">${esc((S.perfil.nombre || "?")[0].toUpperCase())}</button></div>
   <p class="mut" style="margin:0">${saludo}, ${esc(S.perfil.nombre)}</p>
-  <h1>${terminado ? "Completaste los 28 días 🏆" : `Día ${d} de 28`}</h1>
+  <h1>${terminado ? "Completaste los 28 días" : `Día ${d} de 28`}</h1>
   <p class="mut sm" style="margin-bottom:16px">Nivel ${N.id} · ${esc(N.nombre)} · Semana ${semana()}</p>
-  ${terminado ? `<div class="card gold"><h3>Ciclo completado</h3><p class="mut sm">Hacé el test final en Progreso y arrancá un nuevo ciclo, idealmente un nivel más arriba. Lo que construiste se mantiene entrenando.</p><button class="btn" data-go="nuevociclo">Empezar nuevo ciclo</button></div>` : ""}
+  ${terminado ? `<div class="card gold"><h3>Ciclo completado</h3><p class="mut sm">Hacé el test en Progreso y arrancá un nuevo ciclo, idealmente un nivel más arriba. Lo que construiste se mantiene entrenando.</p><button class="btn" data-go="nuevociclo">Empezar nuevo ciclo</button></div>` : ""}
   <div class="card hi"><div class="row">
     <div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="52" stroke="#263055" stroke-width="10" fill="none"/>
       <circle cx="59" cy="59" r="52" stroke="${pct === 1 ? "#3DD68C" : "#7C93F0"}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" style="transition:stroke-dashoffset .6s"/></svg>
       <div class="c"><b>${hechos}/3</b><span>Hoy</span></div></div>
-    <div class="grow"><div class="row" style="gap:8px;margin-bottom:6px"><span class="pill d">🔥 ${racha()} ${racha() === 1 ? "día" : "días"} seguidos</span></div>
+    <div class="grow"><div class="row" style="gap:8px;margin-bottom:6px"><span class="pill d">${svg(IC.flame)} ${racha()} ${racha() === 1 ? "día" : "días"} seguidos</span></div>
       <p class="sm mut" style="margin:0">${pct === 1 ? "Día completo. Así se construye la firmeza." : "Completá las 3 tareas de hoy para sumar a tu racha."}</p></div>
   </div></div>
 
   <div class="sec"><h2>Tus tareas de hoy</h2></div>
   <button class="list-btn" data-go="player">
-    <div class="ic">${r.sesion ? "✅" : "▶️"}</div>
-    <div class="grow"><b>Sesión guiada</b><div class="mut sm">${durSesion(cfg)} min · ${cfg.series} series · Nivel ${N.id}</div></div>
+    ${ic(r.sesion ? "check" : "play", r.sesion ? "g" : "")}
+    <div class="grow"><b>Sesión guiada</b><div class="mut sm">${durSesion(cfg)} min · ${cfg.series} series</div></div>
     <span class="pill ${r.sesion ? "g" : ""}">${r.sesion ? "Hecha" : "Empezar"}</span></button>
   <button class="chk ${r.desafio ? "on" : ""}" data-mark="desafio"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Desafío del día</div><b class="t">${esc(des.t)}</b><div class="mut sm">${esc(des.x)}</div></div></button>
   <button class="chk ${r.cardio ? "on" : ""}" data-mark="cardio"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Circulación</div><b class="t">${cfg.cardio} min de cardio</b><div class="mut sm">Caminata rápida, bici o trote suave.</div></div></button>
-  <button class="chk ${r.extra ? "on" : ""}" data-mark="extra"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Extra (opcional)</div><b class="t">Ejercicios complementarios</b><div class="mut sm">${cfg.extra.map(e => esc(S.C.ejercicios[e].nombre)).join(" · ")}</div></div></button>
-
-  <div class="sec"><h2>Registro rápido</h2></div>
-  <div class="card">
-    ${[["matinal", "¿Tuviste erección al despertar?"], ["sin_alcohol", "¿Día sin alcohol?"], ["dormi7", "¿Dormiste 7 horas o más?"]].map(([k, t]) =>
-      `<div class="row" style="justify-content:space-between;padding:6px 0"><span class="sm">${t}</span>
-        <button class="btn sm ${r[k] ? "" : "sec2"}" data-mark="${k}">${r[k] ? "Sí ✔" : "Marcar"}</button></div>`).join("")}
-  </div>
-
-  <div class="sec"><h2>Secreto del día</h2><span class="lock">🔒 Solo miembros</span></div>
-  <div class="card gold"><h3>${esc(secreto.t)}</h3><p class="mut sm" style="margin:0">${esc(secreto.x)}</p></div>
 
   <div class="sec"><h2>Batido de hoy</h2><button class="linkbtn" data-go="batidos">Ver todos</button></div>
-  <button class="list-btn" data-go="batido" data-arg="${bi}"><div class="ic r">🥤</div><div class="grow"><b>${esc(batido.n)}</b><div class="mut sm">${esc(batido.cuando)}</div></div><span class="ch">›</span></button>
-
-  <button class="list-btn" data-go="soporte"><div class="ic g">💬</div><div class="grow"><b>¿Dudas?</b><div class="mut sm">Asistente y atención por WhatsApp</div></div><span class="ch">›</span></button>`;
+  <button class="rc" data-go="batido" data-arg="${bi}" style="display:flex;align-items:stretch">
+    <div class="im" style="width:120px;aspect-ratio:auto;flex:none;background-image:url('${safeUrl(batido.img)}')"></div>
+    <div class="tx"><b>${esc(batido.n)}</b><span>${esc(batido.cuando)}</span></div></button>`;
 }
 
 /* --- Entrenar --- */
 function vEntrenar() {
   const cfg = cfgSemana(), N = nivel();
   const bloque = (t, d) => `<div class="row" style="padding:8px 0"><div class="grow"><b>${t}</b></div><span class="mut sm">${d}</span></div>`;
+  const bloqueados = okPro() ? [] : (S.C.niveles_pro || []);
   return `<h1>Entrenar</h1><p class="mut">Nivel ${N.id} · ${esc(N.nombre)} · Semana ${semana()} de 4</p>
   <div class="card hi" style="margin-top:14px"><div class="tag">Sesión de hoy · ${durSesion(cfg)} min</div>
     ${bloque("Kegel lentos", `${cfg.lentos.reps} × ${cfg.lentos.c}s`)}
     ${bloque("Kegel rápidos", `${cfg.rapidos.reps} pulsos`)}
     ${cfg.ascensor ? bloque("El ascensor", `${cfg.ascensor} rep.`) : ""}
     ${cfg.pulsos ? bloque("Sostén + pulsos", `${cfg.pulsos} rep.`) : ""}
-    ${cfg.parado ? bloque("Última serie de pie", "✔") : ""}
+    ${cfg.parado ? bloque("Última serie de pie", "Sí") : ""}
     ${bloque("Series", `× ${cfg.series}`)}
-    <button class="btn" style="margin-top:12px" data-go="player">▶ Empezar sesión guiada</button></div>
-
-  <div class="sec"><h2>Complementarios de la semana</h2></div>
-  ${cfg.extra.map(e => exAcc(e)).join("")}
-  <div class="card"><div class="row"><div class="ic g">🏃</div><div class="grow"><b>Cardio: ${cfg.cardio} min</b><div class="mut sm">${esc(S.C.cardio_tip)}</div></div></div></div>
-
-  <div class="sec"><h2>Técnica</h2></div>
-  ${["lentos", "rapidos", "ascensor", "pulsos", "parado", "relajacion"].map(e => exAcc(e)).join("")}
+    <button class="btn" style="margin-top:12px" data-go="player">${svg(IC.play)} Empezar sesión guiada</button></div>
+  <div class="card"><div class="row">${ic("run", "g")}<div class="grow"><b>Cardio: ${cfg.cardio} min</b><div class="mut sm">${esc(S.C.cardio_tip)}</div></div></div></div>
 
   <div class="sec"><h2>Niveles</h2></div>
-  ${S.C.niveles.map(n => `<button class="card lvl ${n.id === N.id ? "on" : ""}" style="width:100%;text-align:left" data-go="nivel" data-arg="${n.id}">
+  ${todosNiveles().map(n => `<button class="card lvl ${n.id === N.id ? "on" : ""}" style="width:100%;text-align:left" data-go="nivel" data-arg="${n.id}">
     <div class="n">${n.id}</div><div class="grow"><b>${esc(n.nombre)}</b> ${n.id === N.id ? '<span class="pill">Actual</span>' : ""}<div class="mut sm">${esc(n.sub)}</div></div></button>`).join("")}
-  <div class="sec"><h2>Cronograma de tu nivel</h2></div>
-  <div class="card">${N.semanas.map((w, i) => `<div class="row" style="padding:8px 0;${i ? "border-top:1px solid var(--line)" : ""}">
-    <span class="pill ${i + 1 === semana() ? "" : "g"}" style="${i + 1 === semana() ? "" : "opacity:.7"}">Sem ${i + 1}</span>
-    <div class="grow sm mut">${w.lentos.reps}×${w.lentos.c}s · ${w.rapidos.reps} rápidos${w.ascensor ? ` · ascensor ${w.ascensor}` : ""}${w.pulsos ? ` · pulsos ${w.pulsos}` : ""} · ${w.series} series</div>
-    <b class="sm">${durSesion(w)}′</b></div>`).join("")}</div>`;
+  ${bloqueados.map(n => `<button class="card lvl" style="width:100%;text-align:left;opacity:.75" data-go="plan_pro">
+    <div class="n">${svg(IC.lock).replace("<svg", '<svg style="width:18px;height:18px;stroke:var(--dor);fill:none;stroke-width:2"')}</div><div class="grow"><b>${esc(n.nombre)}</b> <span class="pill d">Pro</span><div class="mut sm">${esc(n.sub)}</div></div></button>`).join("")}
+
+  <div class="sec"><h2>Técnica</h2></div>
+  ${["lentos", "rapidos", "ascensor", "pulsos", "relajacion"].map(e => exAcc(e)).join("")}
+  ${cfg.extra.length ? `<div class="sec"><h2>Complementarios (opcional)</h2></div>${cfg.extra.map(e => exAcc(e)).join("")}` : ""}`;
 }
 function exAcc(k) {
   const e = S.C.ejercicios[k]; if (!e) return "";
-  return `<details class="acc"><summary><span class="ic" style="width:36px;height:36px;font-size:17px">💪</span><span><b>${esc(e.nombre)}</b><div class="mut xs">${esc(e.zona)}</div></span></summary>
-  <div class="b"><ol class="steps">${e.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol><p class="sm" style="margin:10px 0 0;color:var(--dor)">💡 ${esc(e.tip)}</p></div></details>`;
+  return `<details class="acc"><summary><span class="ic" style="width:36px;height:36px">${svg(IC.ent)}</span><span><b>${esc(e.nombre)}</b><div class="mut xs">${esc(e.zona)}</div></span></summary>
+  <div class="b"><ol class="steps">${e.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol><p class="sm" style="margin:10px 0 0;color:var(--dor)">${esc(e.tip)}</p></div></details>`;
 }
 
 /* --- Comida --- */
 let diaMenu = (new Date().getDay() + 6) % 7;
+const tarjetaReceta = (r, k, lk) => `<button class="rc ${lk ? "lk" : ""}" data-go="${lk ? "recetario" : "receta"}" data-arg="${k}">
+  <div class="im" style="background-image:url('${safeUrl(r.img)}')"></div><div class="tx"><b>${esc(r.n)}</b><span>${r.min ? r.min + " min · " : ""}${esc(r.tipo || "")}</span></div></button>`;
 function vComida() {
   const A = S.C.alimentacion, m = A.semana[diaMenu], compras = JSON.parse(localStorage.getItem("mf_compras") || "[]");
-  return `<h1>Alimentación</h1><p class="mut">${esc(A.intro)}</p>
-  <div class="row" style="gap:10px;margin:16px 0 4px">
-    <button class="list-btn" style="flex:1;margin:0" data-go="batidos"><div class="ic r">🥤</div><div><b>Batidos</b><div class="mut xs">${S.C.batidos.length} fórmulas</div></div></button>
-    <button class="list-btn" style="flex:1;margin:0" data-go="noche"><div class="ic d">🌙</div><div><b>Noche Firme</b><div class="mut xs">Protocolo</div></div></button></div>
-  <div class="sec"><h2>Menú semanal</h2></div>
-  <div class="tabs">${A.semana.map((s, i) => `<button class="${i === diaMenu ? "on" : ""}" data-dm="${i}">${s.dia.slice(0, 3)}</button>`).join("")}</div>
+  const T = S.C.tienda?.recetario;
+  return `<div class="hero" style="background-image:url('${safeUrl(A.img)}')"><div class="ov"><h1 style="margin:0">Alimentación</h1><p class="mut sm" style="margin:0">Comida que ayuda a la circulación</p></div></div>
+  <div class="sec" style="margin-top:6px"><h2>Recetas</h2>${okRec() ? `<span class="pill g">${svg(IC.check)} Recetario completo</span>` : `<span class="mut sm">${S.C.recetas_base.length} de regalo</span>`}</div>
+  <div class="grid2">${S.C.recetas_base.map(r => tarjetaReceta(r, "b:" + r.id)).join("")}
+    ${okRec() ? S.R.recetas.map(r => tarjetaReceta(r, "r:" + r.id)).join("") : ""}</div>
+  ${!okRec() && T ? `<div class="unlock"><div class="row">${ic("chef", "d")}<div class="grow"><b>${esc(T.t)}</b><div class="mut sm">${esc(T.sub)}</div></div></div>
+    <div class="row" style="margin-top:12px"><div class="grow"><span class="pr">${esc(T.precio)}</span> <span class="mut xs">pago único</span></div><button class="btn gold sm" data-go="recetario">Ver recetario</button></div></div>` : ""}
+
+  <div class="sec"><h2>Batidos</h2><button class="linkbtn" data-go="batidos">Ver todos</button></div>
+  <div class="hscroll">${S.C.batidos.map((b, k) => `<button class="rc" data-go="batido" data-arg="${k}"><div class="im" style="background-image:url('${safeUrl(b.img)}')"></div><div class="tx"><b>${esc(b.n)}</b></div></button>`).join("")}</div>
+
+  <div class="sec"><h2>Menú de la semana</h2></div>
+  <div class="tabs">${A.semana.map((s, k) => `<button class="${k === diaMenu ? "on" : ""}" data-dm="${k}">${s.dia.slice(0, 3)}</button>`).join("")}</div>
   <div class="card"><h3 style="margin-bottom:4px">${esc(m.dia)}</h3>
     ${[["Desayuno", m.des], ["Almuerzo", m.alm], ["Merienda", m.mer], ["Cena", m.cen]].map(([k, v]) => `<div class="meal"><div class="k">${k}</div><div class="sm">${esc(v)}</div></div>`).join("")}</div>
-  <div class="sec"><h2>Las 7 reglas</h2></div>
-  <div class="card"><ol class="steps">${A.reglas.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>
-  <div class="sec"><h2>Alimentos aliados</h2><span class="lock">🔒 Miembros</span></div>
-  ${A.aliados.map(a => `<div class="card" style="padding:14px"><b>${esc(a.n)}</b><div class="mut sm">${esc(a.p)}</div></div>`).join("")}
-  <div class="sec"><h2>Lista de compras</h2></div>
-  <div class="card">${A.compras.map((c, i) => `<button class="chk ${compras.includes(i) ? "on" : ""}" style="border:0;padding:8px 0;margin:0;background:none" data-compra="${i}"><div class="bx"></div><span class="t sm">${esc(c)}</span></button>`).join("")}</div>`;
+
+  <div class="sec"><h2>Más</h2></div>
+  <details class="acc"><summary>${ic("cart")}<span>Lista de compras</span></summary><div class="b">${A.compras.map((c, k) => `<button class="chk ${compras.includes(k) ? "on" : ""}" style="border:0;padding:8px 0;margin:0;background:none" data-compra="${k}"><div class="bx"></div><span class="t sm">${esc(c)}</span></button>`).join("")}</div></details>
+  <details class="acc"><summary>${ic("leaf", "g")}<span>Alimentos aliados</span></summary><div class="b">${A.aliados.map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b class="sm">${esc(a.n)}</b><div class="mut sm">${esc(a.p)}</div></div>`).join("")}</div></details>
+  <details class="acc"><summary>${ic("list", "d")}<span>Las 7 reglas</span></summary><div class="b"><ol class="steps">${A.reglas.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div></details>
+  <button class="list-btn" data-go="noche">${ic("moon", "d")}<div class="grow"><b>Protocolo Noche Firme</b><div class="mut sm">Qué comer y hacer el día del encuentro</div></div>${chev}</button>`;
 }
 document.addEventListener("click", e => {
   const dm = e.target.closest("[data-dm]"); if (dm) { diaMenu = +dm.dataset.dm; render(); return; }
   const cp = e.target.closest("[data-compra]"); if (cp) {
-    const i = +cp.dataset.compra, l = JSON.parse(localStorage.getItem("mf_compras") || "[]");
-    localStorage.setItem("mf_compras", JSON.stringify(l.includes(i) ? l.filter(x => x !== i) : [...l, i])); render();
+    e.preventDefault();
+    const k = +cp.dataset.compra, l = JSON.parse(localStorage.getItem("mf_compras") || "[]");
+    localStorage.setItem("mf_compras", JSON.stringify(l.includes(k) ? l.filter(x => x !== k) : [...l, k]));
+    cp.classList.toggle("on");
   }
 });
 
 /* --- Progreso --- */
 function vProgreso() {
   const dias = []; for (let d = 1; d <= 28; d++) dias.push(d);
-  const ult = S.tests[S.tests.length - 1], pri = S.tests[0];
+  const ult = S.tests[S.tests.length - 1], pri = S.tests[0], r = S.reg[hoyISO()] || {};
   return `<h1>Progreso</h1><p class="mut">Lo que se mide, mejora.</p>
   <div class="stats" style="margin-top:14px">
     <div class="stat"><b>${racha()}</b><span>Racha</span></div>
     <div class="stat"><b>${totalSesiones()}</b><span>Sesiones</span></div>
     <div class="stat"><b>${totalMin()}</b><span>Minutos</span></div></div>
-  <div class="sec"><h2>Tus 28 días</h2><span class="mut sm">Ciclo ${S.perfil.ciclo || 1}</span></div>
-  <div class="card"><div class="cal">${dias.map(d => { const f = fechaDeDia(d), ok = S.reg[f]?.sesion, hoy = d === diaPlan(), fut = d > diaPlan();
-    return `<div class="${ok ? "ok" : ""} ${hoy ? "hoy" : ""} ${fut ? "fut" : ""}">${d}</div>`; }).join("")}</div>
-    <p class="mut xs" style="margin:10px 0 0">Verde = sesión hecha.</p></div>
   <div class="sec"><h2>Test de firmeza</h2></div>
   <div class="card hi">${ult ? `<div class="row"><div><div class="tag">Último puntaje</div><b style="font-size:40px;font-weight:900">${ult.puntaje}</b><span class="mut">/25</span></div>
     <div class="grow" style="text-align:right">${S.tests.length > 1 ? `<span class="pill ${ult.puntaje >= pri.puntaje ? "g" : "r"}">${ult.puntaje >= pri.puntaje ? "+" : ""}${ult.puntaje - pri.puntaje} desde el inicio</span>` : ""}<div class="mut sm" style="margin-top:6px">${esc(rango(ult.puntaje)[2])}</div></div></div>
     ${S.tests.length > 1 ? grafico() : ""}` : `<p class="mut sm">Hacé el test hoy para tener tu punto de partida. Repetilo cada semana para ver cómo avanzás.</p>`}
     <button class="btn" style="margin-top:12px" data-go="test">${ult ? "Hacer test de esta semana" : "Hacer mi primer test"}</button></div>
-  <div class="sec"><h2>Señales</h2></div>
-  <div class="stats"><div class="stat"><b>${Object.values(S.reg).filter(r => r.matinal).length}</b><span>Erecciones matinales</span></div>
-    <div class="stat"><b>${Object.values(S.reg).filter(r => r.sin_alcohol).length}</b><span>Días sin alcohol</span></div>
-    <div class="stat"><b>${Object.values(S.reg).filter(r => r.desafio).length}</b><span>Desafíos</span></div></div>
+  <div class="sec"><h2>Registro de hoy</h2></div>
+  <div class="card">
+    ${[["matinal", "¿Erección al despertar?"], ["sin_alcohol", "¿Día sin alcohol?"], ["dormi7", "¿Dormiste 7 horas o más?"]].map(([k, t]) =>
+      `<div class="row" style="justify-content:space-between;padding:6px 0"><span class="sm">${t}</span>
+        <button class="btn sm ${r[k] ? "" : "sec2"}" data-mark="${k}">${r[k] ? "Sí" : "Marcar"}</button></div>`).join("")}</div>
+  <div class="sec"><h2>Tus 28 días</h2><span class="mut sm">Ciclo ${S.perfil.ciclo || 1}</span></div>
+  <div class="card"><div class="cal">${dias.map(d => { const f = fechaDeDia(d), ok = S.reg[f]?.sesion, hoy = d === diaPlan(), fut = d > diaPlan();
+    return `<div class="${ok ? "ok" : ""} ${hoy ? "hoy" : ""} ${fut ? "fut" : ""}">${d}</div>`; }).join("")}</div>
+    <p class="mut xs" style="margin:10px 0 0">Verde = sesión hecha.</p></div>
   <div class="sec"><h2>Logros</h2></div>
-  <div class="card">${logros().map(l => `<div class="row" style="padding:8px 0;opacity:${l.ok ? 1 : .4}"><div class="ic ${l.ok ? "d" : ""}" style="width:38px;height:38px;font-size:18px">${l.ok ? l.i : "🔒"}</div><div class="grow"><b class="sm">${l.t}</b><div class="mut xs">${l.d}</div></div></div>`).join("")}</div>`;
+  <div class="card">${logros().map(l => `<div class="row" style="padding:8px 0;opacity:${l.ok ? 1 : .4}"><div class="ic ${l.ok ? "d" : ""}" style="width:38px;height:38px">${svg(IC[l.ok ? l.i : "lock"])}</div><div class="grow"><b class="sm">${l.t}</b><div class="mut xs">${l.d}</div></div></div>`).join("")}</div>`;
 }
 const rango = p => S.C.test_progreso.rangos.find(r => p >= r[0] && p <= r[1]) || [0, 0, "", ""];
 function grafico() {
-  const T = S.tests.slice(-10), W = 320, H = 140, px = i => 16 + i * ((W - 32) / Math.max(1, T.length - 1)), py = v => H - 18 - ((v - 5) / 20) * (H - 36);
+  const T = S.tests.slice(-10), W = 320, H = 140, px = k => 16 + k * ((W - 32) / Math.max(1, T.length - 1)), py = v => H - 18 - ((v - 5) / 20) * (H - 36);
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="margin-top:12px">
     ${[5, 15, 25].map(v => `<line x1="0" x2="${W}" y1="${py(v)}" y2="${py(v)}" stroke="#263055" stroke-dasharray="3 4"/><text x="0" y="${py(v) - 3}" fill="#6E7899" font-size="10">${v}</text>`).join("")}
-    <polyline points="${T.map((t, i) => `${px(i)},${py(t.puntaje)}`).join(" ")}" fill="none" stroke="#7C93F0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    ${T.map((t, i) => `<circle cx="${px(i)}" cy="${py(t.puntaje)}" r="4.5" fill="#fff"/>`).join("")}</svg>`;
+    <polyline points="${T.map((t, k) => `${px(k)},${py(t.puntaje)}`).join(" ")}" fill="none" stroke="#7C93F0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${T.map((t, k) => `<circle cx="${px(k)}" cy="${py(t.puntaje)}" r="4.5" fill="#fff"/>`).join("")}</svg>`;
 }
 function logros() {
   const s = totalSesiones(), r = racha();
   return [
-    { i: "🎯", t: "Primera sesión", d: "Arrancaste. Lo más difícil.", ok: s >= 1 },
-    { i: "🔥", t: "Racha de 7", d: "Una semana entera sin cortar.", ok: r >= 7 },
-    { i: "💪", t: "10 sesiones", d: "El músculo ya está respondiendo.", ok: s >= 10 },
-    { i: "⚡", t: "Racha de 14", d: "Dos semanas: ya es hábito.", ok: r >= 14 },
-    { i: "🏆", t: "28 días", d: "Ciclo completo.", ok: s >= 28 },
-    { i: "📈", t: "Mejoraste tu test", d: "Subiste tu puntaje de firmeza.", ok: S.tests.length > 1 && S.tests[S.tests.length - 1].puntaje > S.tests[0].puntaje }
+    { i: "target", t: "Primera sesión", d: "Arrancaste. Lo más difícil.", ok: s >= 1 },
+    { i: "flame", t: "Racha de 7", d: "Una semana entera sin cortar.", ok: r >= 7 },
+    { i: "ent", t: "10 sesiones", d: "El músculo ya está respondiendo.", ok: s >= 10 },
+    { i: "bolt", t: "Racha de 14", d: "Dos semanas: ya es hábito.", ok: r >= 14 },
+    { i: "trophy", t: "28 días", d: "Ciclo completo.", ok: s >= 28 },
+    { i: "trend", t: "Mejoraste tu test", d: "Subiste tu puntaje de firmeza.", ok: S.tests.length > 1 && S.tests[S.tests.length - 1].puntaje > S.tests[0].puntaje }
   ];
 }
 
 /* --- Más --- */
 function vMas() {
-  const it = (go, ic, cl, t, d) => `<button class="list-btn" data-go="${go}"><div class="ic ${cl}">${ic}</div><div class="grow"><b>${t}</b><div class="mut sm">${d}</div></div><span class="ch">›</span></button>`;
+  const it = (go, n, cl, t, d) => `<button class="list-btn" data-go="${go}">${ic(n, cl)}<div class="grow"><b>${t}</b><div class="mut sm">${d}</div></div>${chev}</button>`;
+  const T = S.C.tienda?.pro;
   return `<h1>Más</h1><p class="mut">Todo tu programa.</p><div style="margin-top:14px"></div>
-  ${it("mente", "🧠", "", "Mente en calma", "Respiraciones guiadas y ansiedad")}
-  ${it("biblioteca", "📚", "", "Biblioteca", `${S.C.biblioteca.length} lecturas de 2 minutos`)}
-  ${it("secretos", "🔑", "d", "Lo que no te cuentan", "Datos de consultorio para miembros")}
-  ${it("batidos", "🥤", "r", "Batidos", "Fórmulas para la circulación")}
-  ${it("noche", "🌙", "d", "Protocolo Noche Firme", "Qué hacer el día del encuentro")}
-  ${it("desafios", "🏁", "g", "Desafíos", "Los 28 del plan + desafíos extra")}
-  ${it("soporte", "💬", "g", "Ayuda y atención", "Asistente + WhatsApp")}
-  ${it("perfil", "⚙️", "", "Perfil y ajustes", "Nivel, sonido, instalar la app")}
-  ${S.admin ? it("admin", "🛠", "d", "Panel de administración", "Miembros y accesos") : ""}
+  ${okPro()
+    ? `<button class="list-btn" data-go="plan_pro" style="border-color:#4A3F25;background:linear-gradient(145deg,#2B2618,#161D33 80%)">${ic("crown", "d")}<div class="grow"><b>Tu Plan Pro</b><div class="mut sm">Fases, protocolo de control, guía y WhatsApp</div></div>${chev}</button>`
+    : T ? `<button class="list-btn" data-go="plan_pro" style="border-color:#4A3F25;background:linear-gradient(145deg,#2B2618,#161D33 80%)">${ic("crown", "d")}<div class="grow"><b>Plan Pro · 6 meses</b><div class="mut sm">Seguimiento personal y lo que falta para que dure</div></div><span class="pill d">${svg(IC.lock)} Pro</span></button>` : ""}
+  ${it("mente", "wind", "", "Mente en calma", "Respiraciones guiadas para la ansiedad")}
+  ${it("biblioteca", "book", "", "Biblioteca", `${S.C.biblioteca.length} lecturas de 2 minutos`)}
+  ${it("secretos", "key", "d", "Lo que no te cuentan", "Datos de consultorio")}
+  ${it("desafios", "flag", "g", "Desafíos", "Los 28 del plan y los extra")}
+  ${it("soporte", "chat", "", "Preguntas frecuentes", "Asistente con respuestas al instante")}
+  ${it("perfil", "sliders", "", "Perfil y ajustes", "Nivel, sonido, instalar la app")}
+  ${S.admin ? it("admin", "shield", "d", "Panel de administración", "Miembros, accesos y extras") : ""}
   <p class="mut3 xs center" style="margin-top:20px">${CFG.marca} complementa la consulta médica, no la reemplaza.</p>`;
 }
 
@@ -577,68 +662,104 @@ function cerrar() { detenerPlayer(); S.stack.pop(); if (S.stack.length) pintarSc
 function pintarScr() {
   const { id, arg } = S.stack[S.stack.length - 1];
   let el = $(".scr"); if (!el) { el = document.createElement("div"); el.className = "scr"; document.body.appendChild(el); }
-  el.innerHTML = `<div class="in"><button class="back" id="bk">‹ Volver</button>${(SCR[id] || (() => "No encontrado"))(arg)}</div>`;
+  el.innerHTML = `<div class="in"><button class="back" id="bk">${i("back", "s")} Volver</button>${(SCR[id] || (() => "No encontrado"))(arg)}</div>`;
   el.scrollTop = 0; $("#bk", el).onclick = cerrar; bind(el);
   (POST[id] || (() => {}))(el, arg);
 }
+const buscarReceta = k => { const [o, id] = String(k).split(":"); return (o === "r" ? S.R?.recetas : S.C.recetas_base)?.find(r => r.id === id); };
+const ventaRecetario = () => { const T = S.C.tienda.recetario; return `<div class="unlock"><div class="tag" style="color:var(--dor)">${i("lock", "s")} Complemento</div><h2>${esc(T.t)}</h2><p class="mut sm">${esc(T.sub)}</p>
+  <ul class="ok"><li>20 recetas con foto, ingredientes y paso a paso</li><li>Platos argentinos de todos los días, sin productos raros</li><li>Queda en tu app para siempre</li></ul>
+  <div class="row" style="margin:6px 0 12px"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único</span></div>
+  <a class="btn gold" style="text-decoration:none" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.lock)} Desbloquear recetario</a>
+  <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app. También viene incluido en el Plan Pro.</p></div>`; };
 const SCR = {
-  batidos: () => `<span class="lock">🔒 Fórmulas de miembros</span><h1 style="margin-top:8px">Batidos</h1>
+  receta: k => { const r = buscarReceta(k); if (!r) return "No encontrado"; return `<div class="hero" style="background-image:url('${safeUrl(r.img)}')"></div>
+    <span class="pill g">${esc(r.tipo)}</span> <span class="pill">${svg(IC.clock)} ${r.min} min</span><h1 style="margin-top:10px">${esc(r.n)}</h1>
+    <div class="card"><h3>Ingredientes</h3><ul class="steps">${r.ing.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="card"><h3>Paso a paso</h3><ol class="steps">${r.pasos.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div class="card hi"><h3>Por qué suma</h3><p class="mut sm" style="margin:0">${esc(r.por)}</p></div>`; },
+  recetario: () => okRec() ? `<h1>Recetario Firme</h1><p class="mut">Ya lo tenés desbloqueado.</p><div class="grid2">${S.R.recetas.map(r => tarjetaReceta(r, "r:" + r.id)).join("")}</div>`
+    : `<div class="hero sm" style="background-image:url('${safeUrl(S.C.alimentacion.img)}')"></div>${ventaRecetario()}`,
+  batidos: () => `<h1>Batidos</h1>
     <p class="mut">No hay nada que funcione en un segundo, y quien te lo prometa te miente. Estos batidos usan lo que sí tiene respaldo: nitratos, citrulina y flavanoles, que ayudan a que la sangre circule mejor. Su efecto llega a las 2 o 3 horas y se potencia con el entrenamiento.</p>
-    ${S.C.batidos.map((b, i) => `<button class="list-btn" data-go="batido" data-arg="${i}"><div class="ic r">🥤</div><div class="grow"><b>${esc(b.n)}</b><div class="mut sm">${esc(b.cuando)}</div></div><span class="ch">›</span></button>`).join("")}
-    <button class="btn sec2" data-go="noche" style="margin-top:8px">🌙 Ver Protocolo Noche Firme</button>`,
-  batido: i => { const b = S.C.batidos[i]; return `<span class="pill r">Batido</span><h1 style="margin-top:8px">${esc(b.n)}</h1><p class="mut">⏰ ${esc(b.cuando)}</p>
+    <div class="grid2" style="margin-top:12px">${S.C.batidos.map((b, k) => `<button class="rc" data-go="batido" data-arg="${k}"><div class="im" style="background-image:url('${safeUrl(b.img)}')"></div><div class="tx"><b>${esc(b.n)}</b><span>${esc(b.cuando)}</span></div></button>`).join("")}</div>`,
+  batido: k => { const b = S.C.batidos[k]; return `<div class="hero" style="background-image:url('${safeUrl(b.img)}')"></div><span class="pill r">Batido</span><h1 style="margin-top:8px">${esc(b.n)}</h1><p class="mut">${i("clock", "s")} ${esc(b.cuando)}</p>
     <div class="card"><h3>Ingredientes</h3><ul class="steps">${b.ing.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="sm mut" style="margin:10px 0 0">Licuá todo 40 segundos y tomalo en el momento.</p></div>
     <div class="card hi"><h3>Por qué funciona</h3><p class="mut sm" style="margin:0">${esc(b.por)}</p></div>
     <div class="card"><h3>Tené en cuenta</h3><p class="mut sm" style="margin:0">${esc(b.ojo)}</p></div>`; },
-  noche: () => { const P = S.C.protocolo_noche; return `<span class="lock">🔒 Protocolo de miembros</span><h1 style="margin-top:8px">${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
-    ${P.pasos.map((p, i) => `<div class="card row" style="align-items:flex-start"><div class="ic d" style="font-weight:900">${i + 1}</div><div><b>${esc(p.h)}</b><div class="mut sm">${esc(p.x)}</div></div></div>`).join("")}`; },
+  noche: () => { const P = S.C.protocolo_noche; return `<h1>${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
+    ${P.pasos.map((p, k) => `<div class="card row" style="align-items:flex-start"><div class="ic d" style="font-weight:900">${k + 1}</div><div><b>${esc(p.h)}</b><div class="mut sm">${esc(p.x)}</div></div></div>`).join("")}`; },
   mente: () => `<h1>Mente en calma</h1><p class="mut">La erección necesita un cuerpo relajado. La ansiedad hace exactamente lo contrario. Estas técnicas cortan ese círculo.</p>
-    ${S.C.mente.map((m, i) => `<div class="card"><div class="row" style="align-items:flex-start"><div class="ic">🧠</div><div class="grow"><b>${esc(m.n)}</b> <span class="pill">${m.min} min</span><div class="mut sm" style="margin-top:4px">${esc(m.para)}</div></div></div>
-      <ol class="steps">${m.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>${m.guiada ? `<button class="btn sec2" style="margin-top:8px" data-go="respira" data-arg="${i}">▶ Hacerla guiada</button>` : ""}</div>`).join("")}`,
-  respira: i => `<div class="player"><div class="tag">${esc(S.C.mente[i].n)}</div><div class="orb-w"><div class="orb" id="orb"></div><div class="orb-t"><b id="cnt">·</b><span id="fase">Preparate</span></div></div>
+    ${S.C.mente.map((m, k) => `<div class="card"><div class="row" style="align-items:flex-start">${ic("wind")}<div class="grow"><b>${esc(m.n)}</b> <span class="pill">${m.min} min</span><div class="mut sm" style="margin-top:4px">${esc(m.para)}</div></div></div>
+      <ol class="steps">${m.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>${m.guiada ? `<button class="btn sec2" style="margin-top:8px" data-go="respira" data-arg="${k}">${svg(IC.play)} Hacerla guiada</button>` : ""}</div>`).join("")}`,
+  respira: k => `<div class="player"><div class="tag">${esc(S.C.mente[k].n)}</div><div class="orb-w"><div class="orb" id="orb"></div><div class="orb-t"><b id="cnt">·</b><span id="fase">Preparate</span></div></div>
     <p class="mut" id="sub">Ciclo 1</p><div class="ctrls"><button class="btn ghost" id="fin">Terminar</button></div></div>`,
   biblioteca: () => { const cats = [...new Set(S.C.biblioteca.map(b => b.cat))];
     return `<h1>Biblioteca</h1><p class="mut">Lecturas de 2 minutos. Lo que te diría el médico si tuviera tiempo.</p>
-    ${cats.map(c => `<div class="sec"><h2>${esc(c)}</h2></div>${S.C.biblioteca.filter(b => b.cat === c).map(b => `<button class="list-btn" data-go="art" data-arg="${b.id}"><div class="ic">📖</div><div class="grow"><b>${esc(b.t)}</b><div class="mut xs">${b.min} min de lectura</div></div><span class="ch">›</span></button>`).join("")}`).join("")}`; },
+    ${cats.map(c => `<div class="sec"><h2>${esc(c)}</h2></div>${S.C.biblioteca.filter(b => b.cat === c).map(b => `<button class="list-btn" data-go="art" data-arg="${b.id}">${ic("book")}<div class="grow"><b>${esc(b.t)}</b><div class="mut xs">${b.min} min de lectura</div></div>${chev}</button>`).join("")}`).join("")}`; },
   art: id => { const b = S.C.biblioteca.find(x => x.id === id); return `<span class="pill">${esc(b.cat)}</span><h1 style="margin-top:10px">${esc(b.t)}</h1><p class="mut3 sm">${b.min} min · ${CFG.doctor}</p>
     <div class="card" style="font-size:16.5px;line-height:1.65">${esc(b.x)}</div>`; },
-  secretos: () => `<span class="lock">🔒 Solo miembros</span><h1 style="margin-top:8px">Lo que no te cuentan</h1><p class="mut">Detalles que hacen la diferencia y casi nadie conoce.</p>
-    ${S.C.secretos.map((s, i) => `<div class="card gold"><div class="tag" style="color:var(--dor)">Secreto ${i + 1}</div><h3>${esc(s.t)}</h3><p class="mut sm" style="margin:0">${esc(s.x)}</p></div>`).join("")}`,
+  secretos: () => `<h1>Lo que no te cuentan</h1><p class="mut">Detalles que hacen la diferencia y casi nadie conoce.</p>
+    ${S.C.secretos.map((s, k) => `<div class="card gold"><div class="tag" style="color:var(--dor)">Secreto ${k + 1}</div><h3>${esc(s.t)}</h3><p class="mut sm" style="margin:0">${esc(s.x)}</p></div>`).join("")}`,
   desafios: () => `<h1>Desafíos</h1><p class="mut">Un hábito por día durante 28 días. Chicos, pero suman.</p>
     <div class="sec"><h2>Desafíos extra</h2></div>
     ${S.C.desafios_extra.map(x => `<div class="card gold"><b>${esc(x.t)}</b><div class="mut sm">${esc(x.x)}</div></div>`).join("")}
     <div class="sec"><h2>Los 28 del plan</h2></div>
     ${S.C.desafios.map(x => { const f = fechaDeDia(x.d), on = S.reg[f]?.desafio, fut = x.d > diaPlan();
       return `<button class="chk ${on ? "on" : ""}" ${fut ? "disabled style='opacity:.45'" : `data-mark="desafio" data-fecha="${f}"`}><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Día ${x.d}</div><b class="t">${esc(x.t)}</b><div class="mut sm">${esc(x.x)}</div></div></button>`; }).join("")}`,
-  nivel: id => { const n = S.C.niveles.find(x => x.id === +id); return `<span class="pill">Nivel ${n.id}</span><h1 style="margin-top:8px">${esc(n.nombre)}</h1><p class="mut">${esc(n.sub)}</p>
+  nivel: id => { const n = todosNiveles().find(x => x.id === +id); if (!n) return "No encontrado"; return `<span class="pill">Nivel ${n.id}</span><h1 style="margin-top:8px">${esc(n.nombre)}</h1><p class="mut">${esc(n.sub)}</p>
     <div class="card"><b>Para quién</b><p class="mut sm" style="margin:4px 0 0">${esc(n.para)}</p></div>
-    <div class="card">${n.semanas.map((w, i) => `<div class="row" style="padding:7px 0"><span class="pill g">Sem ${i + 1}</span><span class="grow sm mut">${w.lentos.reps}×${w.lentos.c}s · ${w.rapidos.reps} rápidos${w.ascensor ? ` · ascensor ${w.ascensor}` : ""}${w.pulsos ? ` · pulsos ${w.pulsos}` : ""}</span><b class="sm">${durSesion(w)}′</b></div>`).join("")}</div>
+    <div class="card">${n.semanas.map((w, k) => `<div class="row" style="padding:7px 0"><span class="pill g">Sem ${k + 1}</span><span class="grow sm mut">${w.lentos.reps}×${w.lentos.c}s · ${w.rapidos.reps} rápidos${w.ascensor ? ` · ascensor ${w.ascensor}` : ""}${w.pulsos ? ` · pulsos ${w.pulsos}` : ""}</span><b class="sm">${durSesion(w)}′</b></div>`).join("")}</div>
     ${n.id === S.perfil.nivel ? `<button class="btn" disabled>Es tu nivel actual</button>` : `<button class="btn" id="cambiar">Pasar a este nivel</button><p class="mut xs center" style="margin-top:8px">Seguís en el mismo día del plan; cambia la intensidad.</p>`}`; },
+  plan_pro: () => {
+    const T = S.C.tienda.pro;
+    if (!okPro()) return `<div class="hero" style="background-image:url('https://images.unsplash.com/photo-1744060204728-f68e434a3edf?auto=format&fit=crop&w=800&q=70')"><div class="ov"><span class="badge-premium">${i("crown", "s")} Plan Pro</span></div></div>
+      <h1>${esc(T.t)}</h1><p class="mut">${esc(T.sub)}</p>
+      <ul class="ok">${T.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="unlock"><div class="row"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único</span></div>
+      <a class="btn gold" style="text-decoration:none;margin-top:12px" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.crown)} Pasarme al Plan Pro</a>
+      <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app.</p></div>`;
+    const P = S.P;
+    return `<span class="badge-premium">${i("crown", "s")} Plan Pro</span><h1 style="margin-top:12px">Tu plan de 6 meses</h1><p class="mut">Fuerza, control y mantenimiento, con seguimiento personal.</p>
+      <a class="btn" style="text-decoration:none;background:#1FAF55;margin:14px 0 6px" href="${waLink(P.whatsapp_txt)}" target="_blank" rel="noopener">${svg(IC.chat)} Escribir al equipo por WhatsApp</a>
+      <p class="mut xs center">${esc(P.horario)}</p>
+      <div class="sec"><h2>Las 3 fases</h2></div>
+      ${P.fases.map((f, k) => `<div class="card ${k === 0 ? "hi" : ""}"><div class="tag">${esc(f.meses)}</div><h3>${esc(f.t)}</h3><p class="mut sm">${esc(f.x)}</p><ul class="ok" style="margin:6px 0 0">${f.hitos.map(h => `<li>${esc(h)}</li>`).join("")}</ul></div>`).join("")}
+      <div class="sec"><h2>Herramientas Pro</h2></div>
+      <button class="list-btn" data-go="control">${ic("target", "d")}<div class="grow"><b>${esc(P.control.t)}</b><div class="mut sm">Para durar más</div></div>${chev}</button>
+      <button class="list-btn" data-go="pareja">${ic("users", "d")}<div class="grow"><b>${esc(P.pareja.t)}</b><div class="mut sm">Para leer juntos</div></div>${chev}</button>
+      <button class="list-btn" data-go="recetario">${ic("chef", "d")}<div class="grow"><b>Recetario Firme</b><div class="mut sm">Incluido en tu plan</div></div>${chev}</button>
+      <p class="mut sm" style="margin-top:10px">Los niveles Avanzado y Élite ya están habilitados en Entrenar.</p>`;
+  },
+  control: () => { const P = S.P?.control; if (!P || !okPro()) return SCR.plan_pro(); return `<h1>${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
+    ${P.pasos.map(p => `<div class="card"><b>${esc(p.h)}</b><div class="mut sm">${esc(p.x)}</div></div>`).join("")}`; },
+  pareja: () => { const P = S.P?.pareja; if (!P || !okPro()) return SCR.plan_pro(); return `<h1>${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
+    ${P.secciones.map(p => `<div class="card"><h3>${esc(p.h)}</h3><p class="mut sm" style="margin:0">${esc(p.x)}</p></div>`).join("")}`; },
   test: () => `<div id="tst"></div>`,
-  soporte: () => `<h1>Ayuda</h1><p class="mut">Preguntale al asistente o escribinos directo.</p>
-    <a class="btn wa" style="text-decoration:none;margin:12px 0 18px" href="${waLink()}" target="_blank" rel="noopener">💬 Hablar por WhatsApp con atención</a>
-    <div class="chat" id="chat"><div class="msg bot">Hola ${esc(S.perfil.nombre)} 👋 Soy el asistente de ${CFG.marca}. Tocá una pregunta o escribí la tuya.</div></div>
-    <div class="chips">${S.C.faq.slice(0, 8).map((f, i) => `<button data-fq="${i}">${esc(f.q)}</button>`).join("")}</div>
+  soporte: () => `<h1>Preguntas frecuentes</h1><p class="mut">Tocá una pregunta o escribí la tuya.</p>
+    <div class="chat" id="chat" style="margin-top:14px"><div class="msg bot">Hola ${esc(S.perfil.nombre)}. Soy el asistente de ${CFG.marca}. ¿En qué te ayudo?</div></div>
+    <div class="chips">${S.C.faq.slice(0, 8).map((f, k) => `<button data-fq="${k}">${esc(f.q)}</button>`).join("")}</div>
     <form id="cf" class="row"><input id="cq" placeholder="Escribí tu pregunta…" autocomplete="off"><button class="btn sm" style="height:50px">Enviar</button></form>`,
   perfil: () => { const p = S.perfil; return `<h1>Perfil</h1><p class="mut">${esc(S.user.email)}</p>
     <div class="card"><div class="field"><label>Nombre</label><input id="pn" value="${esc(p.nombre)}"></div><button class="btn sec2" id="gn">Guardar nombre</button></div>
     <div class="card"><b>Sesión guiada</b>${[["sonido", "Sonido"], ["voz", "Voz que te guía"], ["vibracion", "Vibración (Android)"]].map(([k, t]) =>
       `<div class="row" style="justify-content:space-between;padding:8px 0"><span>${t}</span><button class="btn sm ${p[k] ? "" : "sec2"}" data-pref="${k}">${p[k] ? "Activado" : "Desactivado"}</button></div>`).join("")}</div>
-    <button class="list-btn" data-go="instalar"><div class="ic">📲</div><div class="grow"><b>Instalar como app</b><div class="mut sm">Ícono en tu pantalla de inicio</div></div><span class="ch">›</span></button>
-    <button class="list-btn" data-go="nuevociclo"><div class="ic d">🔄</div><div class="grow"><b>Reiniciar plan</b><div class="mut sm">Volver al día 1, con el nivel que elijas</div></div><span class="ch">›</span></button>
+    ${S.admin ? `<div class="card"><b>Ver la app como</b><div class="mut xs">Solo admin: para revisar qué ve cada comprador.</div><div class="seg">${[["base", "Básico"], ["recetario", "+ Recetario"], ["pro", "Pro"]].map(([k, t]) => `<button data-ver="${k}" class="${S.verComo === k ? "on" : ""}">${t}</button>`).join("")}</div></div>` : ""}
+    <button class="list-btn" data-go="instalar">${ic("phone")}<div class="grow"><b>Instalar como app</b><div class="mut sm">Ícono en tu pantalla de inicio</div></div>${chev}</button>
+    <button class="list-btn" data-go="nuevociclo">${ic("refresh", "d")}<div class="grow"><b>Reiniciar plan</b><div class="mut sm">Volver al día 1, con el nivel que elijas</div></div>${chev}</button>
     <button class="btn ghost" id="out" style="margin-top:10px">Cerrar sesión</button>`; },
   instalar: () => `<h1>Instalá la app</h1><p class="mut">Queda con ícono propio, abre en pantalla completa y entra directo.</p>
     <div class="card"><h3>iPhone</h3><ol class="steps"><li>Abrí este link en <b>Safari</b>.</li><li>Tocá el botón Compartir (cuadrado con flecha).</li><li>Elegí <b>Agregar a pantalla de inicio</b>.</li></ol></div>
     <div class="card"><h3>Android</h3><ol class="steps"><li>Abrí este link en <b>Chrome</b>.</li><li>Tocá los tres puntitos arriba a la derecha.</li><li>Elegí <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li></ol></div>
     ${window._bip ? `<button class="btn" id="inst">Instalar ahora</button>` : ""}`,
   nuevociclo: () => `<h1>Nuevo ciclo</h1><p class="mut">Volvés al día 1 de 28 con el nivel que elijas. Tu historial y tus tests se mantienen.</p>
-    ${S.C.niveles.map(n => `<button class="opt" data-nc="${n.id}">Nivel ${n.id} · ${esc(n.nombre)}<div class="mut sm" style="font-weight:400">${esc(n.sub)}</div></button>`).join("")}`,
+    ${todosNiveles().map(n => `<button class="opt" data-nc="${n.id}">Nivel ${n.id} · ${esc(n.nombre)}<div class="mut sm" style="font-weight:400">${esc(n.sub)}</div></button>`).join("")}`,
   player: () => `<div class="player"><div class="tag">Sesión guiada</div><div class="pbar"><i id="pb" style="width:0"></i></div>
     <div class="orb-w"><div class="orb" id="orb"></div><div class="orb-t"><b id="cnt">5</b><span id="fase">Preparate</span></div></div>
     <p class="mut" id="sub" style="min-height:44px">Sentate o acostate cómodo.</p>
-    <div class="toggles"><button data-tg="sonido">🔔 Sonido</button><button data-tg="voz">🗣 Voz</button><button data-tg="vibracion">📳 Vibración</button></div>
-    <div class="ctrls"><button class="btn ghost" id="pp">Pausa</button><button class="btn sec2" id="sk">Saltar ›</button></div></div>`,
-  fin: () => { const dz = S.C.desafios[diaCiclo() - 1]; return `<div class="center" style="padding-top:12vh"><div style="font-size:72px">🏆</div><h1>¡Sesión completa!</h1>
+    <div class="toggles"><button data-tg="sonido">${i("bell", "s")} Sonido</button><button data-tg="voz">${i("mic", "s")} Voz</button><button data-tg="vibracion">${i("phone", "s")} Vibración</button></div>
+    <div class="ctrls"><button class="btn ghost" id="pp">Pausa</button><button class="btn sec2" id="sk">Saltar</button></div></div>`,
+  fin: () => { const dz = S.C.desafios[diaCiclo() - 1]; return `<div class="center" style="padding-top:12vh"><div class="ic d" style="width:84px;height:84px;border-radius:26px;margin:0 auto 16px">${svg(IC.trophy).replace("<svg", '<svg style="width:42px;height:42px"')}</div><h1>¡Sesión completa!</h1>
     <p class="mut">Día ${diaCiclo()} hecho. Racha: ${racha()} ${racha() === 1 ? "día" : "días"}.</p>
     <div class="card gold" style="text-align:left;margin-top:18px"><div class="tag" style="color:var(--dor)">Para hoy</div><b>${esc(dz.t)}</b><div class="mut sm">${esc(dz.x)}</div></div>
     <button class="btn" id="ok" style="margin-top:12px">Listo</button></div>`; },
@@ -652,6 +773,7 @@ const POST = {
   perfil: el => {
     $("#gn", el).onclick = async () => { await API.guardarPerfil({ nombre: $("#pn", el).value.trim() || S.perfil.nombre }); toast("Guardado"); };
     el.querySelectorAll("[data-pref]").forEach(b => b.onclick = async () => { await API.guardarPerfil({ [b.dataset.pref]: !S.perfil[b.dataset.pref] }); pintarScr(); });
+    el.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => { S.verComo = b.dataset.ver; localStorage.setItem("mf_ver", S.verComo); if (!todosNiveles().some(n => n.id === S.perfil.nivel)) S.perfil.nivel = S.C.niveles[S.C.niveles.length - 1].id; pintarScr(); toast("Vista cambiada"); });
     $("#out", el).onclick = API.logout;
   },
   instalar: el => { const b = $("#inst", el); if (b) b.onclick = () => window._bip.prompt(); },
@@ -663,15 +785,16 @@ const POST = {
       decir(esc(q), "yo");
       const f = buscarFaq(q);
       setTimeout(() => {
-        if (f) decir(`${esc(f.a)}<div style="margin-top:8px"><a href="${waLink("Hola! Tengo una consulta sobre: " + q)}" target="_blank" rel="noopener">¿No te sirvió? Escribinos por WhatsApp →</a></div>`, "bot");
-        else decir(`No tengo una respuesta exacta para eso. Te paso con una persona del equipo:<div style="margin-top:10px"><a class="btn wa sm" style="text-decoration:none;display:inline-flex" href="${waLink("Hola! Tengo una consulta: " + q)}" target="_blank" rel="noopener">💬 Abrir WhatsApp</a></div>`, "bot");
+        if (f) decir(esc(f.a), "bot");
+        else if (okPro()) decir(`No tengo una respuesta exacta para eso. Como sos Plan Pro, consultalo directo con el equipo:<div style="margin-top:10px"><a class="btn sm" style="text-decoration:none;display:inline-flex;background:#1FAF55" href="${waLink("Hola! Soy Plan Pro y tengo una consulta: " + q)}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>`, "bot");
+        else decir("No tengo una respuesta exacta para eso. Probá con otras palabras o tocá una de las preguntas de abajo. Si querés que una persona del equipo te responda, el seguimiento personal es parte del Plan Pro (Más › Plan Pro).", "bot");
       }, 450);
     };
     el.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => responder(S.C.faq[b.dataset.fq].q));
     $("#cf", el).onsubmit = e => { e.preventDefault(); const q = $("#cq", el).value.trim(); if (q) { responder(q); $("#cq", el).value = ""; } };
   },
   player: el => iniciarPlayer(el),
-  respira: (el, i) => iniciarRespira(el, S.C.mente[i]),
+  respira: (el, k) => iniciarRespira(el, S.C.mente[k]),
   fin: el => { $("#ok", el).onclick = () => { S.stack = []; $(".scr")?.remove(); render(); }; },
   admin: el => admin(el)
 };
@@ -688,17 +811,17 @@ function buscarFaq(q) {
   return sc > 0 ? best : null;
 }
 
-function testPaso(el, i, resp) {
+function testPaso(el, k, resp) {
   const T = S.C.test_progreso, box = $("#tst", el);
-  if (i < 0) {
+  if (k < 0) {
     box.innerHTML = `<h1>${esc(T.t)}</h1><p class="mut">${esc(T.intro)}</p><button class="btn" id="tgo" style="margin-top:14px">Empezar</button>`;
     $("#tgo", el).onclick = () => testPaso(el, 0, resp); return;
   }
-  if (i < T.preguntas.length) {
-    const q = T.preguntas[i];
-    box.innerHTML = `<div class="pbar" style="margin-bottom:22px"><i style="width:${(i / T.preguntas.length) * 100}%"></i></div><div class="tag">Pregunta ${i + 1} de ${T.preguntas.length}</div><h2 style="margin-bottom:16px">${esc(q.q)}</h2>
+  if (k < T.preguntas.length) {
+    const q = T.preguntas[k];
+    box.innerHTML = `<div class="pbar" style="margin-bottom:22px"><i style="width:${(k / T.preguntas.length) * 100}%"></i></div><div class="tag">Pregunta ${k + 1} de ${T.preguntas.length}</div><h2 style="margin-bottom:16px">${esc(q.q)}</h2>
       ${q.ops.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}`;
-    box.querySelectorAll(".opt").forEach(b => b.onclick = () => { resp[i] = +b.dataset.j + 1; testPaso(el, i + 1, resp); });
+    box.querySelectorAll(".opt").forEach(b => b.onclick = () => { resp[k] = +b.dataset.j + 1; testPaso(el, k + 1, resp); });
     return;
   }
   const p = resp.reduce((a, b) => a + b, 0), r = rango(p);
@@ -787,30 +910,35 @@ async function admin(el) {
   if (DEMO) { box.innerHTML = `<div class="card"><p class="mut sm">En modo demo el panel no se conecta a la base.</p></div>`; return; }
   const { data, error } = await sb.from("mf_miembros").select("*").order("creado_en", { ascending: false });
   if (error) { box.innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
-  const act = data.filter(m => m.estado === "activo").length, usados = data.filter(m => m.user_id).length;
-  box.innerHTML = `<div class="stats"><div class="stat"><b>${data.length}</b><span>Miembros</span></div><div class="stat"><b>${act}</b><span>Activos</span></div><div class="stat"><b>${usados}</b><span>Ya entraron</span></div></div>
+  const act = data.filter(m => m.estado === "activo").length, pros = data.filter(m => (m.extras || []).includes("pro")).length;
+  box.innerHTML = `<div class="stats"><div class="stat"><b>${data.length}</b><span>Miembros</span></div><div class="stat"><b>${act}</b><span>Activos</span></div><div class="stat"><b>${pros}</b><span>Plan Pro</span></div></div>
   <div class="sec"><h2>Dar acceso</h2></div>
   <form class="card" id="add"><div class="field"><label>Mail del comprador</label><input name="email" type="email" required></div>
     <div class="field"><label>Número de pedido</label><input name="pedido" required></div>
-    <div class="field"><label>Nombre (opcional)</label><input name="nombre"></div><button class="btn">Habilitar</button></form>
+    <div class="field"><label>Nombre (opcional)</label><input name="nombre"></div>
+    <div class="field"><label>Qué compró</label><select name="extras"><option value="">Plan básico</option><option value="recetario">Básico + Recetario</option><option value="pro">Plan Pro (incluye recetario)</option></select></div>
+    <button class="btn">Habilitar</button></form>
   <details class="acc"><summary>Carga masiva (pegar lista)</summary><div class="b"><p class="mut sm">Una línea por comprador: <b>mail, pedido, nombre</b></p>
     <textarea id="bulk" rows="6" placeholder="juan@mail.com, 1024, Juan"></textarea><button class="btn sec2" id="bk2" style="margin-top:10px">Cargar lista</button></div></details>
   <div class="sec"><h2>Miembros</h2></div><input id="fl" placeholder="Buscar por mail o pedido" style="margin-bottom:10px">
   <div class="card" style="padding:8px 12px"><table class="table" id="tb"></table></div>`;
   const pint = (f = "") => {
-    $("#tb", el).innerHTML = data.filter(m => !f || m.email.includes(f) || String(m.pedido || "").includes(f)).slice(0, 200).map(m => `<tr>
-      <td><b>${esc(m.email)}</b><div class="mut xs">#${esc(m.pedido || "-")} · ${esc(m.origen || "")} · ${m.user_id ? "✔ entró" : "sin activar"}${m.intentos >= 8 ? " · 🔒 bloqueado" : ""}</div></td>
+    $("#tb", el).innerHTML = data.filter(m => !f || m.email.includes(f) || String(m.pedido || "").includes(f)).slice(0, 200).map(m => { const x = m.extras || []; return `<tr>
+      <td><b>${esc(m.email)}</b><div class="mut xs">#${esc(m.pedido || "-")} · ${esc(m.origen || "")} · ${m.user_id ? "entró" : "sin activar"}${m.intentos >= 8 ? " · bloqueado" : ""}</div>
+        <div style="margin-top:5px"><button class="pill ${x.includes("recetario") ? "g" : ""}" data-tx="recetario" data-em="${esc(m.email)}">Recetario ${x.includes("recetario") ? "sí" : "no"}</button> <button class="pill ${x.includes("pro") ? "d" : ""}" data-tx="pro" data-em="${esc(m.email)}">Pro ${x.includes("pro") ? "sí" : "no"}</button></div></td>
       <td style="text-align:right;white-space:nowrap">${m.estado === "activo" ? `<button class="pill r" data-rv="${esc(m.email)}">Quitar</button>` : `<button class="pill g" data-ra="${esc(m.email)}">Reactivar</button>`}
-      ${m.user_id ? `<button class="pill" data-rs="${esc(m.email)}" style="margin-top:4px">Clave</button>` : ""}${m.intentos >= 8 ? `<button class="pill d" data-ub="${esc(m.email)}">Desbloq.</button>` : ""}</td></tr>`).join("") || `<tr><td class="mut">Sin miembros todavía</td></tr>`;
+      ${m.user_id ? `<button class="pill" data-rs="${esc(m.email)}" style="margin-top:4px">Clave</button>` : ""}${m.intentos >= 8 ? `<button class="pill d" data-ub="${esc(m.email)}">Desbloq.</button>` : ""}</td></tr>`; }).join("") || `<tr><td class="mut">Sin miembros todavía</td></tr>`;
   };
   pint();
   $("#fl", el).oninput = e => pint(e.target.value.trim().toLowerCase());
   const up = async rows => { const { error } = await sb.from("mf_miembros").upsert(rows.map(r => ({ ...r, email: r.email.toLowerCase().trim(), estado: "activo", origen: "manual" })), { onConflict: "email" }); if (error) toast(error.message); else { toast("Listo"); admin(el); } };
-  $("#add", el).onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); up([{ email: f.get("email"), pedido: f.get("pedido").trim(), nombre: f.get("nombre").trim() || null }]); };
+  $("#add", el).onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); const ex = f.get("extras"); up([{ email: f.get("email"), pedido: f.get("pedido").trim(), nombre: f.get("nombre").trim() || null, extras: ex ? [ex] : [] }]); };
   $("#bk2", el).onclick = () => { const rows = $("#bulk", el).value.split("\n").map(l => l.split(/[,;\t]/).map(x => x.trim())).filter(c => c[0]?.includes("@")).map(c => ({ email: c[0], pedido: c[1] || null, nombre: c[2] || null })); if (rows.length) up(rows); };
   const fn = async body => { const { data: s } = await sb.auth.getSession(); const r = await fetch(`${CFG.supabaseUrl}/functions/v1/gestion`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: `Bearer ${s.session.access_token}` }, body: JSON.stringify(body) }); return r.json(); };
   box.onclick = async e => {
-    const b = e.target.closest("[data-rv],[data-ra],[data-rs],[data-ub]"); if (!b) return;
+    const b = e.target.closest("[data-rv],[data-ra],[data-rs],[data-ub],[data-tx]"); if (!b) return;
+    if (b.dataset.tx) { const m = data.find(x => x.email === b.dataset.em), x = new Set(m.extras || []); x.has(b.dataset.tx) ? x.delete(b.dataset.tx) : x.add(b.dataset.tx);
+      const { error } = await sb.from("mf_miembros").update({ extras: [...x] }).eq("email", m.email); if (error) toast(error.message); admin(el); return; }
     if (b.dataset.rv && confirm(`¿Quitar el acceso a ${b.dataset.rv}?`)) { await sb.from("mf_miembros").update({ estado: "revocado" }).eq("email", b.dataset.rv); admin(el); }
     if (b.dataset.ra) { await sb.from("mf_miembros").update({ estado: "activo" }).eq("email", b.dataset.ra); admin(el); }
     if (b.dataset.ub) { await fn({ accion: "desbloquear", email: b.dataset.ub }); admin(el); }
@@ -821,7 +949,7 @@ async function admin(el) {
 /* ===== Arranque ===== */
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); window._bip = e; });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-API.init().then(render).catch(e => { console.error(e); root.innerHTML = `<div class="login"><h1>No pudimos cargar</h1><p class="mut">Revisá tu conexión y recargá.</p><a class="btn wa" href="${waLink()}">Escribinos</a></div>`; });
+API.init().then(render).catch(e => { console.error(e); root.innerHTML = `<div class="login"><h1>No pudimos cargar</h1><p class="mut">Revisá tu conexión y recargá la página.</p></div>`; });
 </script>
 </body>
 </html>
