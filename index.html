@@ -178,6 +178,15 @@ ul.ok li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;borde
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:8px 0}
 .seg button{flex:1;padding:9px 4px;border-radius:9px;font-size:13px;font-weight:700;color:var(--tx2)}
 .seg button.on{background:var(--az);color:#fff}
+.nav button{font-size:10.5px}
+.nav button.gold{color:var(--dor)} .nav button.gold svg{stroke:var(--dor)}
+svg.fig{width:100%;height:auto;display:block;stroke:none}
+svg.pat{width:100%;height:auto;display:block;stroke:none}
+.ic.th{background:var(--card2) center/cover no-repeat;overflow:hidden}
+.ic.fg{width:60px;height:44px;background:#111729;padding:0} .ic.fg svg.fig{width:60px;height:44px}
+.rc .im svg.fig{height:100%;width:100%}
+table.cmp td{font-size:13.5px} table.cmp svg{width:17px;height:17px;stroke:var(--vd);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+table.cmp td[style*="dor"] svg{stroke:var(--dor)}
 </style>
 </head>
 <body>
@@ -202,7 +211,7 @@ const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.get
 const addDias = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 const diffDias = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
 const toast = t => { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); };
-const waLink = txt => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt || "Hola! Soy miembro del Plan Pro de Método Firme y tengo una consulta:")}`;
+const waLink = txt => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt || "Hola! Soy miembro Premium de Método Firme y tengo una consulta:")}`;
 const safeUrl = u => /^https:\/\//.test(String(u || "")) ? String(u) : "#";
 
 /* ===== Íconos (trazos SVG) ===== */
@@ -252,6 +261,51 @@ const svg = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
 const ic = (n, cl = "") => `<div class="ic ${cl}">${svg(IC[n])}</div>`;
 const i = (n, cl = "") => `<span class="i ${cl}">${svg(IC[n])}</span>`;
 const chev = `<span class="ch">${svg(IC.chev)}</span>`;
+const FOTO = {"mente": "https://images.unsplash.com/photo-1604078893234-ff3a1a5d5292?auto=format&fit=crop&w=400&q=70", "biblioteca": "https://images.unsplash.com/photo-1758523668629-84908c91a66c?auto=format&fit=crop&w=400&q=70", "secretos": "https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?auto=format&fit=crop&w=400&q=70", "desafios": "https://images.unsplash.com/photo-1611324204543-ecc01e953173?auto=format&fit=crop&w=400&q=70", "noche": "https://images.unsplash.com/photo-1529521001454-2cf987c34008?auto=format&fit=crop&w=400&q=70", "soporte": "https://images.unsplash.com/photo-1572016047668-5b5e909e1605?auto=format&fit=crop&w=400&q=70", "premium": "https://images.unsplash.com/photo-1492681290082-e932832941e6?auto=format&fit=crop&w=400&q=70", "bici": "https://images.unsplash.com/photo-1528629297340-d1d466945dc5?auto=format&fit=crop&w=400&q=70", "respira": "https://images.unsplash.com/photo-1606510236980-c7cc4e05012a?auto=format&fit=crop&w=400&q=70"};
+const th = u => `<div class="ic th" style="background-image:url('${safeUrl(u)}')"></div>`;
+/* ===== Ilustraciones propias: el mismo personaje en todos los ejercicios ===== */
+const POSE = {
+  acostado: { h: [30, 104], s: [46, 110], p: [100, 110], k1: [124, 82], f1: [148, 119], k2: [120, 84], f2: [142, 119], e1: [66, 115], a1: [86, 116], e2: [66, 113], a2: [86, 114] },
+  puente: { h: [30, 108], s: [47, 111], p: [100, 84], k1: [130, 72], f1: [150, 119], k2: [126, 74], f2: [144, 119], e1: [66, 116], a1: [86, 117], e2: [66, 114], a2: [86, 115] },
+  puente_una: { h: [30, 108], s: [47, 111], p: [100, 84], k1: [130, 72], f1: [150, 119], k2: [134, 70], f2: [172, 58], e1: [66, 116], a1: [86, 117], e2: [66, 114], a2: [86, 115] },
+  sentado: { h: [92, 32], s: [92, 47], p: [96, 86], k1: [128, 86], f1: [128, 119], k2: [124, 88], f2: [122, 119], e1: [104, 68], a1: [122, 84], e2: [100, 70], a2: [116, 86], silla: 1 },
+  parado: { h: [100, 20], s: [100, 35], p: [100, 72], k1: [102, 96], f1: [104, 119], k2: [98, 96], f2: [96, 119], e1: [103, 54], a1: [105, 72], e2: [97, 54], a2: [95, 72] },
+  sentadilla: { h: [104, 40], s: [100, 54], p: [86, 88], k1: [118, 94], f1: [112, 119], k2: [114, 96], f2: [106, 119], e1: [122, 64], a1: [146, 64], e2: [118, 66], a2: [142, 66] },
+  estocada: { h: [104, 30], s: [104, 45], p: [104, 84], k1: [136, 90], f1: [138, 119], k2: [84, 110], f2: [62, 117], e1: [112, 64], a1: [106, 82], e2: [96, 64], a2: [100, 82] },
+  plancha: { h: [36, 84], s: [50, 94], p: [108, 100], k1: [138, 108], f1: [166, 117], k2: [136, 110], f2: [162, 118], e1: [52, 118], a1: [74, 118], e2: [50, 118], a2: [70, 119] },
+  mariposa: { h: [100, 40], s: [100, 55], p: [100, 108], k1: [58, 98], f1: [96, 116], k2: [142, 98], f2: [104, 116], e1: [78, 84], a1: [94, 112], e2: [122, 84], a2: [106, 112], frente: 1 },
+  caminata: { h: [102, 20], s: [100, 35], p: [100, 72], k1: [114, 94], f1: [124, 119], k2: [92, 96], f2: [78, 117], e1: [110, 54], a1: [120, 66], e2: [90, 54], a2: [82, 66] },
+  respirar: { h: [30, 104], s: [46, 110], p: [100, 110], k1: [124, 82], f1: [148, 119], k2: [120, 84], f2: [142, 119], e1: [62, 100], a1: [82, 102], e2: [66, 113], a2: [86, 114] }
+};
+const FIGMAP = { lentos: ["acostado", 1], rapidos: ["acostado", 1], ascensor: ["sentado", 1], pulsos: ["acostado", 1], parado: ["parado", 1], respiracion: ["respirar", 0], puente: ["puente", 0], puente_kegel: ["puente", 1], puente_una: ["puente_una", 0], mariposa: ["mariposa", 0], sentadilla: ["sentadilla", 0], sentadilla_kegel: ["sentadilla", 1], estocada: ["estocada", 0], plancha: ["plancha", 0], relajacion: ["acostado", 0], cardio: ["caminata", 0] };
+function figura(nombre, pelvis = false, extra = "") {
+  const P = POSE[nombre]; if (!P) return "";
+  const L = (a, b, c, w = 9) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const lejos = "#4A5FB0", cerca = "#8FA4F5", torso = "#7C93F0";
+  let s = `<svg viewBox="0 0 200 135" class="fig"><defs><radialGradient id="pg"><stop offset="0" stop-color="#FF5A5F" stop-opacity=".95"/><stop offset=".55" stop-color="#E5484D" stop-opacity=".45"/><stop offset="1" stop-color="#E5484D" stop-opacity="0"/></radialGradient></defs>`;
+  s += `<rect x="14" y="121" width="172" height="6" rx="3" fill="#263055"/>`;
+  if (P.silla) s += `<rect x="78" y="90" width="40" height="6" rx="3" fill="#3A4670"/><line x1="82" y1="96" x2="82" y2="121" stroke="#3A4670" stroke-width="4"/><line x1="114" y1="96" x2="114" y2="121" stroke="#3A4670" stroke-width="4"/><line x1="80" y1="90" x2="76" y2="52" stroke="#3A4670" stroke-width="4" stroke-linecap="round"/>`;
+  s += L(P.p, P.k2, lejos) + L(P.k2, P.f2, lejos) + L(P.s, P.e2, lejos, 7) + L(P.e2, P.a2, lejos, 7);
+  s += L(P.s, P.p, torso, 14);
+  if (pelvis) s += `<circle cx="${P.p[0]}" cy="${P.p[1]}" r="20" fill="url(#pg)"><animate attributeName="r" values="14;21;14" dur="2s" repeatCount="indefinite"/></circle>`;
+  s += L(P.p, P.k1, cerca) + L(P.k1, P.f1, cerca) + L(P.s, P.e1, cerca, 7) + L(P.e1, P.a1, cerca, 7);
+  s += `<circle cx="${P.h[0]}" cy="${P.h[1]}" r="10" fill="#E9C4A0"/><path d="M${P.h[0] - 10} ${P.h[1] - 2}a10 10 0 0 1 20 0z" fill="#3B2A20"/>`;
+  return s + extra + `</svg>`;
+}
+/* Patrón de contracción de cada Kegel (cómo se aprieta en el tiempo) */
+function patron(k) {
+  const pts = {
+    lentos: "0,40 8,40 16,8 56,8 64,40 104,40 112,8 152,8 160,40 200,40",
+    rapidos: "0,40 10,40 14,10 18,40 30,40 34,10 38,40 50,40 54,10 58,40 70,40 74,10 78,40 90,40 94,10 98,40 110,40 114,10 118,40 130,40 134,10 138,40 150,40 154,10 158,40 200,40",
+    ascensor: "0,40 10,40 12,30 40,30 42,20 70,20 72,8 100,8 102,20 130,20 132,30 160,30 162,40 200,40",
+    pulsos: "0,40 10,40 16,16 60,16 62,6 66,16 72,16 74,6 78,16 84,16 86,6 90,16 120,16 128,40 200,40",
+    parado: "0,40 8,40 16,10 64,10 72,40 112,40 120,10 168,10 176,40 200,40",
+    relajacion: "0,8 40,8 120,40 200,40"
+  }[k];
+  if (!pts) return "";
+  return `<svg viewBox="0 0 200 48" class="pat"><line x1="0" y1="40" x2="200" y2="40" stroke="#263055" stroke-width="2"/><polyline points="${pts}" fill="none" stroke="#FF6B70" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="6" fill="#6E7899" font-size="7">apretado</text><text x="166" y="36" fill="#6E7899" font-size="7">suelto</text></svg>`;
+}
+
 
 /* ===== Datos (Supabase, o demo local con ?demo y los .json al lado) ===== */
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -294,7 +348,7 @@ const API = {
       S.perfil = JSON.parse(localStorage.getItem("mf_demo_perfil") || "null");
       S.reg = JSON.parse(localStorage.getItem("mf_demo_reg") || "{}");
       S.tests = JSON.parse(localStorage.getItem("mf_demo_tests") || "[]");
-      S.admin = true; S.verComo = localStorage.getItem("mf_ver") || "base"; return;
+      S.admin = true; S.verComo = localStorage.getItem("mf_ver") || "base"; S.diasVer = +localStorage.getItem("mf_dias") || 30; return;
     }
     const [c, p, r, t, a, m] = await Promise.all([
       sb.from("mf_contenido").select("clave,data").in("clave", ["app", "recetario", "pro"]),
@@ -302,13 +356,14 @@ const API = {
       sb.from("mf_registros").select("*").eq("user_id", S.user.id).gte("fecha", addDias(hoyISO(), -200)),
       sb.from("mf_tests").select("*").eq("user_id", S.user.id).order("creado_en"),
       sb.rpc("mf_es_admin"),
-      sb.from("mf_miembros").select("extras").eq("email", (S.user.email || "").toLowerCase()).maybeSingle()
+      sb.from("mf_miembros").select("extras,plan_dias").eq("email", (S.user.email || "").toLowerCase()).maybeSingle()
     ]);
     const rows = {}; (c.data || []).forEach(x => rows[x.clave] = x.data);
     if (!rows.app) { S.sinAcceso = true; return; }
     S.sinAcceso = false;
     S.C = rows.app; S.R = rows.recetario || null; S.P = rows.pro || null;
-    S.perfil = p.data || null; S.admin = !!a.data; S.extras = m.data?.extras || [];
+    S.perfil = p.data || null; S.admin = !!a.data; S.extras = m.data?.extras || []; S.dias = m.data?.plan_dias || null;
+    if (S.admin) S.diasVer = +localStorage.getItem("mf_dias") || 30;
     if (S.admin) S.verComo = localStorage.getItem("mf_ver") || "pro";
     S.reg = {}; (r.data || []).forEach(x => S.reg[x.fecha] = x);
     S.tests = t.data || [];
@@ -343,6 +398,13 @@ const okRec = () => tiene("recetario") && !!S.R;
 const okPro = () => tiene("pro") && !!S.P;
 
 /* ===== Lógica del plan ===== */
+/* Días del plan comprado (7 / 30 / 90). Pro = 6 meses. null = sin tope */
+function totalDias() {
+  if (okPro()) return Math.max(180, S.admin ? 0 : (S.dias || 0));
+  if (S.admin) return S.diasVer || 30;
+  return S.dias || null;
+}
+const vencido = () => { const N = totalDias(); return !!N && diaPlan() > N; };
 const todosNiveles = () => [...S.C.niveles, ...(okPro() ? S.P.niveles : [])];
 const diaPlan = () => S.perfil ? Math.max(1, diffDias(S.perfil.inicio, hoyISO()) + 1) : 1;
 const diaCiclo = () => Math.min(28, diaPlan());
@@ -390,15 +452,16 @@ function render() {
   if (!S.user) return renderLogin();
   if (S.sinAcceso) return renderSinAcceso();
   if (!S.perfil) return renderOnboarding();
-  const vistas = { hoy: vHoy, ent: vEntrenar, com: vComida, pro: vProgreso, mas: vMas };
+  const vistas = { hoy: vHoy, ent: vEntrenar, com: vComida, prem: vPremium, pro: vProgreso, mas: vMas };
   root.innerHTML = `<div class="app"><div class="wrap">${vistas[S.tab]()}</div></div>
-  <nav class="nav"><div class="in">${[["hoy","Hoy"],["ent","Entrenar"],["com","Comida"],["pro","Progreso"],["mas","Más"]].map(([k,l]) =>
-    `<button data-tab="${k}" class="${S.tab===k?"on":""}">${svg(IC[k])}${l}</button>`).join("")}</div></nav>`;
+  <nav class="nav"><div class="in">${[["hoy","Hoy","hoy"],["ent","Entrenar","ent"],["com","Comida","com"],["prem","Premium","crown"],["pro","Progreso","pro"],["mas","Más","mas"]].map(([k,l,n]) =>
+    `<button data-tab="${k}" class="${S.tab===k?"on":""} ${k==="prem"?"gold":""}">${svg(IC[n])}${l}</button>`).join("")}</div></nav>`;
   root.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; render(); scrollTo(0, 0); });
   bind(root);
 }
 function bind(el) {
   el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => abrir(b.dataset.go, b.dataset.arg));
+  el.querySelectorAll("[data-tab2]").forEach(b => b.onclick = () => { detenerPlayer(); S.stack = []; $(".scr")?.remove(); S.tab = b.dataset.tab2; render(); scrollTo(0, 0); });
   el.querySelectorAll("[data-mark]").forEach(b => b.onclick = async () => {
     const k = b.dataset.mark, f = b.dataset.fecha || hoyISO();
     const val = !(S.reg[f]?.[k]);
@@ -491,35 +554,71 @@ function vHoy() {
   const hechos = ["sesion", "desafio", "cardio"].filter(k => r[k]).length;
   const pct = hechos / 3, C = 2 * Math.PI * 52;
   const bi = (diaPlan() - 1) % S.C.batidos.length, batido = S.C.batidos[bi];
-  const terminado = diaPlan() > 28;
+  const TD = totalDias(), terminado = diaPlan() > 28 && (!TD || TD > 28) && !vencido();
   const h = new Date().getHours(), saludo = h < 12 ? "Buen día" : h < 20 ? "Buenas tardes" : "Buenas noches";
   return `
   <div class="top">${marca(CFG.doctor, CFG.marca)}
     <button class="av" data-go="perfil">${esc((S.perfil.nombre || "?")[0].toUpperCase())}</button></div>
   <p class="mut" style="margin:0">${saludo}, ${esc(S.perfil.nombre)}</p>
-  <h1>${terminado ? "Completaste los 28 días" : `Día ${d} de 28`}</h1>
-  <p class="mut sm" style="margin-bottom:16px">Nivel ${N.id} · ${esc(N.nombre)} · Semana ${semana()}</p>
+  <div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+    <h1 style="margin:0">${TD ? `Día ${Math.min(diaPlan(), TD)} de ${TD}` : `Día ${d} de 28`}</h1>
+    ${!okPro() && S.C.tienda?.extender ? `<button class="pill d" data-go="extender" style="padding:8px 11px">${svg(IC.lock)} Desbloquear más días</button>` : ""}</div>
+  ${TD ? `<div class="pbar" style="margin:10px 0 6px"><i style="width:${Math.min(100, diaPlan() / TD * 100)}%"></i></div>` : ""}
+  <p class="mut sm" style="margin-bottom:16px">Nivel ${N.id} · ${esc(N.nombre)} · Semana ${semana()}${okPro() ? " · Premium" : ""}</p>
+  ${vencido() ? `<div class="unlock"><div class="row">${ic("lock", "d")}<div class="grow"><h3 style="margin:0">Terminaron tus ${TD} días</h3><div class="mut sm">Tu progreso queda guardado. Sumá más días para seguir con las sesiones.</div></div></div>
+    <button class="btn gold" style="margin-top:12px" data-go="extender">Desbloquear más días</button>
+    <button class="btn sec2" style="margin-top:8px" data-tab2="prem">${svg(IC.crown)} Ver Premium (6 meses)</button></div>` : ""}
   ${terminado ? `<div class="card gold"><h3>Ciclo completado</h3><p class="mut sm">Hacé el test en Progreso y arrancá un nuevo ciclo, idealmente un nivel más arriba. Lo que construiste se mantiene entrenando.</p><button class="btn" data-go="nuevociclo">Empezar nuevo ciclo</button></div>` : ""}
-  <div class="card hi"><div class="row">
+  ${vencido() ? "" : `<div class="card hi"><div class="row">
     <div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="52" stroke="#263055" stroke-width="10" fill="none"/>
       <circle cx="59" cy="59" r="52" stroke="${pct === 1 ? "#3DD68C" : "#7C93F0"}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" style="transition:stroke-dashoffset .6s"/></svg>
       <div class="c"><b>${hechos}/3</b><span>Hoy</span></div></div>
     <div class="grow"><div class="row" style="gap:8px;margin-bottom:6px"><span class="pill d">${svg(IC.flame)} ${racha()} ${racha() === 1 ? "día" : "días"} seguidos</span></div>
       <p class="sm mut" style="margin:0">${pct === 1 ? "Día completo. Así se construye la firmeza." : "Completá las 3 tareas de hoy para sumar a tu racha."}</p></div>
-  </div></div>
+  </div></div>`}
 
-  <div class="sec"><h2>Tus tareas de hoy</h2></div>
+  ${vencido() ? "" : `<div class="sec"><h2>Tus tareas de hoy</h2></div>
   <button class="list-btn" data-go="player">
     ${ic(r.sesion ? "check" : "play", r.sesion ? "g" : "")}
     <div class="grow"><b>Sesión guiada</b><div class="mut sm">${durSesion(cfg)} min · ${cfg.series} series</div></div>
     <span class="pill ${r.sesion ? "g" : ""}">${r.sesion ? "Hecha" : "Empezar"}</span></button>
   <button class="chk ${r.desafio ? "on" : ""}" data-mark="desafio"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Desafío del día</div><b class="t">${esc(des.t)}</b><div class="mut sm">${esc(des.x)}</div></div></button>
-  <button class="chk ${r.cardio ? "on" : ""}" data-mark="cardio"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Circulación</div><b class="t">${cfg.cardio} min de cardio</b><div class="mut sm">Caminata rápida, bici o trote suave.</div></div></button>
-
+  <button class="chk ${r.cardio ? "on" : ""}" data-mark="cardio"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Circulación</div><b class="t">${cfg.cardio} min de cardio</b><div class="mut sm">Caminata rápida, bici o trote suave.</div></div></button>`}
+  ${okPro() ? "" : bannerPremium()}
   <div class="sec"><h2>Batido de hoy</h2><button class="linkbtn" data-go="batidos">Ver todos</button></div>
   <button class="rc" data-go="batido" data-arg="${bi}" style="display:flex;align-items:stretch">
     <div class="im" style="width:120px;aspect-ratio:auto;flex:none;background-image:url('${safeUrl(batido.img)}')"></div>
     <div class="tx"><b>${esc(batido.n)}</b><span>${esc(batido.cuando)}</span></div></button>`;
+}
+
+function bannerPremium() {
+  return `<button class="list-btn" data-tab2="prem" style="border-color:#4A3F25;background:linear-gradient(145deg,#2B2618,#161D33 80%);margin-top:14px">${th(FOTO.premium)}
+    <div class="grow"><b>Tu plan está incompleto</b><div class="mut sm">Te faltan ${S.C.tienda.pro.items.length} herramientas Premium para que el resultado dure</div></div><span class="pill d">${svg(IC.crown)} Ver</span></button>`;
+}
+/* --- Premium --- */
+function vPremium() {
+  if (okPro()) return SCR.plan_pro();
+  const T = S.C.tienda.pro;
+  const perd = [
+    ["WhatsApp con el equipo", "Consultas 1 a 1 durante 6 meses", FOTO.soporte],
+    ["Niveles Avanzado y Élite", "Cuando el básico te quede corto", null, "sentadilla"],
+    ["Protocolo de control", "Para durar más y manejar el momento", null, "respirar"],
+    ["Guía para la pareja", "Cómo hablarlo y sumarla al plan", FOTO.noche],
+    ["Plan de 6 meses en 3 fases", "Fuerza, control y mantenimiento", FOTO.premium],
+    ["Recetario completo", "20 recetas más con foto", S.C.alimentacion.img]
+  ];
+  const fila = (t, a, bb) => `<tr><td>${t}</td><td class="center">${a ? svg(IC.check) : "<span class='mut3'>—</span>"}</td><td class="center" style="color:var(--dor)">${bb ? svg(IC.check) : ""}</td></tr>`;
+  return `<div class="hero" style="background-image:url('${safeUrl(FOTO.premium)}')"><div class="ov"><span class="badge-premium">${i("crown", "s")} Premium</span><h1 style="margin:8px 0 0">${esc(T.t)}</h1></div></div>
+  <p class="mut">${esc(T.sub)}</p>
+  <div class="sec"><h2>Lo que te estás perdiendo</h2></div>
+  <div class="grid2">${perd.map(([t, d, img, fg]) => `<button class="rc lk" data-go="plan_pro">${img ? `<div class="im" style="background-image:url('${safeUrl(img)}')"></div>` : `<div class="im" style="background:#111729">${figura(fg, true)}</div>`}<div class="tx"><b>${t}</b><span>${d}</span></div></button>`).join("")}</div>
+  <div class="sec"><h2>Básico vs Premium</h2></div>
+  <div class="card" style="padding:8px 12px"><table class="table cmp"><tr><td></td><td class="center mut xs">Básico</td><td class="center xs" style="color:var(--dor)">Premium</td></tr>
+    ${fila("Sesión guiada y niveles 1 y 2", 1, 1)}${fila("Menú, batidos y 6 recetas", 1, 1)}${fila("Respiraciones y test de firmeza", 1, 1)}
+    ${fila("Niveles 3 y 4", 0, 1)}${fila("Protocolo de control", 0, 1)}${fila("Guía para la pareja", 0, 1)}${fila("Recetario completo", 0, 1)}${fila("Plan de 6 meses", 0, 1)}${fila("WhatsApp con el equipo", 0, 1)}</table></div>
+  <div class="unlock"><div class="row"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único · 6 meses</span></div>
+    <a class="btn gold" style="text-decoration:none;margin-top:12px" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.crown)} Pasarme a Premium</a>
+    <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app.</p></div>`;
 }
 
 /* --- Entrenar --- */
@@ -528,7 +627,7 @@ function vEntrenar() {
   const bloque = (t, d) => `<div class="row" style="padding:8px 0"><div class="grow"><b>${t}</b></div><span class="mut sm">${d}</span></div>`;
   const bloqueados = okPro() ? [] : (S.C.niveles_pro || []);
   return `<h1>Entrenar</h1><p class="mut">Nivel ${N.id} · ${esc(N.nombre)} · Semana ${semana()} de 4</p>
-  <div class="card hi" style="margin-top:14px"><div class="tag">Sesión de hoy · ${durSesion(cfg)} min</div>
+  <div class="card hi" style="margin-top:14px"><div style="background:#111729;border-radius:14px;margin-bottom:10px">${figura("acostado", true)}</div><div class="tag">Sesión de hoy · ${durSesion(cfg)} min</div>
     ${bloque("Kegel lentos", `${cfg.lentos.reps} × ${cfg.lentos.c}s`)}
     ${bloque("Kegel rápidos", `${cfg.rapidos.reps} pulsos`)}
     ${cfg.ascensor ? bloque("El ascensor", `${cfg.ascensor} rep.`) : ""}
@@ -536,13 +635,14 @@ function vEntrenar() {
     ${cfg.parado ? bloque("Última serie de pie", "Sí") : ""}
     ${bloque("Series", `× ${cfg.series}`)}
     <button class="btn" style="margin-top:12px" data-go="player">${svg(IC.play)} Empezar sesión guiada</button></div>
-  <div class="card"><div class="row">${ic("run", "g")}<div class="grow"><b>Cardio: ${cfg.cardio} min</b><div class="mut sm">${esc(S.C.cardio_tip)}</div></div></div></div>
+  <div class="card"><div class="grid2" style="margin-bottom:10px"><div style="background:#111729;border-radius:12px">${figura("caminata")}</div><div class="im" style="border-radius:12px;background:url('${safeUrl(FOTO.bici)}') center/cover"></div></div>
+    <b>Cardio: ${cfg.cardio} min</b><div class="mut sm">${esc(S.C.cardio_tip)}</div></div>
 
   <div class="sec"><h2>Niveles</h2></div>
   ${todosNiveles().map(n => `<button class="card lvl ${n.id === N.id ? "on" : ""}" style="width:100%;text-align:left" data-go="nivel" data-arg="${n.id}">
     <div class="n">${n.id}</div><div class="grow"><b>${esc(n.nombre)}</b> ${n.id === N.id ? '<span class="pill">Actual</span>' : ""}<div class="mut sm">${esc(n.sub)}</div></div></button>`).join("")}
-  ${bloqueados.map(n => `<button class="card lvl" style="width:100%;text-align:left;opacity:.75" data-go="plan_pro">
-    <div class="n">${svg(IC.lock).replace("<svg", '<svg style="width:18px;height:18px;stroke:var(--dor);fill:none;stroke-width:2"')}</div><div class="grow"><b>${esc(n.nombre)}</b> <span class="pill d">Pro</span><div class="mut sm">${esc(n.sub)}</div></div></button>`).join("")}
+  ${bloqueados.map(n => `<button class="card lvl" style="width:100%;text-align:left;opacity:.75" data-tab2="prem">
+    <div class="n">${svg(IC.lock).replace("<svg", '<svg style="width:18px;height:18px;stroke:var(--dor);fill:none;stroke-width:2"')}</div><div class="grow"><b>${esc(n.nombre)}</b> <span class="pill d">Premium</span><div class="mut sm">${esc(n.sub)}</div></div></button>`).join("")}
 
   <div class="sec"><h2>Técnica</h2></div>
   ${["lentos", "rapidos", "ascensor", "pulsos", "relajacion"].map(e => exAcc(e)).join("")}
@@ -550,8 +650,9 @@ function vEntrenar() {
 }
 function exAcc(k) {
   const e = S.C.ejercicios[k]; if (!e) return "";
-  return `<details class="acc"><summary><span class="ic" style="width:36px;height:36px">${svg(IC.ent)}</span><span><b>${esc(e.nombre)}</b><div class="mut xs">${esc(e.zona)}</div></span></summary>
-  <div class="b"><ol class="steps">${e.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol><p class="sm" style="margin:10px 0 0;color:var(--dor)">${esc(e.tip)}</p></div></details>`;
+  const [po, pel] = FIGMAP[k] || ["acostado", 0];
+  return `<details class="acc"><summary><span class="ic th fg">${figura(po, !!pel)}</span><span><b>${esc(e.nombre)}</b><div class="mut xs">${esc(e.zona)}</div></span></summary>
+  <div class="b"><div style="background:#111729;border-radius:14px;padding:4px 8px;margin-bottom:10px">${figura(po, !!pel)}${patron(k) ? `<div class="tag" style="margin:4px 0 0">Cómo se aprieta</div>${patron(k)}` : ""}</div>${pel ? `<p class="xs mut" style="margin:0 0 8px"><span style="color:#FF6B70">●</span> La zona marcada es el músculo que trabajás: el que usás para cortar el chorro de orina.</p>` : ""}<ol class="steps">${e.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol><p class="sm" style="margin:10px 0 0;color:var(--dor)">${esc(e.tip)}</p></div></details>`;
 }
 
 /* --- Comida --- */
@@ -640,12 +741,11 @@ function logros() {
 
 /* --- Más --- */
 function vMas() {
-  const it = (go, n, cl, t, d) => `<button class="list-btn" data-go="${go}">${ic(n, cl)}<div class="grow"><b>${t}</b><div class="mut sm">${d}</div></div>${chev}</button>`;
+  const it = (go, n, cl, t, d) => `<button class="list-btn" data-go="${go}">${FOTO[go] ? th(FOTO[go]) : ic(n, cl)}<div class="grow"><b>${t}</b><div class="mut sm">${d}</div></div>${chev}</button>`;
   const T = S.C.tienda?.pro;
   return `<h1>Más</h1><p class="mut">Todo tu programa.</p><div style="margin-top:14px"></div>
-  ${okPro()
-    ? `<button class="list-btn" data-go="plan_pro" style="border-color:#4A3F25;background:linear-gradient(145deg,#2B2618,#161D33 80%)">${ic("crown", "d")}<div class="grow"><b>Tu Plan Pro</b><div class="mut sm">Fases, protocolo de control, guía y WhatsApp</div></div>${chev}</button>`
-    : T ? `<button class="list-btn" data-go="plan_pro" style="border-color:#4A3F25;background:linear-gradient(145deg,#2B2618,#161D33 80%)">${ic("crown", "d")}<div class="grow"><b>Plan Pro · 6 meses</b><div class="mut sm">Seguimiento personal y lo que falta para que dure</div></div><span class="pill d">${svg(IC.lock)} Pro</span></button>` : ""}
+  ${okPro() ? "" : bannerPremium()}
+  ${it("noche", "moon", "d", "Protocolo Noche Firme", "Qué comer y hacer el día del encuentro")}
   ${it("mente", "wind", "", "Mente en calma", "Respiraciones guiadas para la ansiedad")}
   ${it("biblioteca", "book", "", "Biblioteca", `${S.C.biblioteca.length} lecturas de 2 minutos`)}
   ${it("secretos", "key", "d", "Lo que no te cuentan", "Datos de consultorio")}
@@ -671,7 +771,7 @@ const ventaRecetario = () => { const T = S.C.tienda.recetario; return `<div clas
   <ul class="ok"><li>20 recetas con foto, ingredientes y paso a paso</li><li>Platos argentinos de todos los días, sin productos raros</li><li>Queda en tu app para siempre</li></ul>
   <div class="row" style="margin:6px 0 12px"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único</span></div>
   <a class="btn gold" style="text-decoration:none" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.lock)} Desbloquear recetario</a>
-  <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app. También viene incluido en el Plan Pro.</p></div>`; };
+  <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app. También viene incluido en Premium.</p></div>`; };
 const SCR = {
   receta: k => { const r = buscarReceta(k); if (!r) return "No encontrado"; return `<div class="hero" style="background-image:url('${safeUrl(r.img)}')"></div>
     <span class="pill g">${esc(r.tipo)}</span> <span class="pill">${svg(IC.clock)} ${r.min} min</span><h1 style="margin-top:10px">${esc(r.n)}</h1>
@@ -713,14 +813,14 @@ const SCR = {
     ${n.id === S.perfil.nivel ? `<button class="btn" disabled>Es tu nivel actual</button>` : `<button class="btn" id="cambiar">Pasar a este nivel</button><p class="mut xs center" style="margin-top:8px">Seguís en el mismo día del plan; cambia la intensidad.</p>`}`; },
   plan_pro: () => {
     const T = S.C.tienda.pro;
-    if (!okPro()) return `<div class="hero" style="background-image:url('https://images.unsplash.com/photo-1744060204728-f68e434a3edf?auto=format&fit=crop&w=800&q=70')"><div class="ov"><span class="badge-premium">${i("crown", "s")} Plan Pro</span></div></div>
+    if (!okPro()) return `<div class="hero" style="background-image:url('${safeUrl(FOTO.premium)}')"><div class="ov"><span class="badge-premium">${i("crown", "s")} Plan Pro</span></div></div>
       <h1>${esc(T.t)}</h1><p class="mut">${esc(T.sub)}</p>
       <ul class="ok">${T.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <div class="unlock"><div class="row"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único</span></div>
-      <a class="btn gold" style="text-decoration:none;margin-top:12px" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.crown)} Pasarme al Plan Pro</a>
+      <a class="btn gold" style="text-decoration:none;margin-top:12px" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.crown)} Pasarme a Premium</a>
       <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app.</p></div>`;
     const P = S.P;
-    return `<span class="badge-premium">${i("crown", "s")} Plan Pro</span><h1 style="margin-top:12px">Tu plan de 6 meses</h1><p class="mut">Fuerza, control y mantenimiento, con seguimiento personal.</p>
+    return `<span class="badge-premium">${i("crown", "s")} Premium</span><h1 style="margin-top:12px">Tu plan de 6 meses</h1><p class="mut">Fuerza, control y mantenimiento, con seguimiento personal.</p>
       <a class="btn" style="text-decoration:none;background:#1FAF55;margin:14px 0 6px" href="${waLink(P.whatsapp_txt)}" target="_blank" rel="noopener">${svg(IC.chat)} Escribir al equipo por WhatsApp</a>
       <p class="mut xs center">${esc(P.horario)}</p>
       <div class="sec"><h2>Las 3 fases</h2></div>
@@ -731,6 +831,13 @@ const SCR = {
       <button class="list-btn" data-go="recetario">${ic("chef", "d")}<div class="grow"><b>Recetario Firme</b><div class="mut sm">Incluido en tu plan</div></div>${chev}</button>
       <p class="mut sm" style="margin-top:10px">Los niveles Avanzado y Élite ya están habilitados en Entrenar.</p>`;
   },
+  extender: () => { const T = S.C.tienda.extender, TD = totalDias(); return `<div class="hero sm" style="background-image:url('${safeUrl(FOTO.desafios)}')"></div>
+    <h1>${esc(T.t)}</h1><p class="mut">${TD ? `Tu plan actual es de ${TD} días. ` : ""}${esc(T.sub)}</p>
+    <ul class="ok">${T.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="unlock"><div class="row"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único</span></div>
+    <a class="btn gold" style="text-decoration:none;margin-top:12px" href="${safeUrl(T.link)}" target="_blank" rel="noopener">Desbloquear más días</a>
+    <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y los días se suman solos.</p></div>
+    <button class="btn sec2" data-tab2="prem">${svg(IC.crown)} O pasate a Premium: 6 meses con seguimiento</button>`; },
   control: () => { const P = S.P?.control; if (!P || !okPro()) return SCR.plan_pro(); return `<h1>${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
     ${P.pasos.map(p => `<div class="card"><b>${esc(p.h)}</b><div class="mut sm">${esc(p.x)}</div></div>`).join("")}`; },
   pareja: () => { const P = S.P?.pareja; if (!P || !okPro()) return SCR.plan_pro(); return `<h1>${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
@@ -744,7 +851,8 @@ const SCR = {
     <div class="card"><div class="field"><label>Nombre</label><input id="pn" value="${esc(p.nombre)}"></div><button class="btn sec2" id="gn">Guardar nombre</button></div>
     <div class="card"><b>Sesión guiada</b>${[["sonido", "Sonido"], ["voz", "Voz que te guía"], ["vibracion", "Vibración (Android)"]].map(([k, t]) =>
       `<div class="row" style="justify-content:space-between;padding:8px 0"><span>${t}</span><button class="btn sm ${p[k] ? "" : "sec2"}" data-pref="${k}">${p[k] ? "Activado" : "Desactivado"}</button></div>`).join("")}</div>
-    ${S.admin ? `<div class="card"><b>Ver la app como</b><div class="mut xs">Solo admin: para revisar qué ve cada comprador.</div><div class="seg">${[["base", "Básico"], ["recetario", "+ Recetario"], ["pro", "Pro"]].map(([k, t]) => `<button data-ver="${k}" class="${S.verComo === k ? "on" : ""}">${t}</button>`).join("")}</div></div>` : ""}
+    ${S.admin ? `<div class="card"><b>Ver la app como</b><div class="mut xs">Solo admin: para revisar qué ve cada comprador.</div><div class="seg">${[["base", "Básico"], ["recetario", "+ Recetario"], ["pro", "Pro"]].map(([k, t]) => `<button data-ver="${k}" class="${S.verComo === k ? "on" : ""}">${t}</button>`).join("")}</div>
+      <div class="mut xs" style="margin-top:6px">Plan comprado (si no es Premium)</div><div class="seg">${[7, 30, 90].map(d => `<button data-dias="${d}" class="${S.diasVer === d ? "on" : ""}">${d === 7 ? "1 semana" : d === 30 ? "1 mes" : "3 meses"}</button>`).join("")}</div></div>` : ""}
     <button class="list-btn" data-go="instalar">${ic("phone")}<div class="grow"><b>Instalar como app</b><div class="mut sm">Ícono en tu pantalla de inicio</div></div>${chev}</button>
     <button class="list-btn" data-go="nuevociclo">${ic("refresh", "d")}<div class="grow"><b>Reiniciar plan</b><div class="mut sm">Volver al día 1, con el nivel que elijas</div></div>${chev}</button>
     <button class="btn ghost" id="out" style="margin-top:10px">Cerrar sesión</button>`; },
@@ -762,7 +870,7 @@ const SCR = {
   fin: () => { const dz = S.C.desafios[diaCiclo() - 1]; return `<div class="center" style="padding-top:12vh"><div class="ic d" style="width:84px;height:84px;border-radius:26px;margin:0 auto 16px">${svg(IC.trophy).replace("<svg", '<svg style="width:42px;height:42px"')}</div><h1>¡Sesión completa!</h1>
     <p class="mut">Día ${diaCiclo()} hecho. Racha: ${racha()} ${racha() === 1 ? "día" : "días"}.</p>
     <div class="card gold" style="text-align:left;margin-top:18px"><div class="tag" style="color:var(--dor)">Para hoy</div><b>${esc(dz.t)}</b><div class="mut sm">${esc(dz.x)}</div></div>
-    <button class="btn" id="ok" style="margin-top:12px">Listo</button></div>`; },
+    <button class="btn" id="ok" style="margin-top:12px">Listo</button>${okPro() ? "" : `<div style="text-align:left">${bannerPremium()}</div>`}</div>`; },
   admin: () => `<h1>Panel admin</h1><p class="mut">Miembros con acceso a la app.</p><div id="adm"><div class="spin" style="margin:30px auto"></div></div>`
 };
 
@@ -774,6 +882,7 @@ const POST = {
     $("#gn", el).onclick = async () => { await API.guardarPerfil({ nombre: $("#pn", el).value.trim() || S.perfil.nombre }); toast("Guardado"); };
     el.querySelectorAll("[data-pref]").forEach(b => b.onclick = async () => { await API.guardarPerfil({ [b.dataset.pref]: !S.perfil[b.dataset.pref] }); pintarScr(); });
     el.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => { S.verComo = b.dataset.ver; localStorage.setItem("mf_ver", S.verComo); if (!todosNiveles().some(n => n.id === S.perfil.nivel)) S.perfil.nivel = S.C.niveles[S.C.niveles.length - 1].id; pintarScr(); toast("Vista cambiada"); });
+    el.querySelectorAll("[data-dias]").forEach(b => b.onclick = () => { S.diasVer = +b.dataset.dias; localStorage.setItem("mf_dias", S.diasVer); pintarScr(); toast("Vista cambiada"); });
     $("#out", el).onclick = API.logout;
   },
   instalar: el => { const b = $("#inst", el); if (b) b.onclick = () => window._bip.prompt(); },
@@ -786,14 +895,14 @@ const POST = {
       const f = buscarFaq(q);
       setTimeout(() => {
         if (f) decir(esc(f.a), "bot");
-        else if (okPro()) decir(`No tengo una respuesta exacta para eso. Como sos Plan Pro, consultalo directo con el equipo:<div style="margin-top:10px"><a class="btn sm" style="text-decoration:none;display:inline-flex;background:#1FAF55" href="${waLink("Hola! Soy Plan Pro y tengo una consulta: " + q)}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>`, "bot");
-        else decir("No tengo una respuesta exacta para eso. Probá con otras palabras o tocá una de las preguntas de abajo. Si querés que una persona del equipo te responda, el seguimiento personal es parte del Plan Pro (Más › Plan Pro).", "bot");
+        else if (okPro()) decir(`No tengo una respuesta exacta para eso. Como sos Premium, consultalo directo con el equipo:<div style="margin-top:10px"><a class="btn sm" style="text-decoration:none;display:inline-flex;background:#1FAF55" href="${waLink("Hola! Soy Premium y tengo una consulta: " + q)}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>`, "bot");
+        else decir("No tengo una respuesta exacta para eso. Probá con otras palabras o tocá una de las preguntas de abajo. Si querés que una persona del equipo te responda, el seguimiento personal es parte del Plan Pro (pestaña Premium).", "bot");
       }, 450);
     };
     el.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => responder(S.C.faq[b.dataset.fq].q));
     $("#cf", el).onsubmit = e => { e.preventDefault(); const q = $("#cq", el).value.trim(); if (q) { responder(q); $("#cq", el).value = ""; } };
   },
-  player: el => iniciarPlayer(el),
+  player: el => { if (vencido()) { S.stack[S.stack.length - 1] = { id: "extender" }; return pintarScr(); } iniciarPlayer(el); },
   respira: (el, k) => iniciarRespira(el, S.C.mente[k]),
   fin: el => { $("#ok", el).onclick = () => { S.stack = []; $(".scr")?.remove(); render(); }; },
   admin: el => admin(el)
@@ -911,12 +1020,13 @@ async function admin(el) {
   const { data, error } = await sb.from("mf_miembros").select("*").order("creado_en", { ascending: false });
   if (error) { box.innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
   const act = data.filter(m => m.estado === "activo").length, pros = data.filter(m => (m.extras || []).includes("pro")).length;
-  box.innerHTML = `<div class="stats"><div class="stat"><b>${data.length}</b><span>Miembros</span></div><div class="stat"><b>${act}</b><span>Activos</span></div><div class="stat"><b>${pros}</b><span>Plan Pro</span></div></div>
+  box.innerHTML = `<div class="stats"><div class="stat"><b>${data.length}</b><span>Miembros</span></div><div class="stat"><b>${act}</b><span>Activos</span></div><div class="stat"><b>${pros}</b><span>Premium</span></div></div>
   <div class="sec"><h2>Dar acceso</h2></div>
   <form class="card" id="add"><div class="field"><label>Mail del comprador</label><input name="email" type="email" required></div>
     <div class="field"><label>Número de pedido</label><input name="pedido" required></div>
     <div class="field"><label>Nombre (opcional)</label><input name="nombre"></div>
-    <div class="field"><label>Qué compró</label><select name="extras"><option value="">Plan básico</option><option value="recetario">Básico + Recetario</option><option value="pro">Plan Pro (incluye recetario)</option></select></div>
+    <div class="field"><label>Qué compró</label><select name="extras"><option value="">Plan básico</option><option value="recetario">Básico + Recetario</option><option value="pro">Premium (incluye recetario)</option></select></div>
+    <div class="field"><label>Plan comprado</label><select name="dias"><option value="30">1 mes (30 días)</option><option value="7">1 semana (7 días)</option><option value="90">3 meses (90 días)</option></select></div>
     <button class="btn">Habilitar</button></form>
   <details class="acc"><summary>Carga masiva (pegar lista)</summary><div class="b"><p class="mut sm">Una línea por comprador: <b>mail, pedido, nombre</b></p>
     <textarea id="bulk" rows="6" placeholder="juan@mail.com, 1024, Juan"></textarea><button class="btn sec2" id="bk2" style="margin-top:10px">Cargar lista</button></div></details>
@@ -925,18 +1035,19 @@ async function admin(el) {
   const pint = (f = "") => {
     $("#tb", el).innerHTML = data.filter(m => !f || m.email.includes(f) || String(m.pedido || "").includes(f)).slice(0, 200).map(m => { const x = m.extras || []; return `<tr>
       <td><b>${esc(m.email)}</b><div class="mut xs">#${esc(m.pedido || "-")} · ${esc(m.origen || "")} · ${m.user_id ? "entró" : "sin activar"}${m.intentos >= 8 ? " · bloqueado" : ""}</div>
-        <div style="margin-top:5px"><button class="pill ${x.includes("recetario") ? "g" : ""}" data-tx="recetario" data-em="${esc(m.email)}">Recetario ${x.includes("recetario") ? "sí" : "no"}</button> <button class="pill ${x.includes("pro") ? "d" : ""}" data-tx="pro" data-em="${esc(m.email)}">Pro ${x.includes("pro") ? "sí" : "no"}</button></div></td>
+        <div style="margin-top:5px"><button class="pill ${x.includes("recetario") ? "g" : ""}" data-tx="recetario" data-em="${esc(m.email)}">Recetario ${x.includes("recetario") ? "sí" : "no"}</button> <button class="pill ${x.includes("pro") ? "d" : ""}" data-tx="pro" data-em="${esc(m.email)}">Premium ${x.includes("pro") ? "sí" : "no"}</button> <button class="pill" data-dd="${esc(m.email)}">${m.plan_dias ? m.plan_dias + " días" : "Días: sin tope"}</button></div></td>
       <td style="text-align:right;white-space:nowrap">${m.estado === "activo" ? `<button class="pill r" data-rv="${esc(m.email)}">Quitar</button>` : `<button class="pill g" data-ra="${esc(m.email)}">Reactivar</button>`}
       ${m.user_id ? `<button class="pill" data-rs="${esc(m.email)}" style="margin-top:4px">Clave</button>` : ""}${m.intentos >= 8 ? `<button class="pill d" data-ub="${esc(m.email)}">Desbloq.</button>` : ""}</td></tr>`; }).join("") || `<tr><td class="mut">Sin miembros todavía</td></tr>`;
   };
   pint();
   $("#fl", el).oninput = e => pint(e.target.value.trim().toLowerCase());
   const up = async rows => { const { error } = await sb.from("mf_miembros").upsert(rows.map(r => ({ ...r, email: r.email.toLowerCase().trim(), estado: "activo", origen: "manual" })), { onConflict: "email" }); if (error) toast(error.message); else { toast("Listo"); admin(el); } };
-  $("#add", el).onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); const ex = f.get("extras"); up([{ email: f.get("email"), pedido: f.get("pedido").trim(), nombre: f.get("nombre").trim() || null, extras: ex ? [ex] : [] }]); };
+  $("#add", el).onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); const ex = f.get("extras"); up([{ email: f.get("email"), pedido: f.get("pedido").trim(), nombre: f.get("nombre").trim() || null, extras: ex ? [ex] : [], plan_dias: +f.get("dias") }]); };
   $("#bk2", el).onclick = () => { const rows = $("#bulk", el).value.split("\n").map(l => l.split(/[,;\t]/).map(x => x.trim())).filter(c => c[0]?.includes("@")).map(c => ({ email: c[0], pedido: c[1] || null, nombre: c[2] || null })); if (rows.length) up(rows); };
   const fn = async body => { const { data: s } = await sb.auth.getSession(); const r = await fetch(`${CFG.supabaseUrl}/functions/v1/gestion`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: `Bearer ${s.session.access_token}` }, body: JSON.stringify(body) }); return r.json(); };
   box.onclick = async e => {
-    const b = e.target.closest("[data-rv],[data-ra],[data-rs],[data-ub],[data-tx]"); if (!b) return;
+    const b = e.target.closest("[data-rv],[data-ra],[data-rs],[data-ub],[data-tx],[data-dd]"); if (!b) return;
+    if (b.dataset.dd) { const v = prompt(`Días de plan para ${b.dataset.dd} (7, 30, 90…; vacío = sin tope):`); if (v !== null) { const { error } = await sb.from("mf_miembros").update({ plan_dias: v.trim() ? +v : null }).eq("email", b.dataset.dd); if (error) toast(error.message); admin(el); } return; }
     if (b.dataset.tx) { const m = data.find(x => x.email === b.dataset.em), x = new Set(m.extras || []); x.has(b.dataset.tx) ? x.delete(b.dataset.tx) : x.add(b.dataset.tx);
       const { error } = await sb.from("mf_miembros").update({ extras: [...x] }).eq("email", m.email); if (error) toast(error.message); admin(el); return; }
     if (b.dataset.rv && confirm(`¿Quitar el acceso a ${b.dataset.rv}?`)) { await sb.from("mf_miembros").update({ estado: "revocado" }).eq("email", b.dataset.rv); admin(el); }
