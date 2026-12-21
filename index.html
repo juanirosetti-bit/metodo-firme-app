@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0F1C">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Método Firme">
+<title>Método Firme · Dr. Ramírez</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F1C; --bg2:#111729; --card:#161D33; --card2:#1C2440; --line:#263055;
+  --tx:#F2F4FA; --tx2:#A3ACC8; --tx3:#6E7899;
+  --az:#5773D6; --az2:#7C93F0; --azs:rgba(87,115,214,.16);
+  --rj:#E5484D; --vd:#3DD68C; --vds:rgba(61,214,140,.14); --dor:#E8C27A; --dors:rgba(232,194,122,.14);
+  --r:18px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.45}
+body{min-height:100dvh;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 14px;width:100%;outline:none}
+input:focus,textarea:focus{border-color:var(--az)}
+a{color:var(--az2)}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;position:relative;padding-bottom:calc(84px + var(--safe-b))}
+.wrap{padding:calc(16px + var(--safe-t)) 18px 24px}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 10px}
+.mut{color:var(--tx2)} .mut3{color:var(--tx3)} .sm{font-size:13.5px} .xs{font-size:12px}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between}
+.sec h2{font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card.hi{background:linear-gradient(145deg,#1F2A57 0%,#161D33 70%);border-color:#34458A}
+.card.gold{background:linear-gradient(145deg,#2B2618 0%,#161D33 75%);border-color:#4A3F25}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:14px;background:var(--az);color:#fff;font-weight:700;font-size:16px;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.sec2{background:var(--card2);border:1px solid var(--line)}
+.btn.wa{background:#1FAF55}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx2)}
+.btn[disabled]{opacity:.5}
+.btn.sm{padding:10px 14px;font-size:14px;width:auto;border-radius:11px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--azs);color:var(--az2)}
+.pill.g{background:var(--vds);color:var(--vd)} .pill.d{background:var(--dors);color:var(--dor)} .pill.r{background:rgba(229,72,77,.15);color:#FF7A7E}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .dr{width:38px;height:38px;border-radius:10px;background:#fff;color:#111;font-weight:900;font-size:15px;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 0 5px 6px;letter-spacing:-.03em}
+.brand b{display:block;font-size:15px;font-weight:800;line-height:1.1}
+.brand span{display:block;font-size:12px;color:var(--tx2)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,15,28,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 6px calc(8px + var(--safe-b))}
+.nav .in{max-width:520px;margin:0 auto;display:flex}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:600;color:var(--tx3)}
+.nav button.on{color:var(--tx)}
+.nav button.on svg{stroke:var(--az2)}
+.nav svg{width:24px;height:24px;stroke:var(--tx3);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chk{display:flex;align-items:center;gap:14px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;width:100%;text-align:left}
+.chk .bx{width:28px;height:28px;border-radius:9px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;transition:.2s}
+.chk.on .bx{background:var(--vd);border-color:var(--vd)}
+.chk.on .bx:after{content:"";width:8px;height:14px;border:solid #0B0F1C;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.chk.on .t{text-decoration:line-through;color:var(--tx2)}
+.ic{width:44px;height:44px;border-radius:13px;background:var(--azs);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.ic.g{background:var(--vds)} .ic.d{background:var(--dors)} .ic.r{background:rgba(229,72,77,.14)}
+.list-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.list-btn .ch{color:var(--tx3);font-size:20px}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-size:30px;font-weight:900;line-height:1}
+.ring .c span{font-size:11px;color:var(--tx2);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:900}
+.stat span{font-size:11.5px;color:var(--tx2)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:9px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--tx2)}
+.tabs button.on{background:var(--az);border-color:var(--az);color:#fff}
+.meal{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.meal:last-child{border:0}
+.meal .k{width:84px;flex:none;font-size:12px;font-weight:700;color:var(--az2);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+ol.steps,ul.steps{margin:8px 0 0;padding-left:20px}
+ol.steps li,ul.steps li{margin-bottom:6px;color:var(--tx2)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--dor);text-transform:uppercase}
+.scr{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;animation:up .25s ease}
+.scr .in{max-width:520px;margin:0 auto;padding:calc(14px + var(--safe-t)) 18px calc(30px + var(--safe-b))}
+.back{display:flex;align-items:center;gap:6px;color:var(--tx2);font-weight:600;padding:6px 0 14px}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.player{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100dvh - 60px)}
+.orb-w{position:relative;width:min(78vw,320px);height:min(78vw,320px);margin:26px 0 20px;display:flex;align-items:center;justify-content:center}
+.orb{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8FA4F5,#5773D6 55%,#2C3C86);box-shadow:0 0 60px rgba(87,115,214,.55);transition:transform linear}
+.orb.rel{background:radial-gradient(circle at 35% 30%,#7EE8B6,#2EB67D 55%,#17694A);box-shadow:0 0 60px rgba(61,214,140,.4)}
+.orb-t{position:relative;z-index:2;color:#fff}
+.orb-t b{display:block;font-size:64px;font-weight:900;line-height:1}
+.orb-t span{font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pbar{width:100%;height:6px;background:var(--card2);border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--az);border-radius:9px;transition:width .3s}
+.ctrls{display:flex;gap:10px;width:100%;margin-top:auto;padding-top:20px}
+.toggles{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.toggles button{padding:8px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--tx2)}
+.toggles button.on{color:var(--tx);border-color:var(--az)}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.msg{max-width:86%;padding:12px 14px;border-radius:16px;font-size:15px}
+.msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.yo{background:var(--az);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{padding:8px 12px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:13.5px;color:var(--tx2);text-align:left}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal div{aspect-ratio:1;border-radius:9px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--tx3)}
+.cal .ok{background:var(--vd);color:#0B0F1C}
+.cal .hoy{outline:2px solid var(--az2)}
+.cal .fut{opacity:.4}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;font-weight:600}
+.opt.on{border-color:var(--az);background:var(--azs)}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--safe-b));transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:up .2s}
+.err{color:#FF8A8D;font-size:14px;margin:8px 0}
+.center{text-align:center}
+.lvl{display:flex;gap:14px;align-items:flex-start}
+.lvl .n{width:42px;height:42px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex:none}
+.lvl.on .n{background:var(--az);color:#fff}
+.hr{height:1px;background:var(--line);margin:14px 0}
+.chart{width:100%;height:160px}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+details.acc summary{list-style:none;padding:15px 16px;font-weight:700;display:flex;align-items:center;gap:12px;cursor:pointer}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary:after{content:"+";margin-left:auto;color:var(--tx3);font-size:20px;font-weight:400}
+details.acc[open] summary:after{content:"–"}
+details.acc .b{padding:0 16px 16px}
+.login{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:30px 22px calc(30px + var(--safe-b))}
+.login .glow{position:fixed;inset:-30% -30% auto;height:70%;background:radial-gradient(circle,rgba(87,115,214,.35),transparent 60%);pointer-events:none;z-index:-1}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--tx2);margin-bottom:6px}
+.linkbtn{color:var(--az2);font-weight:600;font-size:14.5px;padding:10px 0}
+.badge-premium{display:inline-flex;align-items:center;gap:6px;background:var(--dors);color:var(--dor);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;align-self:flex-start}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--az);border-radius:50%;animation:sp 0.8s linear infinite;margin:40vh auto 0}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="root"><div class="spin"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== Configuración ===== */
+const CFG = {
+  supabaseUrl: "https://bzdiaskhvebakqlfjvmk.supabase.co",
+  supabaseKey: "sb_publishable_UfSrUzWX-j_ym0WxbhMFlA_gCCGWfnB",
+  whatsapp: "5492212209068",
+  marca: "Método Firme",
+  doctor: "Dr. Ramírez"
+};
+</script>
+<script>
+"use strict";
+/* ===== Utilidades ===== */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const addDias = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const diffDias = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+const toast = t => { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); };
+const waLink = txt => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt || "Hola! Soy miembro de Método Firme y tengo una consulta:")}`;
+const IC = {
+  hoy: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  ent: '<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
+  com: '<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 0-3 2.5-3 6s1 4 3 4v8"/>',
+  pro: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  mas: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
+};
+const svg = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+
+/* ===== Datos (Supabase, o demo local con ?demo y contenido.json al lado) ===== */
+const DEMO = new URLSearchParams(location.search).has("demo");
+let sb = null;
+const S = { user: null, perfil: null, C: null, reg: {}, tests: [], admin: false, tab: "hoy", stack: [] };
+
+const API = {
+  async init() {
+    if (DEMO) {
+      S.C = await (await fetch("contenido.json")).json();
+      const u = JSON.parse(localStorage.getItem("mf_demo_user") || "null");
+      if (u) { S.user = u; await API.cargar(); }
+      return;
+    }
+    sb = supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "mf-auth" } });
+    const { data } = await sb.auth.getSession();
+    if (data.session) { S.user = data.session.user; await API.cargar(); }
+  },
+  async login(email, password) {
+    if (DEMO) { S.user = { id: "demo", email }; localStorage.setItem("mf_demo_user", JSON.stringify(S.user)); return API.cargar(); }
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw new Error(/invalid/i.test(error.message) ? "Mail o contraseña incorrectos. Si es tu primera vez, tocá «Activá tu acceso»." : error.message);
+    S.user = data.user; return API.cargar();
+  },
+  async acceso(email, pedido, password) {
+    if (DEMO) return API.login(email, password);
+    const r = await fetch(`${CFG.supabaseUrl}/functions/v1/acceso`, {
+      method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey },
+      body: JSON.stringify({ email, pedido, password })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "No pudimos activar tu acceso.");
+    return API.login(email, password);
+  },
+  async logout() { if (DEMO) localStorage.removeItem("mf_demo_user"); else await sb.auth.signOut(); location.reload(); },
+  async cargar() {
+    if (DEMO) {
+      S.perfil = JSON.parse(localStorage.getItem("mf_demo_perfil") || "null");
+      S.reg = JSON.parse(localStorage.getItem("mf_demo_reg") || "{}");
+      S.tests = JSON.parse(localStorage.getItem("mf_demo_tests") || "[]");
+      S.admin = true; return;
+    }
+    const [c, p, r, t, a] = await Promise.all([
+      sb.from("mf_contenido").select("data").eq("clave", "app").maybeSingle(),
+      sb.from("mf_perfiles").select("*").eq("user_id", S.user.id).maybeSingle(),
+      sb.from("mf_registros").select("*").eq("user_id", S.user.id).gte("fecha", addDias(hoyISO(), -120)),
+      sb.from("mf_tests").select("*").eq("user_id", S.user.id).order("creado_en"),
+      sb.rpc("mf_es_admin")
+    ]);
+    if (!c.data) { S.sinAcceso = true; return; }
+    S.sinAcceso = false;
+    S.C = c.data.data; S.perfil = p.data || null; S.admin = !!a.data;
+    S.reg = {}; (r.data || []).forEach(x => S.reg[x.fecha] = x);
+    S.tests = t.data || [];
+  },
+  async guardarPerfil(cambios) {
+    S.perfil = { ...(S.perfil || {}), ...cambios, user_id: S.user.id };
+    if (DEMO) return localStorage.setItem("mf_demo_perfil", JSON.stringify(S.perfil));
+    const { error } = await sb.from("mf_perfiles").upsert(S.perfil);
+    if (error) toast("No se pudo guardar. Revisá tu conexión.");
+  },
+  async marcar(fecha, cambios) {
+    const prev = S.reg[fecha] || { user_id: S.user.id, fecha };
+    S.reg[fecha] = { ...prev, ...cambios };
+    if (DEMO) return localStorage.setItem("mf_demo_reg", JSON.stringify(S.reg));
+    const { error } = await sb.from("mf_registros").upsert(S.reg[fecha]);
+    if (error) toast("No se pudo guardar. Revisá tu conexión.");
+  },
+  async guardarTest(puntaje, respuestas) {
+    S.tests.push({ user_id: S.user.id, puntaje, respuestas, creado_en: new Date().toISOString() });
+    if (DEMO) return localStorage.setItem("mf_demo_tests", JSON.stringify(S.tests));
+    await sb.from("mf_tests").insert({ user_id: S.user.id, puntaje, respuestas });
+  }
+};
+
+/* ===== Lógica del plan ===== */
+const diaPlan = () => S.perfil ? Math.max(1, diffDias(S.perfil.inicio, hoyISO()) + 1) : 1;
+const diaCiclo = () => Math.min(28, diaPlan());
+const semana = () => Math.min(4, Math.ceil(diaCiclo() / 7));
+const nivel = () => S.C.niveles.find(n => n.id === (S.perfil?.nivel || 1));
+const cfgSemana = () => nivel().semanas[semana() - 1];
+const fechaDeDia = d => addDias(S.perfil.inicio, d - 1);
+const racha = () => { let n = 0, f = hoyISO(); if (!S.reg[f]?.sesion) f = addDias(f, -1); while (S.reg[f]?.sesion) { n++; f = addDias(f, -1); } return n; };
+const totalSesiones = () => Object.values(S.reg).filter(r => r.sesion).length;
+const totalMin = () => Math.round(Object.values(S.reg).reduce((a, r) => a + Number(r.sesion_min || 0), 0));
+
+function armarSesion(cfg) {
+  const pasos = [];
+  const P = (fase, seg, txt, tipo) => pasos.push({ fase, seg, txt, tipo });
+  P("Preparate", 5, "Sentate o acostate cómodo. Respirá normal.", "prep");
+  for (let s = 1; s <= cfg.series; s++) {
+    P(`Serie ${s} de ${cfg.series}`, 4, `Kegel lentos · ${cfg.lentos.reps} repeticiones de ${cfg.lentos.c} segundos`, "info");
+    for (let i = 0; i < cfg.lentos.reps; i++) { P("Apretá", cfg.lentos.c, `Lento ${i + 1}/${cfg.lentos.reps}`, "c"); P("Soltá", cfg.lentos.r, `Lento ${i + 1}/${cfg.lentos.reps}`, "r"); }
+    P("Descanso", 8, `Ahora vienen ${cfg.rapidos.reps} rápidos`, "info");
+    for (let i = 0; i < cfg.rapidos.reps; i++) { P("Apretá", 1, `Rápido ${i + 1}/${cfg.rapidos.reps}`, "c"); P("Soltá", 1, `Rápido ${i + 1}/${cfg.rapidos.reps}`, "r"); }
+    if (cfg.ascensor) {
+      P("Descanso", 8, `El ascensor · ${cfg.ascensor} repeticiones`, "info");
+      for (let i = 0; i < cfg.ascensor; i++) {
+        ["Piso 1", "Piso 2", "Piso 3"].forEach(p => P(p, 2, `Ascensor ${i + 1}/${cfg.ascensor} · subiendo`, "c"));
+        ["Piso 2", "Piso 1"].forEach(p => P(p, 2, `Ascensor ${i + 1}/${cfg.ascensor} · bajando`, "c"));
+        P("Soltá", 4, `Ascensor ${i + 1}/${cfg.ascensor}`, "r");
+      }
+    }
+    if (cfg.pulsos) {
+      P("Descanso", 8, `Sostén + pulsos · ${cfg.pulsos} repeticiones`, "info");
+      for (let i = 0; i < cfg.pulsos; i++) { P("Sostené al 70%", 4, `Sostén ${i + 1}/${cfg.pulsos}`, "c"); P("¡Pulso!", 1, "", "c"); P("¡Pulso!", 1, "", "c"); P("¡Pulso!", 1, "", "c"); P("Soltá", 5, `Sostén ${i + 1}/${cfg.pulsos}`, "r"); }
+    }
+    if (cfg.parado && s === cfg.series - 1) P("Ponete de pie", 6, "La última serie va parado", "info");
+    if (s < cfg.series) P("Descanso", 20, "Respirá. Viene la próxima serie.", "info");
+  }
+  P("Relajación", 30, "Inhalá profundo y al exhalar dejá que el músculo baje y se suelte.", "r");
+  return pasos;
+}
+const durSesion = cfg => Math.round(armarSesion(cfg).reduce((a, p) => a + p.seg, 0) / 60);
+
+/* ===== Render ===== */
+const root = $("#root");
+function render() {
+  if (!S.user) return renderLogin();
+  if (S.sinAcceso) return renderSinAcceso();
+  if (!S.perfil) return renderOnboarding();
+  const vistas = { hoy: vHoy, ent: vEntrenar, com: vComida, pro: vProgreso, mas: vMas };
+  root.innerHTML = `<div class="app"><div class="wrap">${vistas[S.tab]()}</div></div>
+  <nav class="nav"><div class="in">${[["hoy","Hoy"],["ent","Entrenar"],["com","Comida"],["pro","Progreso"],["mas","Más"]].map(([k,l]) =>
+    `<button data-tab="${k}" class="${S.tab===k?"on":""}">${svg(IC[k])}${l}</button>`).join("")}</div></nav>`;
+  root.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; render(); scrollTo(0, 0); });
+  bind(root);
+}
+function bind(el) {
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => abrir(b.dataset.go, b.dataset.arg));
+  el.querySelectorAll("[data-mark]").forEach(b => b.onclick = async () => {
+    const k = b.dataset.mark, f = b.dataset.fecha || hoyISO();
+    const val = !(S.reg[f]?.[k]);
+    await API.marcar(f, { [k]: val });
+    if (val) { vib(30); toast(["¡Bien ahí!", "Sumado ✔", "Así se construye"][Math.floor(Math.random() * 3)]); }
+    refrescar();
+  });
+}
+function refrescar() { if (S.stack.length) pintarScr(); else render(); }
+
+/* --- Login --- */
+function renderLogin(modo = "login", msg = "") {
+  root.innerHTML = `<div class="app" style="padding:0"><div class="login"><div class="glow"></div>
+    <div class="brand" style="margin-bottom:34px"><div class="dr">Dr.</div><div><b>${CFG.doctor}:</b><span>Salud Masculina</span></div></div>
+    <span class="badge-premium">🔒 Área privada de miembros</span>
+    <h1 style="margin-top:14px">${modo === "login" ? "Tu plan Método Firme" : "Activá tu acceso"}</h1>
+    <p class="mut">${modo === "login" ? "Ingresá con el mail con el que compraste." : "Usá el mail de tu compra y el número de pedido que te llegó en la confirmación. Elegí tu contraseña y listo. Sirve también si te olvidaste la contraseña."}</p>
+    <form id="f" style="margin-top:18px">
+      <div class="field"><label>Mail</label><input name="email" type="email" autocomplete="email" required placeholder="tumail@ejemplo.com"></div>
+      ${modo === "acceso" ? `<div class="field"><label>Número de pedido</label><input name="pedido" required placeholder="Ej: 1024"></div>` : ""}
+      <div class="field"><label>${modo === "acceso" ? "Creá tu contraseña" : "Contraseña"}</label><input name="password" type="password" minlength="${modo === "acceso" ? 8 : 1}" autocomplete="${modo === "acceso" ? "new-password" : "current-password"}" required placeholder="${modo === "acceso" ? "Mínimo 8 caracteres" : "••••••••"}"></div>
+      <div class="err" id="er">${esc(msg)}</div>
+      <button class="btn" id="go">${modo === "login" ? "Ingresar" : "Activar y entrar"}</button>
+    </form>
+    <div class="center" style="margin-top:14px">
+      ${modo === "login"
+        ? `<button class="linkbtn" id="sw">¿Primera vez o te olvidaste la contraseña? <b>Activá tu acceso</b></button>`
+        : `<button class="linkbtn" id="sw">Ya tengo contraseña, <b>ingresar</b></button>`}
+    </div>
+    <a class="btn ghost" style="margin-top:22px;text-decoration:none" href="${waLink("Hola! Compré Método Firme y necesito ayuda para entrar a la app.")}" target="_blank" rel="noopener">💬 ¿Problemas para entrar? Escribinos</a>
+  </div></div>`;
+  $("#sw").onclick = () => renderLogin(modo === "login" ? "acceso" : "login");
+  $("#f").onsubmit = async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), b = $("#go");
+    b.disabled = true; b.textContent = "Un segundo…"; $("#er").textContent = "";
+    try {
+      if (modo === "login") await API.login(fd.get("email").trim(), fd.get("password"));
+      else await API.acceso(fd.get("email").trim(), fd.get("pedido").trim(), fd.get("password"));
+      render();
+    } catch (err) { $("#er").textContent = err.message; b.disabled = false; b.textContent = modo === "login" ? "Ingresar" : "Activar y entrar"; }
+  };
+}
+function renderSinAcceso() {
+  root.innerHTML = `<div class="app"><div class="login"><div class="brand" style="margin-bottom:30px"><div class="dr">Dr.</div><div><b>${CFG.doctor}:</b><span>Salud Masculina</span></div></div>
+  <h1>Tu acceso no está activo</h1><p class="mut">La cuenta ${esc(S.user.email)} no tiene una compra activa de Método Firme. Si compraste con otro mail, ingresá con ese. Si creés que es un error, escribinos.</p>
+  <a class="btn wa" style="text-decoration:none;margin-top:16px" href="${waLink("Hola! Compré Método Firme y la app me dice que mi acceso no está activo. Mi mail es " + S.user.email)}" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+  <button class="btn ghost" style="margin-top:10px" id="out">Salir</button></div></div>`;
+  $("#out").onclick = API.logout;
+}
+
+/* --- Onboarding --- */
+function renderOnboarding(paso = 0, data = { resp: [] }) {
+  const T = S.C.test_nivel;
+  if (paso === 0) {
+    root.innerHTML = `<div class="app"><div class="login">
+      <span class="badge-premium">✦ Bienvenido</span>
+      <h1 style="margin-top:14px">Armemos tu plan</h1>
+      <p class="mut">4 preguntas rápidas para saber desde qué nivel arrancás. Lo podés cambiar cuando quieras.</p>
+      <div class="field" style="margin-top:18px"><label>¿Cómo te llamamos?</label><input id="nom" placeholder="Tu nombre" value="${esc(S.user.user_metadata?.nombre || "")}"></div>
+      <button class="btn" id="go" style="margin-top:8px">Empezar</button></div></div>`;
+    $("#go").onclick = () => { data.nombre = $("#nom").value.trim() || "Campeón"; renderOnboarding(1, data); };
+    return;
+  }
+  if (paso <= T.length) {
+    const q = T[paso - 1];
+    root.innerHTML = `<div class="app"><div class="login">
+      <div class="pbar" style="margin-bottom:26px"><i style="width:${(paso / T.length) * 100}%"></i></div>
+      <div class="tag">Pregunta ${paso} de ${T.length}</div><h2 style="margin-bottom:18px">${esc(q.q)}</h2>
+      ${q.ops.map((o, i) => `<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("")}</div></div>`;
+    root.querySelectorAll(".opt").forEach(b => b.onclick = () => { data.resp[paso - 1] = q.ops[b.dataset.i][1]; renderOnboarding(paso + 1, data); });
+    return;
+  }
+  const pts = data.resp.reduce((a, b) => a + b, 0);
+  const niv = pts <= 2 ? 1 : pts <= 5 ? 2 : 3;
+  const N = S.C.niveles.find(n => n.id === niv);
+  root.innerHTML = `<div class="app"><div class="login">
+    <span class="badge-premium">✦ Tu plan está listo</span>
+    <h1 style="margin-top:14px">${esc(data.nombre)}, arrancás en el nivel ${N.id}: ${esc(N.nombre)}</h1>
+    <p class="mut">${esc(N.sub)}. ${esc(N.para)}</p>
+    <div class="card hi" style="margin-top:12px"><div class="row"><div class="ic">⏱</div><div><b>${durSesion(N.semanas[0])} minutos por día</b><div class="mut sm">Sesión guiada con contador, voz y vibración</div></div></div>
+    <div class="hr"></div><div class="row"><div class="ic g">📅</div><div><b>28 días</b><div class="mut sm">Sube la dificultad cada semana</div></div></div>
+    <div class="hr"></div><div class="row"><div class="ic d">🥗</div><div><b>Alimentación, batidos y desafíos</b><div class="mut sm">Todo en un solo lugar</div></div></div></div>
+    <button class="btn" id="go" style="margin-top:10px">Empezar el día 1</button></div></div>`;
+  $("#go").onclick = async () => { await API.guardarPerfil({ nombre: data.nombre, nivel: niv, inicio: hoyISO(), ciclo: 1, sonido: true, voz: true, vibracion: true }); S.tab = "hoy"; render(); };
+}
+
+/* --- Hoy --- */
+function vHoy() {
+  const d = diaCiclo(), f = hoyISO(), r = S.reg[f] || {}, cfg = cfgSemana(), N = nivel();
+  const des = S.C.desafios[d - 1];
+  const hechos = ["sesion", "desafio", "cardio"].filter(k => r[k]).length;
+  const pct = hechos / 3, C = 2 * Math.PI * 52;
+  const secreto = S.C.secretos[(diaPlan() - 1) % S.C.secretos.length];
+  const bi = (diaPlan() - 1) % S.C.batidos.length, batido = S.C.batidos[bi];
+  const terminado = diaPlan() > 28;
+  const h = new Date().getHours(), saludo = h < 12 ? "Buen día" : h < 20 ? "Buenas tardes" : "Buenas noches";
+  return `
+  <div class="top"><div class="brand"><div class="dr">Dr.</div><div><b>${CFG.marca}</b><span>${CFG.doctor}</span></div></div>
+    <button class="av" data-go="perfil">${esc((S.perfil.nombre || "?")[0].toUpperCase())}</button></div>
+  <p class="mut" style="margin:0">${saludo}, ${esc(S.perfil.nombre)}</p>
+  <h1>${terminado ? "Completaste los 28 días 🏆" : `Día ${d} de 28`}</h1>
+  <p class="mut sm" style="margin-bottom:16px">Nivel ${N.id} · ${esc(N.nombre)} · Semana ${semana()}</p>
+  ${terminado ? `<div class="card gold"><h3>Ciclo completado</h3><p class="mut sm">Hacé el test final en Progreso y arrancá un nuevo ciclo, idealmente un nivel más arriba. Lo que construiste se mantiene entrenando.</p><button class="btn" data-go="nuevociclo">Empezar nuevo ciclo</button></div>` : ""}
+  <div class="card hi"><div class="row">
+    <div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="52" stroke="#263055" stroke-width="10" fill="none"/>
+      <circle cx="59" cy="59" r="52" stroke="${pct === 1 ? "#3DD68C" : "#7C93F0"}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" style="transition:stroke-dashoffset .6s"/></svg>
+      <div class="c"><b>${hechos}/3</b><span>Hoy</span></div></div>
+    <div class="grow"><div class="row" style="gap:8px;margin-bottom:6px"><span class="pill d">🔥 ${racha()} ${racha() === 1 ? "día" : "días"} seguidos</span></div>
+      <p class="sm mut" style="margin:0">${pct === 1 ? "Día completo. Así se construye la firmeza." : "Completá las 3 tareas de hoy para sumar a tu racha."}</p></div>
+  </div></div>
+
+  <div class="sec"><h2>Tus tareas de hoy</h2></div>
+  <button class="list-btn" data-go="player">
+    <div class="ic">${r.sesion ? "✅" : "▶️"}</div>
+    <div class="grow"><b>Sesión guiada</b><div class="mut sm">${durSesion(cfg)} min · ${cfg.series} series · Nivel ${N.id}</div></div>
+    <span class="pill ${r.sesion ? "g" : ""}">${r.sesion ? "Hecha" : "Empezar"}</span></button>
+  <button class="chk ${r.desafio ? "on" : ""}" data-mark="desafio"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Desafío del día</div><b class="t">${esc(des.t)}</b><div class="mut sm">${esc(des.x)}</div></div></button>
+  <button class="chk ${r.cardio ? "on" : ""}" data-mark="cardio"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Circulación</div><b class="t">${cfg.cardio} min de cardio</b><div class="mut sm">Caminata rápida, bici o trote suave.</div></div></button>
+  <button class="chk ${r.extra ? "on" : ""}" data-mark="extra"><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Extra (opcional)</div><b class="t">Ejercicios complementarios</b><div class="mut sm">${cfg.extra.map(e => esc(S.C.ejercicios[e].nombre)).join(" · ")}</div></div></button>
+
+  <div class="sec"><h2>Registro rápido</h2></div>
+  <div class="card">
+    ${[["matinal", "¿Tuviste erección al despertar?"], ["sin_alcohol", "¿Día sin alcohol?"], ["dormi7", "¿Dormiste 7 horas o más?"]].map(([k, t]) =>
+      `<div class="row" style="justify-content:space-between;padding:6px 0"><span class="sm">${t}</span>
+        <button class="btn sm ${r[k] ? "" : "sec2"}" data-mark="${k}">${r[k] ? "Sí ✔" : "Marcar"}</button></div>`).join("")}
+  </div>
+
+  <div class="sec"><h2>Secreto del día</h2><span class="lock">🔒 Solo miembros</span></div>
+  <div class="card gold"><h3>${esc(secreto.t)}</h3><p class="mut sm" style="margin:0">${esc(secreto.x)}</p></div>
+
+  <div class="sec"><h2>Batido de hoy</h2><button class="linkbtn" data-go="batidos">Ver todos</button></div>
+  <button class="list-btn" data-go="batido" data-arg="${bi}"><div class="ic r">🥤</div><div class="grow"><b>${esc(batido.n)}</b><div class="mut sm">${esc(batido.cuando)}</div></div><span class="ch">›</span></button>
+
+  <button class="list-btn" data-go="soporte"><div class="ic g">💬</div><div class="grow"><b>¿Dudas?</b><div class="mut sm">Asistente y atención por WhatsApp</div></div><span class="ch">›</span></button>`;
+}
+
+/* --- Entrenar --- */
+function vEntrenar() {
+  const cfg = cfgSemana(), N = nivel();
+  const bloque = (t, d) => `<div class="row" style="padding:8px 0"><div class="grow"><b>${t}</b></div><span class="mut sm">${d}</span></div>`;
+  return `<h1>Entrenar</h1><p class="mut">Nivel ${N.id} · ${esc(N.nombre)} · Semana ${semana()} de 4</p>
+  <div class="card hi" style="margin-top:14px"><div class="tag">Sesión de hoy · ${durSesion(cfg)} min</div>
+    ${bloque("Kegel lentos", `${cfg.lentos.reps} × ${cfg.lentos.c}s`)}
+    ${bloque("Kegel rápidos", `${cfg.rapidos.reps} pulsos`)}
+    ${cfg.ascensor ? bloque("El ascensor", `${cfg.ascensor} rep.`) : ""}
+    ${cfg.pulsos ? bloque("Sostén + pulsos", `${cfg.pulsos} rep.`) : ""}
+    ${cfg.parado ? bloque("Última serie de pie", "✔") : ""}
+    ${bloque("Series", `× ${cfg.series}`)}
+    <button class="btn" style="margin-top:12px" data-go="player">▶ Empezar sesión guiada</button></div>
+
+  <div class="sec"><h2>Complementarios de la semana</h2></div>
+  ${cfg.extra.map(e => exAcc(e)).join("")}
+  <div class="card"><div class="row"><div class="ic g">🏃</div><div class="grow"><b>Cardio: ${cfg.cardio} min</b><div class="mut sm">${esc(S.C.cardio_tip)}</div></div></div></div>
+
+  <div class="sec"><h2>Técnica</h2></div>
+  ${["lentos", "rapidos", "ascensor", "pulsos", "parado", "relajacion"].map(e => exAcc(e)).join("")}
+
+  <div class="sec"><h2>Niveles</h2></div>
+  ${S.C.niveles.map(n => `<button class="card lvl ${n.id === N.id ? "on" : ""}" style="width:100%;text-align:left" data-go="nivel" data-arg="${n.id}">
+    <div class="n">${n.id}</div><div class="grow"><b>${esc(n.nombre)}</b> ${n.id === N.id ? '<span class="pill">Actual</span>' : ""}<div class="mut sm">${esc(n.sub)}</div></div></button>`).join("")}
+  <div class="sec"><h2>Cronograma de tu nivel</h2></div>
+  <div class="card">${N.semanas.map((w, i) => `<div class="row" style="padding:8px 0;${i ? "border-top:1px solid var(--line)" : ""}">
+    <span class="pill ${i + 1 === semana() ? "" : "g"}" style="${i + 1 === semana() ? "" : "opacity:.7"}">Sem ${i + 1}</span>
+    <div class="grow sm mut">${w.lentos.reps}×${w.lentos.c}s · ${w.rapidos.reps} rápidos${w.ascensor ? ` · ascensor ${w.ascensor}` : ""}${w.pulsos ? ` · pulsos ${w.pulsos}` : ""} · ${w.series} series</div>
+    <b class="sm">${durSesion(w)}′</b></div>`).join("")}</div>`;
+}
+function exAcc(k) {
+  const e = S.C.ejercicios[k]; if (!e) return "";
+  return `<details class="acc"><summary><span class="ic" style="width:36px;height:36px;font-size:17px">💪</span><span><b>${esc(e.nombre)}</b><div class="mut xs">${esc(e.zona)}</div></span></summary>
+  <div class="b"><ol class="steps">${e.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol><p class="sm" style="margin:10px 0 0;color:var(--dor)">💡 ${esc(e.tip)}</p></div></details>`;
+}
+
+/* --- Comida --- */
+let diaMenu = (new Date().getDay() + 6) % 7;
+function vComida() {
+  const A = S.C.alimentacion, m = A.semana[diaMenu], compras = JSON.parse(localStorage.getItem("mf_compras") || "[]");
+  return `<h1>Alimentación</h1><p class="mut">${esc(A.intro)}</p>
+  <div class="row" style="gap:10px;margin:16px 0 4px">
+    <button class="list-btn" style="flex:1;margin:0" data-go="batidos"><div class="ic r">🥤</div><div><b>Batidos</b><div class="mut xs">${S.C.batidos.length} fórmulas</div></div></button>
+    <button class="list-btn" style="flex:1;margin:0" data-go="noche"><div class="ic d">🌙</div><div><b>Noche Firme</b><div class="mut xs">Protocolo</div></div></button></div>
+  <div class="sec"><h2>Menú semanal</h2></div>
+  <div class="tabs">${A.semana.map((s, i) => `<button class="${i === diaMenu ? "on" : ""}" data-dm="${i}">${s.dia.slice(0, 3)}</button>`).join("")}</div>
+  <div class="card"><h3 style="margin-bottom:4px">${esc(m.dia)}</h3>
+    ${[["Desayuno", m.des], ["Almuerzo", m.alm], ["Merienda", m.mer], ["Cena", m.cen]].map(([k, v]) => `<div class="meal"><div class="k">${k}</div><div class="sm">${esc(v)}</div></div>`).join("")}</div>
+  <div class="sec"><h2>Las 7 reglas</h2></div>
+  <div class="card"><ol class="steps">${A.reglas.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>
+  <div class="sec"><h2>Alimentos aliados</h2><span class="lock">🔒 Miembros</span></div>
+  ${A.aliados.map(a => `<div class="card" style="padding:14px"><b>${esc(a.n)}</b><div class="mut sm">${esc(a.p)}</div></div>`).join("")}
+  <div class="sec"><h2>Lista de compras</h2></div>
+  <div class="card">${A.compras.map((c, i) => `<button class="chk ${compras.includes(i) ? "on" : ""}" style="border:0;padding:8px 0;margin:0;background:none" data-compra="${i}"><div class="bx"></div><span class="t sm">${esc(c)}</span></button>`).join("")}</div>`;
+}
+document.addEventListener("click", e => {
+  const dm = e.target.closest("[data-dm]"); if (dm) { diaMenu = +dm.dataset.dm; render(); return; }
+  const cp = e.target.closest("[data-compra]"); if (cp) {
+    const i = +cp.dataset.compra, l = JSON.parse(localStorage.getItem("mf_compras") || "[]");
+    localStorage.setItem("mf_compras", JSON.stringify(l.includes(i) ? l.filter(x => x !== i) : [...l, i])); render();
+  }
+});
+
+/* --- Progreso --- */
+function vProgreso() {
+  const dias = []; for (let d = 1; d <= 28; d++) dias.push(d);
+  const ult = S.tests[S.tests.length - 1], pri = S.tests[0];
+  return `<h1>Progreso</h1><p class="mut">Lo que se mide, mejora.</p>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><b>${racha()}</b><span>Racha</span></div>
+    <div class="stat"><b>${totalSesiones()}</b><span>Sesiones</span></div>
+    <div class="stat"><b>${totalMin()}</b><span>Minutos</span></div></div>
+  <div class="sec"><h2>Tus 28 días</h2><span class="mut sm">Ciclo ${S.perfil.ciclo || 1}</span></div>
+  <div class="card"><div class="cal">${dias.map(d => { const f = fechaDeDia(d), ok = S.reg[f]?.sesion, hoy = d === diaPlan(), fut = d > diaPlan();
+    return `<div class="${ok ? "ok" : ""} ${hoy ? "hoy" : ""} ${fut ? "fut" : ""}">${d}</div>`; }).join("")}</div>
+    <p class="mut xs" style="margin:10px 0 0">Verde = sesión hecha.</p></div>
+  <div class="sec"><h2>Test de firmeza</h2></div>
+  <div class="card hi">${ult ? `<div class="row"><div><div class="tag">Último puntaje</div><b style="font-size:40px;font-weight:900">${ult.puntaje}</b><span class="mut">/25</span></div>
+    <div class="grow" style="text-align:right">${S.tests.length > 1 ? `<span class="pill ${ult.puntaje >= pri.puntaje ? "g" : "r"}">${ult.puntaje >= pri.puntaje ? "+" : ""}${ult.puntaje - pri.puntaje} desde el inicio</span>` : ""}<div class="mut sm" style="margin-top:6px">${esc(rango(ult.puntaje)[2])}</div></div></div>
+    ${S.tests.length > 1 ? grafico() : ""}` : `<p class="mut sm">Hacé el test hoy para tener tu punto de partida. Repetilo cada semana para ver cómo avanzás.</p>`}
+    <button class="btn" style="margin-top:12px" data-go="test">${ult ? "Hacer test de esta semana" : "Hacer mi primer test"}</button></div>
+  <div class="sec"><h2>Señales</h2></div>
+  <div class="stats"><div class="stat"><b>${Object.values(S.reg).filter(r => r.matinal).length}</b><span>Erecciones matinales</span></div>
+    <div class="stat"><b>${Object.values(S.reg).filter(r => r.sin_alcohol).length}</b><span>Días sin alcohol</span></div>
+    <div class="stat"><b>${Object.values(S.reg).filter(r => r.desafio).length}</b><span>Desafíos</span></div></div>
+  <div class="sec"><h2>Logros</h2></div>
+  <div class="card">${logros().map(l => `<div class="row" style="padding:8px 0;opacity:${l.ok ? 1 : .4}"><div class="ic ${l.ok ? "d" : ""}" style="width:38px;height:38px;font-size:18px">${l.ok ? l.i : "🔒"}</div><div class="grow"><b class="sm">${l.t}</b><div class="mut xs">${l.d}</div></div></div>`).join("")}</div>`;
+}
+const rango = p => S.C.test_progreso.rangos.find(r => p >= r[0] && p <= r[1]) || [0, 0, "", ""];
+function grafico() {
+  const T = S.tests.slice(-10), W = 320, H = 140, px = i => 16 + i * ((W - 32) / Math.max(1, T.length - 1)), py = v => H - 18 - ((v - 5) / 20) * (H - 36);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="margin-top:12px">
+    ${[5, 15, 25].map(v => `<line x1="0" x2="${W}" y1="${py(v)}" y2="${py(v)}" stroke="#263055" stroke-dasharray="3 4"/><text x="0" y="${py(v) - 3}" fill="#6E7899" font-size="10">${v}</text>`).join("")}
+    <polyline points="${T.map((t, i) => `${px(i)},${py(t.puntaje)}`).join(" ")}" fill="none" stroke="#7C93F0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${T.map((t, i) => `<circle cx="${px(i)}" cy="${py(t.puntaje)}" r="4.5" fill="#fff"/>`).join("")}</svg>`;
+}
+function logros() {
+  const s = totalSesiones(), r = racha();
+  return [
+    { i: "🎯", t: "Primera sesión", d: "Arrancaste. Lo más difícil.", ok: s >= 1 },
+    { i: "🔥", t: "Racha de 7", d: "Una semana entera sin cortar.", ok: r >= 7 },
+    { i: "💪", t: "10 sesiones", d: "El músculo ya está respondiendo.", ok: s >= 10 },
+    { i: "⚡", t: "Racha de 14", d: "Dos semanas: ya es hábito.", ok: r >= 14 },
+    { i: "🏆", t: "28 días", d: "Ciclo completo.", ok: s >= 28 },
+    { i: "📈", t: "Mejoraste tu test", d: "Subiste tu puntaje de firmeza.", ok: S.tests.length > 1 && S.tests[S.tests.length - 1].puntaje > S.tests[0].puntaje }
+  ];
+}
+
+/* --- Más --- */
+function vMas() {
+  const it = (go, ic, cl, t, d) => `<button class="list-btn" data-go="${go}"><div class="ic ${cl}">${ic}</div><div class="grow"><b>${t}</b><div class="mut sm">${d}</div></div><span class="ch">›</span></button>`;
+  return `<h1>Más</h1><p class="mut">Todo tu programa.</p><div style="margin-top:14px"></div>
+  ${it("mente", "🧠", "", "Mente en calma", "Respiraciones guiadas y ansiedad")}
+  ${it("biblioteca", "📚", "", "Biblioteca", `${S.C.biblioteca.length} lecturas de 2 minutos`)}
+  ${it("secretos", "🔑", "d", "Lo que no te cuentan", "Datos de consultorio para miembros")}
+  ${it("batidos", "🥤", "r", "Batidos", "Fórmulas para la circulación")}
+  ${it("noche", "🌙", "d", "Protocolo Noche Firme", "Qué hacer el día del encuentro")}
+  ${it("desafios", "🏁", "g", "Desafíos", "Los 28 del plan + desafíos extra")}
+  ${it("soporte", "💬", "g", "Ayuda y atención", "Asistente + WhatsApp")}
+  ${it("perfil", "⚙️", "", "Perfil y ajustes", "Nivel, sonido, instalar la app")}
+  ${S.admin ? it("admin", "🛠", "d", "Panel de administración", "Miembros y accesos") : ""}
+  <p class="mut3 xs center" style="margin-top:20px">${CFG.marca} complementa la consulta médica, no la reemplaza.</p>`;
+}
+
+/* ===== Pantallas superpuestas ===== */
+function abrir(id, arg) { S.stack.push({ id, arg }); pintarScr(); }
+function cerrar() { detenerPlayer(); S.stack.pop(); if (S.stack.length) pintarScr(); else { $(".scr")?.remove(); render(); } }
+function pintarScr() {
+  const { id, arg } = S.stack[S.stack.length - 1];
+  let el = $(".scr"); if (!el) { el = document.createElement("div"); el.className = "scr"; document.body.appendChild(el); }
+  el.innerHTML = `<div class="in"><button class="back" id="bk">‹ Volver</button>${(SCR[id] || (() => "No encontrado"))(arg)}</div>`;
+  el.scrollTop = 0; $("#bk", el).onclick = cerrar; bind(el);
+  (POST[id] || (() => {}))(el, arg);
+}
+const SCR = {
+  batidos: () => `<span class="lock">🔒 Fórmulas de miembros</span><h1 style="margin-top:8px">Batidos</h1>
+    <p class="mut">No hay nada que funcione en un segundo, y quien te lo prometa te miente. Estos batidos usan lo que sí tiene respaldo: nitratos, citrulina y flavanoles, que ayudan a que la sangre circule mejor. Su efecto llega a las 2 o 3 horas y se potencia con el entrenamiento.</p>
+    ${S.C.batidos.map((b, i) => `<button class="list-btn" data-go="batido" data-arg="${i}"><div class="ic r">🥤</div><div class="grow"><b>${esc(b.n)}</b><div class="mut sm">${esc(b.cuando)}</div></div><span class="ch">›</span></button>`).join("")}
+    <button class="btn sec2" data-go="noche" style="margin-top:8px">🌙 Ver Protocolo Noche Firme</button>`,
+  batido: i => { const b = S.C.batidos[i]; return `<span class="pill r">Batido</span><h1 style="margin-top:8px">${esc(b.n)}</h1><p class="mut">⏰ ${esc(b.cuando)}</p>
+    <div class="card"><h3>Ingredientes</h3><ul class="steps">${b.ing.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="sm mut" style="margin:10px 0 0">Licuá todo 40 segundos y tomalo en el momento.</p></div>
+    <div class="card hi"><h3>Por qué funciona</h3><p class="mut sm" style="margin:0">${esc(b.por)}</p></div>
+    <div class="card"><h3>Tené en cuenta</h3><p class="mut sm" style="margin:0">${esc(b.ojo)}</p></div>`; },
+  noche: () => { const P = S.C.protocolo_noche; return `<span class="lock">🔒 Protocolo de miembros</span><h1 style="margin-top:8px">${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
+    ${P.pasos.map((p, i) => `<div class="card row" style="align-items:flex-start"><div class="ic d" style="font-weight:900">${i + 1}</div><div><b>${esc(p.h)}</b><div class="mut sm">${esc(p.x)}</div></div></div>`).join("")}`; },
+  mente: () => `<h1>Mente en calma</h1><p class="mut">La erección necesita un cuerpo relajado. La ansiedad hace exactamente lo contrario. Estas técnicas cortan ese círculo.</p>
+    ${S.C.mente.map((m, i) => `<div class="card"><div class="row" style="align-items:flex-start"><div class="ic">🧠</div><div class="grow"><b>${esc(m.n)}</b> <span class="pill">${m.min} min</span><div class="mut sm" style="margin-top:4px">${esc(m.para)}</div></div></div>
+      <ol class="steps">${m.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>${m.guiada ? `<button class="btn sec2" style="margin-top:8px" data-go="respira" data-arg="${i}">▶ Hacerla guiada</button>` : ""}</div>`).join("")}`,
+  respira: i => `<div class="player"><div class="tag">${esc(S.C.mente[i].n)}</div><div class="orb-w"><div class="orb" id="orb"></div><div class="orb-t"><b id="cnt">·</b><span id="fase">Preparate</span></div></div>
+    <p class="mut" id="sub">Ciclo 1</p><div class="ctrls"><button class="btn ghost" id="fin">Terminar</button></div></div>`,
+  biblioteca: () => { const cats = [...new Set(S.C.biblioteca.map(b => b.cat))];
+    return `<h1>Biblioteca</h1><p class="mut">Lecturas de 2 minutos. Lo que te diría el médico si tuviera tiempo.</p>
+    ${cats.map(c => `<div class="sec"><h2>${esc(c)}</h2></div>${S.C.biblioteca.filter(b => b.cat === c).map(b => `<button class="list-btn" data-go="art" data-arg="${b.id}"><div class="ic">📖</div><div class="grow"><b>${esc(b.t)}</b><div class="mut xs">${b.min} min de lectura</div></div><span class="ch">›</span></button>`).join("")}`).join("")}`; },
+  art: id => { const b = S.C.biblioteca.find(x => x.id === id); return `<span class="pill">${esc(b.cat)}</span><h1 style="margin-top:10px">${esc(b.t)}</h1><p class="mut3 sm">${b.min} min · ${CFG.doctor}</p>
+    <div class="card" style="font-size:16.5px;line-height:1.65">${esc(b.x)}</div>`; },
+  secretos: () => `<span class="lock">🔒 Solo miembros</span><h1 style="margin-top:8px">Lo que no te cuentan</h1><p class="mut">Detalles que hacen la diferencia y casi nadie conoce.</p>
+    ${S.C.secretos.map((s, i) => `<div class="card gold"><div class="tag" style="color:var(--dor)">Secreto ${i + 1}</div><h3>${esc(s.t)}</h3><p class="mut sm" style="margin:0">${esc(s.x)}</p></div>`).join("")}`,
+  desafios: () => `<h1>Desafíos</h1><p class="mut">Un hábito por día durante 28 días. Chicos, pero suman.</p>
+    <div class="sec"><h2>Desafíos extra</h2></div>
+    ${S.C.desafios_extra.map(x => `<div class="card gold"><b>${esc(x.t)}</b><div class="mut sm">${esc(x.x)}</div></div>`).join("")}
+    <div class="sec"><h2>Los 28 del plan</h2></div>
+    ${S.C.desafios.map(x => { const f = fechaDeDia(x.d), on = S.reg[f]?.desafio, fut = x.d > diaPlan();
+      return `<button class="chk ${on ? "on" : ""}" ${fut ? "disabled style='opacity:.45'" : `data-mark="desafio" data-fecha="${f}"`}><div class="bx"></div><div class="grow"><div class="tag" style="margin:0">Día ${x.d}</div><b class="t">${esc(x.t)}</b><div class="mut sm">${esc(x.x)}</div></div></button>`; }).join("")}`,
+  nivel: id => { const n = S.C.niveles.find(x => x.id === +id); return `<span class="pill">Nivel ${n.id}</span><h1 style="margin-top:8px">${esc(n.nombre)}</h1><p class="mut">${esc(n.sub)}</p>
+    <div class="card"><b>Para quién</b><p class="mut sm" style="margin:4px 0 0">${esc(n.para)}</p></div>
+    <div class="card">${n.semanas.map((w, i) => `<div class="row" style="padding:7px 0"><span class="pill g">Sem ${i + 1}</span><span class="grow sm mut">${w.lentos.reps}×${w.lentos.c}s · ${w.rapidos.reps} rápidos${w.ascensor ? ` · ascensor ${w.ascensor}` : ""}${w.pulsos ? ` · pulsos ${w.pulsos}` : ""}</span><b class="sm">${durSesion(w)}′</b></div>`).join("")}</div>
+    ${n.id === S.perfil.nivel ? `<button class="btn" disabled>Es tu nivel actual</button>` : `<button class="btn" id="cambiar">Pasar a este nivel</button><p class="mut xs center" style="margin-top:8px">Seguís en el mismo día del plan; cambia la intensidad.</p>`}`; },
+  test: () => `<div id="tst"></div>`,
+  soporte: () => `<h1>Ayuda</h1><p class="mut">Preguntale al asistente o escribinos directo.</p>
+    <a class="btn wa" style="text-decoration:none;margin:12px 0 18px" href="${waLink()}" target="_blank" rel="noopener">💬 Hablar por WhatsApp con atención</a>
+    <div class="chat" id="chat"><div class="msg bot">Hola ${esc(S.perfil.nombre)} 👋 Soy el asistente de ${CFG.marca}. Tocá una pregunta o escribí la tuya.</div></div>
+    <div class="chips">${S.C.faq.slice(0, 8).map((f, i) => `<button data-fq="${i}">${esc(f.q)}</button>`).join("")}</div>
+    <form id="cf" class="row"><input id="cq" placeholder="Escribí tu pregunta…" autocomplete="off"><button class="btn sm" style="height:50px">Enviar</button></form>`,
+  perfil: () => { const p = S.perfil; return `<h1>Perfil</h1><p class="mut">${esc(S.user.email)}</p>
+    <div class="card"><div class="field"><label>Nombre</label><input id="pn" value="${esc(p.nombre)}"></div><button class="btn sec2" id="gn">Guardar nombre</button></div>
+    <div class="card"><b>Sesión guiada</b>${[["sonido", "Sonido"], ["voz", "Voz que te guía"], ["vibracion", "Vibración (Android)"]].map(([k, t]) =>
+      `<div class="row" style="justify-content:space-between;padding:8px 0"><span>${t}</span><button class="btn sm ${p[k] ? "" : "sec2"}" data-pref="${k}">${p[k] ? "Activado" : "Desactivado"}</button></div>`).join("")}</div>
+    <button class="list-btn" data-go="instalar"><div class="ic">📲</div><div class="grow"><b>Instalar como app</b><div class="mut sm">Ícono en tu pantalla de inicio</div></div><span class="ch">›</span></button>
+    <button class="list-btn" data-go="nuevociclo"><div class="ic d">🔄</div><div class="grow"><b>Reiniciar plan</b><div class="mut sm">Volver al día 1, con el nivel que elijas</div></div><span class="ch">›</span></button>
+    <button class="btn ghost" id="out" style="margin-top:10px">Cerrar sesión</button>`; },
+  instalar: () => `<h1>Instalá la app</h1><p class="mut">Queda con ícono propio, abre en pantalla completa y entra directo.</p>
+    <div class="card"><h3>iPhone</h3><ol class="steps"><li>Abrí este link en <b>Safari</b>.</li><li>Tocá el botón Compartir (cuadrado con flecha).</li><li>Elegí <b>Agregar a pantalla de inicio</b>.</li></ol></div>
+    <div class="card"><h3>Android</h3><ol class="steps"><li>Abrí este link en <b>Chrome</b>.</li><li>Tocá los tres puntitos arriba a la derecha.</li><li>Elegí <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li></ol></div>
+    ${window._bip ? `<button class="btn" id="inst">Instalar ahora</button>` : ""}`,
+  nuevociclo: () => `<h1>Nuevo ciclo</h1><p class="mut">Volvés al día 1 de 28 con el nivel que elijas. Tu historial y tus tests se mantienen.</p>
+    ${S.C.niveles.map(n => `<button class="opt" data-nc="${n.id}">Nivel ${n.id} · ${esc(n.nombre)}<div class="mut sm" style="font-weight:400">${esc(n.sub)}</div></button>`).join("")}`,
+  player: () => `<div class="player"><div class="tag">Sesión guiada</div><div class="pbar"><i id="pb" style="width:0"></i></div>
+    <div class="orb-w"><div class="orb" id="orb"></div><div class="orb-t"><b id="cnt">5</b><span id="fase">Preparate</span></div></div>
+    <p class="mut" id="sub" style="min-height:44px">Sentate o acostate cómodo.</p>
+    <div class="toggles"><button data-tg="sonido">🔔 Sonido</button><button data-tg="voz">🗣 Voz</button><button data-tg="vibracion">📳 Vibración</button></div>
+    <div class="ctrls"><button class="btn ghost" id="pp">Pausa</button><button class="btn sec2" id="sk">Saltar ›</button></div></div>`,
+  fin: () => { const dz = S.C.desafios[diaCiclo() - 1]; return `<div class="center" style="padding-top:12vh"><div style="font-size:72px">🏆</div><h1>¡Sesión completa!</h1>
+    <p class="mut">Día ${diaCiclo()} hecho. Racha: ${racha()} ${racha() === 1 ? "día" : "días"}.</p>
+    <div class="card gold" style="text-align:left;margin-top:18px"><div class="tag" style="color:var(--dor)">Para hoy</div><b>${esc(dz.t)}</b><div class="mut sm">${esc(dz.x)}</div></div>
+    <button class="btn" id="ok" style="margin-top:12px">Listo</button></div>`; },
+  admin: () => `<h1>Panel admin</h1><p class="mut">Miembros con acceso a la app.</p><div id="adm"><div class="spin" style="margin:30px auto"></div></div>`
+};
+
+const POST = {
+  nivel: (el, id) => { const b = $("#cambiar", el); if (b) b.onclick = async () => { await API.guardarPerfil({ nivel: +id }); toast("Nivel actualizado"); cerrar(); }; },
+  nuevociclo: el => el.querySelectorAll("[data-nc]").forEach(b => b.onclick = async () => {
+    await API.guardarPerfil({ nivel: +b.dataset.nc, inicio: hoyISO(), ciclo: (S.perfil.ciclo || 1) + 1 }); toast("¡Nuevo ciclo arrancado!"); S.stack = []; $(".scr")?.remove(); S.tab = "hoy"; render(); }),
+  perfil: el => {
+    $("#gn", el).onclick = async () => { await API.guardarPerfil({ nombre: $("#pn", el).value.trim() || S.perfil.nombre }); toast("Guardado"); };
+    el.querySelectorAll("[data-pref]").forEach(b => b.onclick = async () => { await API.guardarPerfil({ [b.dataset.pref]: !S.perfil[b.dataset.pref] }); pintarScr(); });
+    $("#out", el).onclick = API.logout;
+  },
+  instalar: el => { const b = $("#inst", el); if (b) b.onclick = () => window._bip.prompt(); },
+  test: el => testPaso(el, -1, []),
+  soporte: el => {
+    const chat = $("#chat", el);
+    const decir = (t, quien) => { const m = document.createElement("div"); m.className = "msg " + quien; m.innerHTML = t; chat.appendChild(m); m.scrollIntoView({ behavior: "smooth", block: "end" }); };
+    const responder = q => {
+      decir(esc(q), "yo");
+      const f = buscarFaq(q);
+      setTimeout(() => {
+        if (f) decir(`${esc(f.a)}<div style="margin-top:8px"><a href="${waLink("Hola! Tengo una consulta sobre: " + q)}" target="_blank" rel="noopener">¿No te sirvió? Escribinos por WhatsApp →</a></div>`, "bot");
+        else decir(`No tengo una respuesta exacta para eso. Te paso con una persona del equipo:<div style="margin-top:10px"><a class="btn wa sm" style="text-decoration:none;display:inline-flex" href="${waLink("Hola! Tengo una consulta: " + q)}" target="_blank" rel="noopener">💬 Abrir WhatsApp</a></div>`, "bot");
+      }, 450);
+    };
+    el.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => responder(S.C.faq[b.dataset.fq].q));
+    $("#cf", el).onsubmit = e => { e.preventDefault(); const q = $("#cq", el).value.trim(); if (q) { responder(q); $("#cq", el).value = ""; } };
+  },
+  player: el => iniciarPlayer(el),
+  respira: (el, i) => iniciarRespira(el, S.C.mente[i]),
+  fin: el => { $("#ok", el).onclick = () => { S.stack = []; $(".scr")?.remove(); render(); }; },
+  admin: el => admin(el)
+};
+
+function buscarFaq(q) {
+  const n = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const w = n(q).split(/[^a-zñ0-9]+/).filter(x => x.length > 2);
+  let best = null, sc = 0;
+  for (const f of S.C.faq) {
+    if (n(f.q) === n(q)) return f;
+    const s = f.k.reduce((a, k) => a + (w.some(x => x.startsWith(n(k)) || n(k).startsWith(x)) ? 1 : 0), 0);
+    if (s > sc) { sc = s; best = f; }
+  }
+  return sc > 0 ? best : null;
+}
+
+function testPaso(el, i, resp) {
+  const T = S.C.test_progreso, box = $("#tst", el);
+  if (i < 0) {
+    box.innerHTML = `<h1>${esc(T.t)}</h1><p class="mut">${esc(T.intro)}</p><button class="btn" id="tgo" style="margin-top:14px">Empezar</button>`;
+    $("#tgo", el).onclick = () => testPaso(el, 0, resp); return;
+  }
+  if (i < T.preguntas.length) {
+    const q = T.preguntas[i];
+    box.innerHTML = `<div class="pbar" style="margin-bottom:22px"><i style="width:${(i / T.preguntas.length) * 100}%"></i></div><div class="tag">Pregunta ${i + 1} de ${T.preguntas.length}</div><h2 style="margin-bottom:16px">${esc(q.q)}</h2>
+      ${q.ops.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}`;
+    box.querySelectorAll(".opt").forEach(b => b.onclick = () => { resp[i] = +b.dataset.j + 1; testPaso(el, i + 1, resp); });
+    return;
+  }
+  const p = resp.reduce((a, b) => a + b, 0), r = rango(p);
+  API.guardarTest(p, resp);
+  box.innerHTML = `<div class="center" style="padding-top:6vh"><div class="tag">Tu puntaje</div><div style="font-size:84px;font-weight:900;line-height:1">${p}</div><p class="mut">de 25</p>
+    <span class="pill ${p >= 17 ? "g" : p >= 12 ? "d" : "r"}" style="font-size:14px">${esc(r[2])}</span><p class="mut" style="margin-top:14px">${esc(r[3])}</p>
+    <button class="btn" id="tok" style="margin-top:18px">Listo</button></div>`;
+  $("#tok", el).onclick = cerrar;
+}
+
+/* ===== Reproductor guiado ===== */
+let PL = null, AC = null;
+function beep(f = 660, d = .12) {
+  if (!S.perfil?.sonido) return;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.value = f; o.connect(g); g.connect(AC.destination); g.gain.setValueAtTime(.18, AC.currentTime); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + d); o.start(); o.stop(AC.currentTime + d); } catch (e) {}
+}
+function hablar(t) {
+  if (!S.perfil?.voz || !window.speechSynthesis) return;
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-AR"; u.rate = 1.05;
+  const v = speechSynthesis.getVoices().find(v => /^es[-_](AR|419|US|MX|ES)/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u);
+}
+function vib(ms) { if (S.perfil?.vibracion && navigator.vibrate) navigator.vibrate(ms); }
+async function wakeLock() { try { const w = await navigator.wakeLock?.request("screen"); if (PL) PL.wl = w; } catch (e) {} }
+function detenerPlayer() { if (PL) { clearInterval(PL.iv); clearTimeout(PL.to); PL.wl?.release?.(); if (window.speechSynthesis) speechSynthesis.cancel(); PL = null; } }
+function iniciarPlayer(el) {
+  detenerPlayer();
+  const pasos = armarSesion(cfgSemana()), total = pasos.reduce((a, p) => a + p.seg, 0);
+  PL = { i: -1, t: 0, pausa: false, hecho: 0, t0: Date.now() };
+  wakeLock();
+  const orb = $("#orb", el), cnt = $("#cnt", el), fase = $("#fase", el), sub = $("#sub", el), pb = $("#pb", el);
+  const pintTog = () => el.querySelectorAll("[data-tg]").forEach(b => b.classList.toggle("on", !!S.perfil[b.dataset.tg]));
+  el.querySelectorAll("[data-tg]").forEach(b => b.onclick = () => { API.guardarPerfil({ [b.dataset.tg]: !S.perfil[b.dataset.tg] }); pintTog(); });
+  pintTog();
+  const terminar = async () => {
+    const min = Math.max(1, Math.round((Date.now() - PL.t0) / 60000));
+    detenerPlayer(); beep(990, .35); vib([100, 60, 100]); hablar("Sesión completa. Muy bien.");
+    await API.marcar(hoyISO(), { sesion: true, sesion_min: Number(S.reg[hoyISO()]?.sesion_min || 0) + min });
+    S.stack[S.stack.length - 1] = { id: "fin" }; pintarScr();
+  };
+  const sig = () => {
+    PL.i++;
+    if (PL.i >= pasos.length) return terminar();
+    const p = pasos[PL.i]; PL.t = p.seg;
+    fase.textContent = p.fase; sub.textContent = p.txt; cnt.textContent = p.seg;
+    orb.classList.toggle("rel", p.tipo === "r");
+    orb.style.transitionDuration = (p.seg <= 1 ? .35 : Math.min(p.seg, 2.5)) + "s";
+    orb.style.transform = p.tipo === "c" ? "scale(1.12)" : p.tipo === "r" ? "scale(.72)" : "scale(.9)";
+    if (p.tipo === "c") { beep(880); vib(p.seg <= 1 ? 60 : 180); } else if (p.tipo === "r") { beep(520); vib(40); } else beep(700, .2);
+    const prev = pasos[PL.i - 1];
+    if (p.tipo === "info" || p.tipo === "prep") hablar(p.fase === "Descanso" ? "Descanso. " + p.txt : p.fase + ". " + p.txt);
+    else if (p.seg > 1 && !(prev && prev.fase === p.fase)) hablar(p.fase);
+    else if (p.seg === 1 && p.tipo === "c" && !(prev && prev.seg === 1)) hablar(p.fase === "¡Pulso!" ? "Pulsos" : "Rápidos");
+  };
+  $("#pp", el).onclick = e => { PL.pausa = !PL.pausa; e.target.textContent = PL.pausa ? "Seguir" : "Pausa"; if (PL.pausa && window.speechSynthesis) speechSynthesis.cancel(); };
+  $("#sk", el).onclick = () => { PL.hecho += Math.max(0, PL.t); sig(); };
+  sig();
+  PL.iv = setInterval(() => {
+    if (!PL || PL.pausa) return;
+    PL.t--; PL.hecho++;
+    pb.style.width = Math.min(100, (PL.hecho / total) * 100) + "%";
+    if (PL.t <= 0) sig(); else cnt.textContent = PL.t;
+  }, 1000);
+}
+function iniciarRespira(el, m) {
+  detenerPlayer();
+  PL = { pausa: false }; wakeLock();
+  const seq = m.guiada, orb = $("#orb", el), cnt = $("#cnt", el), fase = $("#fase", el), sub = $("#sub", el);
+  let k = -1, t = 0, ciclo = 1;
+  const sig = () => {
+    k++; if (k >= seq.length) { k = 0; ciclo++; }
+    const [f, s] = seq[k]; t = s; fase.textContent = f; cnt.textContent = s; sub.textContent = "Ciclo " + ciclo;
+    orb.classList.toggle("rel", f === "Exhalá");
+    orb.style.transitionDuration = s + "s";
+    if (f === "Inhalá") orb.style.transform = "scale(1.15)"; else if (f === "Exhalá") orb.style.transform = "scale(.7)";
+    hablar(f); beep(f === "Inhalá" ? 700 : 520, .15);
+  };
+  orb.style.transform = "scale(.7)";
+  PL.to = setTimeout(() => { sig(); PL.iv = setInterval(() => { t--; if (t <= 0) sig(); else cnt.textContent = t; }, 1000); }, 600);
+  $("#fin", el).onclick = cerrar;
+}
+
+/* ===== Admin ===== */
+async function admin(el) {
+  const box = $("#adm", el);
+  if (DEMO) { box.innerHTML = `<div class="card"><p class="mut sm">En modo demo el panel no se conecta a la base.</p></div>`; return; }
+  const { data, error } = await sb.from("mf_miembros").select("*").order("creado_en", { ascending: false });
+  if (error) { box.innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
+  const act = data.filter(m => m.estado === "activo").length, usados = data.filter(m => m.user_id).length;
+  box.innerHTML = `<div class="stats"><div class="stat"><b>${data.length}</b><span>Miembros</span></div><div class="stat"><b>${act}</b><span>Activos</span></div><div class="stat"><b>${usados}</b><span>Ya entraron</span></div></div>
+  <div class="sec"><h2>Dar acceso</h2></div>
+  <form class="card" id="add"><div class="field"><label>Mail del comprador</label><input name="email" type="email" required></div>
+    <div class="field"><label>Número de pedido</label><input name="pedido" required></div>
+    <div class="field"><label>Nombre (opcional)</label><input name="nombre"></div><button class="btn">Habilitar</button></form>
+  <details class="acc"><summary>Carga masiva (pegar lista)</summary><div class="b"><p class="mut sm">Una línea por comprador: <b>mail, pedido, nombre</b></p>
+    <textarea id="bulk" rows="6" placeholder="juan@mail.com, 1024, Juan"></textarea><button class="btn sec2" id="bk2" style="margin-top:10px">Cargar lista</button></div></details>
+  <div class="sec"><h2>Miembros</h2></div><input id="fl" placeholder="Buscar por mail o pedido" style="margin-bottom:10px">
+  <div class="card" style="padding:8px 12px"><table class="table" id="tb"></table></div>`;
+  const pint = (f = "") => {
+    $("#tb", el).innerHTML = data.filter(m => !f || m.email.includes(f) || String(m.pedido || "").includes(f)).slice(0, 200).map(m => `<tr>
+      <td><b>${esc(m.email)}</b><div class="mut xs">#${esc(m.pedido || "-")} · ${esc(m.origen || "")} · ${m.user_id ? "✔ entró" : "sin activar"}${m.intentos >= 8 ? " · 🔒 bloqueado" : ""}</div></td>
+      <td style="text-align:right;white-space:nowrap">${m.estado === "activo" ? `<button class="pill r" data-rv="${esc(m.email)}">Quitar</button>` : `<button class="pill g" data-ra="${esc(m.email)}">Reactivar</button>`}
+      ${m.user_id ? `<button class="pill" data-rs="${esc(m.email)}" style="margin-top:4px">Clave</button>` : ""}${m.intentos >= 8 ? `<button class="pill d" data-ub="${esc(m.email)}">Desbloq.</button>` : ""}</td></tr>`).join("") || `<tr><td class="mut">Sin miembros todavía</td></tr>`;
+  };
+  pint();
+  $("#fl", el).oninput = e => pint(e.target.value.trim().toLowerCase());
+  const up = async rows => { const { error } = await sb.from("mf_miembros").upsert(rows.map(r => ({ ...r, email: r.email.toLowerCase().trim(), estado: "activo", origen: "manual" })), { onConflict: "email" }); if (error) toast(error.message); else { toast("Listo"); admin(el); } };
+  $("#add", el).onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); up([{ email: f.get("email"), pedido: f.get("pedido").trim(), nombre: f.get("nombre").trim() || null }]); };
+  $("#bk2", el).onclick = () => { const rows = $("#bulk", el).value.split("\n").map(l => l.split(/[,;\t]/).map(x => x.trim())).filter(c => c[0]?.includes("@")).map(c => ({ email: c[0], pedido: c[1] || null, nombre: c[2] || null })); if (rows.length) up(rows); };
+  const fn = async body => { const { data: s } = await sb.auth.getSession(); const r = await fetch(`${CFG.supabaseUrl}/functions/v1/gestion`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: `Bearer ${s.session.access_token}` }, body: JSON.stringify(body) }); return r.json(); };
+  box.onclick = async e => {
+    const b = e.target.closest("[data-rv],[data-ra],[data-rs],[data-ub]"); if (!b) return;
+    if (b.dataset.rv && confirm(`¿Quitar el acceso a ${b.dataset.rv}?`)) { await sb.from("mf_miembros").update({ estado: "revocado" }).eq("email", b.dataset.rv); admin(el); }
+    if (b.dataset.ra) { await sb.from("mf_miembros").update({ estado: "activo" }).eq("email", b.dataset.ra); admin(el); }
+    if (b.dataset.ub) { await fn({ accion: "desbloquear", email: b.dataset.ub }); admin(el); }
+    if (b.dataset.rs) { const p = prompt(`Nueva contraseña para ${b.dataset.rs} (mín. 8):`); if (p) { const j = await fn({ accion: "reset", email: b.dataset.rs, password: p }); toast(j.ok ? "Contraseña cambiada" : j.error); } }
+  };
+}
+
+/* ===== Arranque ===== */
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); window._bip = e; });
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+API.init().then(render).catch(e => { console.error(e); root.innerHTML = `<div class="login"><h1>No pudimos cargar</h1><p class="mut">Revisá tu conexión y recargá.</p><a class="btn wa" href="${waLink()}">Escribinos</a></div>`; });
+</script>
+</body>
+</html>
