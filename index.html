@@ -364,7 +364,7 @@ const API = {
     S.C = rows.app; S.R = rows.recetario || null; S.P = rows.pro || null;
     S.perfil = p.data || null; S.admin = !!a.data; S.extras = m.data?.extras || []; S.dias = m.data?.plan_dias || null;
     if (S.admin) S.diasVer = +localStorage.getItem("mf_dias") || 30;
-    if (S.admin) S.verComo = localStorage.getItem("mf_ver") || "pro";
+    if (S.admin) S.verComo = localStorage.getItem("mf_ver") || "todo";
     S.reg = {}; (r.data || []).forEach(x => S.reg[x.fecha] = x);
     S.tests = t.data || [];
   },
@@ -388,19 +388,19 @@ const API = {
   }
 };
 
-/* ===== Accesos: base, recetario, pro (pro incluye recetario) ===== */
+/* ===== Accesos: base, recetario y pro (premium) son independientes ===== */
 function tiene(sku) {
-  if (S.verComo) { if (S.verComo === "pro") return true; return S.verComo === sku; }
+  if (S.verComo) { if (S.verComo === "todo") return true; return S.verComo === sku; }
   const x = S.extras || [];
-  return x.includes("pro") || x.includes(sku);
+  return x.includes(sku);
 }
 const okRec = () => tiene("recetario") && !!S.R;
 const okPro = () => tiene("pro") && !!S.P;
 
 /* ===== Lógica del plan ===== */
-/* Días del plan comprado (7 / 30 / 90). Pro = 6 meses. null = sin tope */
+/* Días del plan comprado (7 / 30 / 90). Premium = 90 días. null = sin tope */
 function totalDias() {
-  if (okPro()) return Math.max(180, S.admin ? 0 : (S.dias || 0));
+  if (okPro()) return Math.max(90, S.admin ? 0 : (S.dias || 0));
   if (S.admin) return S.diasVer || 30;
   return S.dias || null;
 }
@@ -567,7 +567,7 @@ function vHoy() {
   <p class="mut sm" style="margin-bottom:16px">Nivel ${N.id} · ${esc(N.nombre)} · Semana ${semana()}${okPro() ? " · Premium" : ""}</p>
   ${vencido() ? `<div class="unlock"><div class="row">${ic("lock", "d")}<div class="grow"><h3 style="margin:0">Terminaron tus ${TD} días</h3><div class="mut sm">Tu progreso queda guardado. Sumá más días para seguir con las sesiones.</div></div></div>
     <button class="btn gold" style="margin-top:12px" data-go="extender">Desbloquear más días</button>
-    <button class="btn sec2" style="margin-top:8px" data-tab2="prem">${svg(IC.crown)} Ver Premium (6 meses)</button></div>` : ""}
+    <button class="btn sec2" style="margin-top:8px" data-tab2="prem">${svg(IC.crown)} Ver Premium (90 días)</button></div>` : ""}
   ${terminado ? `<div class="card gold"><h3>Ciclo completado</h3><p class="mut sm">Hacé el test en Progreso y arrancá un nuevo ciclo, idealmente un nivel más arriba. Lo que construiste se mantiene entrenando.</p><button class="btn" data-go="nuevociclo">Empezar nuevo ciclo</button></div>` : ""}
   ${vencido() ? "" : `<div class="card hi"><div class="row">
     <div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="52" stroke="#263055" stroke-width="10" fill="none"/>
@@ -600,12 +600,12 @@ function vPremium() {
   if (okPro()) return SCR.plan_pro();
   const T = S.C.tienda.pro;
   const perd = [
-    ["WhatsApp con el equipo", "Consultas 1 a 1 durante 6 meses", FOTO.soporte],
+    ["WhatsApp con el equipo", "Consultas 1 a 1 durante 90 días", FOTO.soporte],
     ["Niveles Avanzado y Élite", "Cuando el básico te quede corto", null, "sentadilla"],
     ["Protocolo de control", "Para durar más y manejar el momento", null, "respirar"],
     ["Guía para la pareja", "Cómo hablarlo y sumarla al plan", FOTO.noche],
-    ["Plan de 6 meses en 3 fases", "Fuerza, control y mantenimiento", FOTO.premium],
-    ["Recetario completo", "20 recetas más con foto", S.C.alimentacion.img]
+    ["Plan de 90 días en 3 fases", "Fuerza, control y mantenimiento", FOTO.premium],
+    ["Noche Firme y respiración", "Para llegar tranquilo al encuentro", FOTO.respira]
   ];
   const fila = (t, a, bb) => `<tr><td>${t}</td><td class="center">${a ? svg(IC.check) : "<span class='mut3'>—</span>"}</td><td class="center" style="color:var(--dor)">${bb ? svg(IC.check) : ""}</td></tr>`;
   return `<div class="hero" style="background-image:url('${safeUrl(FOTO.premium)}')"><div class="ov"><span class="badge-premium">${i("crown", "s")} Premium</span><h1 style="margin:8px 0 0">${esc(T.t)}</h1></div></div>
@@ -615,8 +615,8 @@ function vPremium() {
   <div class="sec"><h2>Básico vs Premium</h2></div>
   <div class="card" style="padding:8px 12px"><table class="table cmp"><tr><td></td><td class="center mut xs">Básico</td><td class="center xs" style="color:var(--dor)">Premium</td></tr>
     ${fila("Sesión guiada y niveles 1 y 2", 1, 1)}${fila("Menú, batidos y 6 recetas", 1, 1)}${fila("Respiraciones y test de firmeza", 1, 1)}
-    ${fila("Niveles 3 y 4", 0, 1)}${fila("Protocolo de control", 0, 1)}${fila("Guía para la pareja", 0, 1)}${fila("Recetario completo", 0, 1)}${fila("Plan de 6 meses", 0, 1)}${fila("WhatsApp con el equipo", 0, 1)}</table></div>
-  <div class="unlock"><div class="row"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único · 6 meses</span></div>
+    ${fila("Niveles 3 y 4", 0, 1)}${fila("Protocolo de control", 0, 1)}${fila("Guía para la pareja", 0, 1)}${fila("Plan de 90 días en 3 fases", 0, 1)}${fila("WhatsApp con el equipo", 0, 1)}</table></div>
+  <div class="unlock"><div class="row"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único · 90 días</span></div>
     <a class="btn gold" style="text-decoration:none;margin-top:12px" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.crown)} Pasarme a Premium</a>
     <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app.</p></div>`;
 }
@@ -771,7 +771,7 @@ const ventaRecetario = () => { const T = S.C.tienda.recetario; return `<div clas
   <ul class="ok"><li>20 recetas con foto, ingredientes y paso a paso</li><li>Platos argentinos de todos los días, sin productos raros</li><li>Queda en tu app para siempre</li></ul>
   <div class="row" style="margin:6px 0 12px"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único</span></div>
   <a class="btn gold" style="text-decoration:none" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.lock)} Desbloquear recetario</a>
-  <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app. También viene incluido en Premium.</p></div>`; };
+  <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app.</p></div>`; };
 const SCR = {
   receta: k => { const r = buscarReceta(k); if (!r) return "No encontrado"; return `<div class="hero" style="background-image:url('${safeUrl(r.img)}')"></div>
     <span class="pill g">${esc(r.tipo)}</span> <span class="pill">${svg(IC.clock)} ${r.min} min</span><h1 style="margin-top:10px">${esc(r.n)}</h1>
@@ -820,7 +820,7 @@ const SCR = {
       <a class="btn gold" style="text-decoration:none;margin-top:12px" href="${safeUrl(T.link)}" target="_blank" rel="noopener">${svg(IC.crown)} Pasarme a Premium</a>
       <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y se habilita solo en tu app.</p></div>`;
     const P = S.P;
-    return `<span class="badge-premium">${i("crown", "s")} Premium</span><h1 style="margin-top:12px">Tu plan de 6 meses</h1><p class="mut">Fuerza, control y mantenimiento, con seguimiento personal.</p>
+    return `<span class="badge-premium">${i("crown", "s")} Premium</span><h1 style="margin-top:12px">Tu plan de 90 días</h1><p class="mut">Fuerza, control y mantenimiento, con seguimiento personal.</p>
       <a class="btn" style="text-decoration:none;background:#1FAF55;margin:14px 0 6px" href="${waLink(P.whatsapp_txt)}" target="_blank" rel="noopener">${svg(IC.chat)} Escribir al equipo por WhatsApp</a>
       <p class="mut xs center">${esc(P.horario)}</p>
       <div class="sec"><h2>Las 3 fases</h2></div>
@@ -828,7 +828,7 @@ const SCR = {
       <div class="sec"><h2>Herramientas Pro</h2></div>
       <button class="list-btn" data-go="control">${ic("target", "d")}<div class="grow"><b>${esc(P.control.t)}</b><div class="mut sm">Para durar más</div></div>${chev}</button>
       <button class="list-btn" data-go="pareja">${ic("users", "d")}<div class="grow"><b>${esc(P.pareja.t)}</b><div class="mut sm">Para leer juntos</div></div>${chev}</button>
-      <button class="list-btn" data-go="recetario">${ic("chef", "d")}<div class="grow"><b>Recetario Firme</b><div class="mut sm">Incluido en tu plan</div></div>${chev}</button>
+      ${okRec() ? "" : `<button class="list-btn" data-go="recetario">${ic("chef", "d")}<div class="grow"><b>Recetario Firme</b><div class="mut sm">Complemento: 20 recetas más</div></div><span class="pill d">${svg(IC.lock)} ${esc(S.C.tienda.recetario.precio)}</span></button>`}
       <p class="mut sm" style="margin-top:10px">Los niveles Avanzado y Élite ya están habilitados en Entrenar.</p>`;
   },
   extender: () => { const T = S.C.tienda.extender, TD = totalDias(); return `<div class="hero sm" style="background-image:url('${safeUrl(FOTO.desafios)}')"></div>
@@ -837,7 +837,7 @@ const SCR = {
     <div class="unlock"><div class="row"><span class="pr">${esc(T.precio)}</span><span class="mut xs">pago único</span></div>
     <a class="btn gold" style="text-decoration:none;margin-top:12px" href="${safeUrl(T.link)}" target="_blank" rel="noopener">Desbloquear más días</a>
     <p class="mut xs center" style="margin:10px 0 0">Comprá con el mismo mail de tu cuenta y los días se suman solos.</p></div>
-    <button class="btn sec2" data-tab2="prem">${svg(IC.crown)} O pasate a Premium: 6 meses con seguimiento</button>`; },
+    <button class="btn sec2" data-tab2="prem">${svg(IC.crown)} O pasate a Premium: 90 días con seguimiento</button>`; },
   control: () => { const P = S.P?.control; if (!P || !okPro()) return SCR.plan_pro(); return `<h1>${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
     ${P.pasos.map(p => `<div class="card"><b>${esc(p.h)}</b><div class="mut sm">${esc(p.x)}</div></div>`).join("")}`; },
   pareja: () => { const P = S.P?.pareja; if (!P || !okPro()) return SCR.plan_pro(); return `<h1>${esc(P.t)}</h1><p class="mut">${esc(P.sub)}</p>
@@ -851,7 +851,7 @@ const SCR = {
     <div class="card"><div class="field"><label>Nombre</label><input id="pn" value="${esc(p.nombre)}"></div><button class="btn sec2" id="gn">Guardar nombre</button></div>
     <div class="card"><b>Sesión guiada</b>${[["sonido", "Sonido"], ["voz", "Voz que te guía"], ["vibracion", "Vibración (Android)"]].map(([k, t]) =>
       `<div class="row" style="justify-content:space-between;padding:8px 0"><span>${t}</span><button class="btn sm ${p[k] ? "" : "sec2"}" data-pref="${k}">${p[k] ? "Activado" : "Desactivado"}</button></div>`).join("")}</div>
-    ${S.admin ? `<div class="card"><b>Ver la app como</b><div class="mut xs">Solo admin: para revisar qué ve cada comprador.</div><div class="seg">${[["base", "Básico"], ["recetario", "+ Recetario"], ["pro", "Pro"]].map(([k, t]) => `<button data-ver="${k}" class="${S.verComo === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    ${S.admin ? `<div class="card"><b>Ver la app como</b><div class="mut xs">Solo admin: para revisar qué ve cada comprador.</div><div class="seg">${[["base", "Básico"], ["recetario", "Recetario"], ["pro", "Premium"], ["todo", "Todo"]].map(([k, t]) => `<button data-ver="${k}" class="${S.verComo === k ? "on" : ""}">${t}</button>`).join("")}</div>
       <div class="mut xs" style="margin-top:6px">Plan comprado (si no es Premium)</div><div class="seg">${[7, 30, 90].map(d => `<button data-dias="${d}" class="${S.diasVer === d ? "on" : ""}">${d === 7 ? "1 semana" : d === 30 ? "1 mes" : "3 meses"}</button>`).join("")}</div></div>` : ""}
     <button class="list-btn" data-go="instalar">${ic("phone")}<div class="grow"><b>Instalar como app</b><div class="mut sm">Ícono en tu pantalla de inicio</div></div>${chev}</button>
     <button class="list-btn" data-go="nuevociclo">${ic("refresh", "d")}<div class="grow"><b>Reiniciar plan</b><div class="mut sm">Volver al día 1, con el nivel que elijas</div></div>${chev}</button>
@@ -1025,7 +1025,7 @@ async function admin(el) {
   <form class="card" id="add"><div class="field"><label>Mail del comprador</label><input name="email" type="email" required></div>
     <div class="field"><label>Número de pedido</label><input name="pedido" required></div>
     <div class="field"><label>Nombre (opcional)</label><input name="nombre"></div>
-    <div class="field"><label>Qué compró</label><select name="extras"><option value="">Plan básico</option><option value="recetario">Básico + Recetario</option><option value="pro">Premium (incluye recetario)</option></select></div>
+    <div class="field"><label>Qué compró</label><select name="extras"><option value="">Plan básico</option><option value="recetario">Básico + Recetario</option><option value="pro">Premium (90 días)</option><option value="pro,recetario">Premium + Recetario</option></select></div>
     <div class="field"><label>Plan comprado</label><select name="dias"><option value="30">1 mes (30 días)</option><option value="7">1 semana (7 días)</option><option value="90">3 meses (90 días)</option></select></div>
     <button class="btn">Habilitar</button></form>
   <details class="acc"><summary>Carga masiva (pegar lista)</summary><div class="b"><p class="mut sm">Una línea por comprador: <b>mail, pedido, nombre</b></p>
@@ -1042,7 +1042,7 @@ async function admin(el) {
   pint();
   $("#fl", el).oninput = e => pint(e.target.value.trim().toLowerCase());
   const up = async rows => { const { error } = await sb.from("mf_miembros").upsert(rows.map(r => ({ ...r, email: r.email.toLowerCase().trim(), estado: "activo", origen: "manual" })), { onConflict: "email" }); if (error) toast(error.message); else { toast("Listo"); admin(el); } };
-  $("#add", el).onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); const ex = f.get("extras"); up([{ email: f.get("email"), pedido: f.get("pedido").trim(), nombre: f.get("nombre").trim() || null, extras: ex ? [ex] : [], plan_dias: +f.get("dias") }]); };
+  $("#add", el).onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); const ex = f.get("extras"); up([{ email: f.get("email"), pedido: f.get("pedido").trim(), nombre: f.get("nombre").trim() || null, extras: ex ? ex.split(",") : [], plan_dias: +f.get("dias") }]); };
   $("#bk2", el).onclick = () => { const rows = $("#bulk", el).value.split("\n").map(l => l.split(/[,;\t]/).map(x => x.trim())).filter(c => c[0]?.includes("@")).map(c => ({ email: c[0], pedido: c[1] || null, nombre: c[2] || null })); if (rows.length) up(rows); };
   const fn = async body => { const { data: s } = await sb.auth.getSession(); const r = await fetch(`${CFG.supabaseUrl}/functions/v1/gestion`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: `Bearer ${s.session.access_token}` }, body: JSON.stringify(body) }); return r.json(); };
   box.onclick = async e => {
