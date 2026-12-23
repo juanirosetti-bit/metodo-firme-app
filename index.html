@@ -409,20 +409,143 @@ function dibujarCuerpo(P, kegel = 0) {
   s += Lw(J.ho, J.coN, FC.piel, 11) + Lw(J.coN, J.muN, FC.piel, 10) + `<circle cx="${f(J.ho[0])}" cy="${f(J.ho[1])}" r="8" fill="${FC.rem}"/>`;
   return s;
 }
-function svgFig(P, kegel = 0) {
-  const silla = P.prop === "silla" ? `<g fill="#C9B6E4"><rect x="118" y="132" width="52" height="8" rx="4"/><rect x="122" y="140" width="6" height="36" rx="3"/><rect x="160" y="140" width="6" height="36" rx="3"/><rect x="114" y="84" width="7" height="54" rx="3.5"/></g>` : "";
-  return `<svg viewBox="0 0 320 200" class="fig2" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gpel"><stop offset="0" stop-color="#FF4D57" stop-opacity=".95"/><stop offset=".6" stop-color="#FF6B70" stop-opacity=".4"/><stop offset="1" stop-color="#FF6B70" stop-opacity="0"/></radialGradient></defs>
-  ${fondoFig()}<rect x="44" y="174" width="236" height="7" rx="3.5" fill="${FC.mat}"/><circle cx="44" cy="177.5" r="5" fill="#9478C6"/><g transform="translate(160 177) scale(.88) translate(-160 -177)">${silla}${dibujarCuerpo(P, kegel)}</g></svg>`;
+/* ===== Render v2 del personaje: formas con volumen, manos, zapatillas, cara, ropa y encuadre automático ===== */
+const dirv = a => [Math.cos(rad(a)), Math.sin(rad(a))];
+const F1 = n => n.toFixed(1);
+/* punto en un marco local: origen O, eje a (grados), lado s (+1/-1) */
+const loc = (O, a, s, u, v) => { const d = dirv(a), p = dirv(a + 90); return [O[0] + u * d[0] + v * s * p[0], O[1] + u * d[1] + v * s * p[1]]; };
+const pth = (pts, cerrar = true) => {
+  // curva suave (Catmull-Rom → Bézier) por los puntos
+  const n = pts.length; let d = `M${F1(pts[0][0])} ${F1(pts[0][1])}`;
+  for (let k = 0; k < (cerrar ? n : n - 1); k++) {
+    const p0 = pts[(k - 1 + n) % n], p1 = pts[k], p2 = pts[(k + 1) % n], p3 = pts[(k + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${F1(c1[0])} ${F1(c1[1])} ${F1(c2[0])} ${F1(c2[1])} ${F1(p2[0])} ${F1(p2[1])}`;
+  }
+  return d + (cerrar ? "Z" : "");
+};
+const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+/* extremidad con volumen: ancho en A, en B y panza del músculo (bA = desplaza la panza hacia un lado) */
+function miembro(A, B, wa, wb, bulge, color, ladoB = 0) {
+  const a = ang(A, B), L = dist(A, B), izq = [], der = [];
+  for (let k = 0; k <= 10; k++) {
+    const t = k / 10, w = wa + (wb - wa) * t, b = bulge * Math.sin(Math.PI * Math.min(1, t * 1.15));
+    izq.push(loc(A, a, 1, L * t, w + b * (1 + ladoB))); der.push(loc(A, a, 1, L * t, -(w + b * (1 - ladoB))));
+  }
+  const capB = [], capA = [];
+  for (let k = 1; k < 6; k++) { const q = -90 + 180 * k / 6; capB.push(loc(B, a + q, 1, wb, 0)); }
+  for (let k = 1; k < 6; k++) { const q = 90 + 180 * k / 6; capA.push(loc(A, a + q, 1, wa, 0)); }
+  return `<path d="${pth([...izq, ...capB.reverse(), ...der.reverse(), ...capA.reverse()], true)}" fill="${color}"/>`;
 }
-/* Imagen fija (para listas) */
+function ladoCara(ejeA, cara) { return Math.cos(rad(cara - (ejeA + 90))) >= 0 ? 1 : -1; }
+function cuerpoV2(P, kegel = 0) {
+  const J = esqueleto(P);
+  const sT = ladoCara(P.tor, P.cara), aT = P.tor, Lt = dist(J.c, J.ho) + 4;
+  const T = (u, v) => loc(J.c, aT, sT, u * Lt, v);
+  let s = "";
+  // ---- lado lejano (más oscuro)
+  const piel2 = FC.piel2, sho2 = FC.sho2;
+  s += brazo(J.ho, J.coF, J.muF, piel2, true);
+  s += pierna2(J, "F", piel2, sho2, "#2A2C35");
+  // ---- torso: piel, musculosa y short
+  const pz = P.panza || 0;
+  const torsoPiel = [T(0, -14), T(.35, -12.5), T(.75, -15.5), T(.95, -13.5), T(1.04, -5), T(1.04, 6), T(.95, 15), T(.75, 17), T(.45, 14.5 + 4 * pz), T(.15, 15), T(0, 14.5)];
+  s += `<path d="${pth(torsoPiel)}" fill="${FC.piel}"/>`;
+  const rem = [T(.3, -13.6), T(.6, -14.8), T(.8, -16), T(.94, -12.5), T(.98, -8), T(.9, -3.5), T(.93, 4.5), T(.99, 9), T(.93, 15.6), T(.75, 17.8), T(.5, 15.6 + 4.4 * pz), T(.3, 15.8)];
+  s += `<path d="${pth(rem)}" fill="${FC.rem}"/>`;
+  s += `<path d="${pth([T(.32, -13.4), T(.62, -14.4), T(.86, -14.8), T(.7, -10.5), T(.4, -9.5)])}" fill="${FC.rem2}" opacity=".5"/>`;
+  s += `<path d="${pth([T(.55, 10), T(.8, 13), T(.86, 15.5), T(.7, 16.6), T(.52, 14.6)], true)}" fill="#5BB0E6" opacity=".35"/>`;
+  s += `<path d="${pth([T(-.02, -12.5), T(.37, -13.2), T(.38, 14.2 + 3 * pz), T(.2, 14.2), T(-.02, 13)])}" fill="${FC.sho}"/>`;
+  // ---- zona que se entrena
+  if (kegel > 0) { const g = T(.02, 7); s += `<circle cx="${F1(g[0])}" cy="${F1(g[1])}" r="${F1(10 + 13 * kegel)}" fill="url(#gpel)" opacity="${F1(.3 + .7 * kegel)}"/>`; }
+  // ---- cuello y cabeza
+  const cuB = loc(J.cu, P.cab, 1, 2, 0);
+  s += miembro(T(.96, 1), cuB, 5.2, 4.8, 0, FC.piel2);
+  s += cabeza(J.ca, P.cab, P.cara);
+  // ---- lado cercano
+  s += pierna2(J, "N", FC.piel, FC.sho, FC.zap);
+  s += brazo(J.ho, J.coN, J.muN, FC.piel, false);
+  return s;
+}
+function brazo(H, C, M, piel, lejos) {
+  let s = miembro(H, C, 6.2, 4.6, 1.3, piel) + miembro(C, M, 4.6, 3.4, 1, piel);
+  const a = ang(C, M), m1 = loc(M, a, 1, 2.5, 0);
+  s += `<ellipse cx="${F1(m1[0])}" cy="${F1(m1[1])}" rx="5.4" ry="4.2" transform="rotate(${F1(a)} ${F1(m1[0])} ${F1(m1[1])})" fill="${piel}"/>`;
+  const pulgar = loc(M, a - 40, 1, 4.5, 0);
+  s += `<circle cx="${F1(pulgar[0])}" cy="${F1(pulgar[1])}" r="2" fill="${piel}"/>`;
+  if (!lejos) { const sh = loc(H, ang(H, C), 1, 0, 0); s += `<circle cx="${F1(sh[0])}" cy="${F1(sh[1])}" r="6.6" fill="${piel}"/>`; }
+  return s;
+}
+function pierna2(J, L, piel, sho, zap) {
+  const R = J["ro" + L], To = J["to" + L], D = J["d" + L];
+  let s = miembro(J.c, R, 9.6, 6.6, 1.2, piel) + miembro(R, To, 6.4, 4.1, 1.8, piel, -.6);
+  // pierna del short
+  const m = [J.c[0] + (R[0] - J.c[0]) * .55, J.c[1] + (R[1] - J.c[1]) * .55];
+  s += miembro(J.c, m, 9.4, 8.4, .3, sho);
+  // zapatilla en el marco del pie
+  const a = ang(To, D), sp = dirv(a + 90)[1] >= -0.05 ? 1 : -1, Z = (u, v) => loc(To, a, sp, u, v);
+  const zap1 = [Z(-6, 2.5), Z(-6.5, -5), Z(-2.5, -8.5), Z(4, -7.5), Z(11, -5.5), Z(17.5, -2.8), Z(19, 1.5), Z(17, 4), Z(-5, 4)];
+  s += `<path d="${pth(zap1)}" fill="${zap}"/>`;
+  s += `<path d="${pth([Z(-6.2, 2.2), Z(18.6, 1.6), Z(17.6, 4.6), Z(-5.4, 4.8)])}" fill="${FC.suela}"/>`;
+  s += `<path d="${pth([Z(-1, -6.5), Z(6, -6.8), Z(5, -4.5), Z(-1.5, -4)])}" fill="${FC.rem}"/>`;
+  return s;
+}
+function cabeza(C, aCab, cara) {
+  const s = ladoCara(aCab, cara), H = (u, v) => loc(C, aCab, s, u * 1.1, v * 1.1);
+  let o = "";
+  const craneo = [H(11.5, 1), H(10, 7), H(5.5, 10.2), H(2, 10.8), H(.5, 13), H(-1.6, 10.8), H(-4, 10.4), H(-7.6, 9), H(-10.6, 5.5), H(-10.4, 1), H(-8, -4), H(-3, -10.5), H(4, -11.5), H(9.5, -7)];
+  o += `<path d="${pth(craneo)}" fill="${FC.piel}"/>`;
+  const pelo = [H(12.4, 3.5), H(11.5, 8), H(8.4, 9.4), H(8.8, 5), H(7, 2.5), H(4.5, -1.5), H(2.5, -4.5), H(-2, -6.5), H(-6.5, -6.8), H(-6, -11.2), H(0, -13), H(7, -12.2), H(11.8, -6)];
+  o += `<path d="${pth(pelo)}" fill="${FC.pelo}"/>`;
+  const oreja = H(.5, -3.5); o += `<ellipse cx="${F1(oreja[0])}" cy="${F1(oreja[1])}" rx="3.6" ry="2.6" transform="rotate(${F1(aCab)} ${F1(oreja[0])} ${F1(oreja[1])})" fill="${FC.piel2}"/>`;
+  const ojo = H(2.6, 6.6); o += `<circle cx="${F1(ojo[0])}" cy="${F1(ojo[1])}" r="1.25" fill="#3A2418"/>`;
+  const c1 = H(5.4, 4.6), c2 = H(5.6, 8.6); o += `<path d="M${F1(c1[0])} ${F1(c1[1])} L${F1(c2[0])} ${F1(c2[1])}" stroke="${FC.pelo}" stroke-width="1.3" stroke-linecap="round"/>`;
+  const b1 = H(-4.6, 8.4), b2 = H(-4.4, 10.2); o += `<path d="M${F1(b1[0])} ${F1(b1[1])} L${F1(b2[0])} ${F1(b2[1])}" stroke="#C97F63" stroke-width="1.2" stroke-linecap="round"/>`;
+  return o;
+}
+/* Encuadre: caja que contiene todos los cuadros del ejercicio, en 16:10, con el piso abajo */
+const CAJA = {};
+function cajaDe(clave) {
+  if (CAJA[clave]) return CAJA[clave];
+  const S0 = SEQ[clave] || SEQ.lentos; let x0 = 1e9, x1 = -1e9, y0 = 1e9;
+  S0.k.forEach(([p]) => { const J = esqueleto(PZ[p]); for (const k in J) { x0 = Math.min(x0, J[k][0] - 16); x1 = Math.max(x1, J[k][0] + 18); y0 = Math.min(y0, J[k][1] - 16); } });
+  if (PZ[S0.k[0][0]].prop === "silla") x0 = Math.min(x0, 108);
+  const suelo = 178;
+  let h = Math.max((suelo - y0) / .88, (x1 - x0 + 24) / 1.6), w = h * 1.6;
+  const cx = (x0 + x1) / 2;
+  return (CAJA[clave] = { x: cx - w / 2, y: suelo + h * .1 - h, w, h });
+}
+function fondoV2(B) {
+  const L = FC.linea, k = B.w / 320, X = f => B.x + f * B.w, Y = f => B.y + f * B.h, sw = 2 * k;
+  return `<rect x="${F1(B.x)}" y="${F1(B.y)}" width="${F1(B.w)}" height="${F1(B.h)}" fill="${FC.fondo}"/>
+  <rect x="${F1(B.x)}" y="178" width="${F1(B.w)}" height="${F1(B.y + B.h - 178)}" fill="#F3E4D3"/>
+  <g stroke="${L}" stroke-width="${F1(sw)}" fill="none" stroke-linecap="round" opacity=".9">
+    <rect x="${F1(X(.06))}" y="${F1(Y(.08))}" width="${F1(B.w * .17)}" height="${F1(B.h * .34)}" rx="${F1(3 * k)}"/><line x1="${F1(X(.145))}" y1="${F1(Y(.08))}" x2="${F1(X(.145))}" y2="${F1(Y(.42))}"/><line x1="${F1(X(.06))}" y1="${F1(Y(.25))}" x2="${F1(X(.23))}" y2="${F1(Y(.25))}"/>
+    <rect x="${F1(X(.76))}" y="${F1(Y(.06))}" width="${F1(B.w * .19)}" height="${F1(B.h * .36)}" rx="${F1(3 * k)}"/><line x1="${F1(X(.855))}" y1="${F1(Y(.06))}" x2="${F1(X(.855))}" y2="${F1(Y(.42))}"/><line x1="${F1(X(.76))}" y1="${F1(Y(.24))}" x2="${F1(X(.95))}" y2="${F1(Y(.24))}"/>
+    <line x1="${F1(X(.5))}" y1="${F1(B.y)}" x2="${F1(X(.5))}" y2="${F1(Y(.1))}"/><path d="M${F1(X(.45))} ${F1(Y(.17))} q${F1(B.w * .05)} ${F1(-B.h * .1)} ${F1(B.w * .1)} 0 z"/>
+    <path d="M${F1(X(.915))} ${F1(Y(.75))} q${F1(-B.w * .03)} ${F1(-B.h * .14)} ${F1(B.w * .012)} ${F1(-B.h * .22)} q${F1(B.w * .04)} ${F1(B.h * .09)} ${F1(-B.w * .012)} ${F1(B.h * .22)}"/><rect x="${F1(X(.89))}" y="${F1(Y(.75))}" width="${F1(B.w * .06)}" height="${F1(178 - Y(.75))}" rx="${F1(3 * k)}"/>
+  </g>`;
+}
+function svgFig(P, kegel = 0, clave = "lentos") {
+  const B = cajaDe(clave), J = esqueleto(P);
+  let xs = [], silla = "";
+  for (const k in J) xs.push(J[k][0]);
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2, mw = Math.max(...xs) - Math.min(...xs);
+  if (P.prop === "silla") silla = `<g fill="#C9B6E4"><rect x="112" y="${F1(J.c[1] + 9)}" width="56" height="8" rx="4"/><rect x="116" y="${F1(J.c[1] + 17)}" width="6" height="${F1(178 - J.c[1] - 17)}" rx="3"/><rect x="158" y="${F1(J.c[1] + 17)}" width="6" height="${F1(178 - J.c[1] - 17)}" rx="3"/><rect x="108" y="${F1(J.c[1] - 44)}" width="7" height="${F1(57)}" rx="3.5"/></g>`;
+  const matX = B.x + B.w * .08, matW = B.w * .84;
+  return `<svg viewBox="${F1(B.x)} ${F1(B.y)} ${F1(B.w)} ${F1(B.h)}" class="fig2" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gpel"><stop offset="0" stop-color="#FF3B47" stop-opacity=".95"/><stop offset=".55" stop-color="#FF6B70" stop-opacity=".45"/><stop offset="1" stop-color="#FF6B70" stop-opacity="0"/></radialGradient></defs>
+  ${fondoV2(B)}<rect x="${F1(matX)}" y="176" width="${F1(matW)}" height="5" rx="2.5" fill="${FC.mat}"/><ellipse cx="${F1(matX)}" cy="178.5" rx="3.6" ry="4.2" fill="#9478C6"/>
+  <ellipse cx="${F1(mx)}" cy="177" rx="${F1(mw * .5)}" ry="3.2" fill="#5B3F7A" opacity=".18"/>${silla}${cuerpoV2(P, kegel)}</svg>`;
+}
 function figura(clave, pelvis = false) {
-  const S0 = SEQ[clave] || SEQ[{ acostado: "lentos", sentado: "ascensor", parado: "parado", puente: "puente", caminata: "cardio", respirar: "respiracion", sentadilla: "sentadilla", estocada: "estocada", plancha: "plancha", mariposa: "mariposa", puente_una: "puente_una" }[clave]] || SEQ.lentos;
+  const alias = { acostado: "lentos", sentado: "ascensor", caminata: "cardio", respirar: "respiracion" };
+  const k = SEQ[clave] ? clave : alias[clave] || clave, S0 = SEQ[k] || SEQ.lentos;
   const ult = S0.k[S0.k.length - 1][0];
-  return svgFig(PZ[ult], pelvis || S0.kegel ? .8 : 0);
+  return svgFig(PZ[ult], pelvis || S0.kegel ? .8 : 0, SEQ[k] ? k : "lentos");
 }
-/* Animación: devuelve un objeto con stop() y set(kegel) para sincronizar la zona con el cronómetro */
 function animarFig(cont, clave) {
-  const S0 = SEQ[clave] || SEQ.lentos, K = S0.k;
+  const S0 = SEQ[clave] || SEQ.lentos, K = S0.k, ck = SEQ[clave] ? clave : "lentos";
   const tot = K.reduce((a, k) => a + k[1], 0);
   const st = { kegel: S0.kegel ? .15 : 0, objetivo: S0.kegel ? .15 : 0, vivo: true, t0: performance.now(), pausa: false, tp: 0 };
   let ultimo = 0;
@@ -430,8 +553,7 @@ function animarFig(cont, clave) {
     if (!st.vivo) return;
     if (!document.body.contains(cont)) { st.vivo = false; return; }
     if (now - ultimo > 33) {
-      ultimo = now;
-      let P;
+      ultimo = now; let P;
       if (K.length === 1) P = PZ[K[0][0]];
       else {
         const t = st.pausa ? st.tp : ((now - st.t0) / 1000) % tot; let acc = 0, idx = 0;
@@ -440,16 +562,12 @@ function animarFig(cont, clave) {
         P = mezcla(PZ[K[idx][0]], PZ[K[(idx + 1) % K.length][0]], ease(Math.min(1, u * 1.6)));
       }
       st.kegel += (st.objetivo - st.kegel) * .25;
-      cont.innerHTML = svgFig(P, S0.kegel ? st.kegel : 0);
+      cont.innerHTML = svgFig(P, S0.kegel ? st.kegel : 0, ck);
     }
     requestAnimationFrame(cuadro);
   };
   requestAnimationFrame(cuadro);
-  return {
-    stop() { st.vivo = false; },
-    set(v) { st.objetivo = v; },
-    pausar(p) { if (p) { st.tp = ((performance.now() - st.t0) / 1000) % tot; st.pausa = true; } else { st.t0 = performance.now() - st.tp * 1000; st.pausa = false; } }
-  };
+  return { stop() { st.vivo = false; }, set(v) { st.objetivo = v; }, pausar(p) { if (p) { st.tp = ((performance.now() - st.t0) / 1000) % tot; st.pausa = true; } else { st.t0 = performance.now() - st.tp * 1000; st.pausa = false; } } };
 }
 const FIGMAP = { lentos: ["acostado", 1], rapidos: ["acostado", 1], ascensor: ["sentado", 1], pulsos: ["acostado", 1], parado: ["parado", 1], respiracion: ["respirar", 0], puente: ["puente", 0], puente_kegel: ["puente", 1], puente_una: ["puente_una", 0], mariposa: ["mariposa", 0], sentadilla: ["sentadilla", 0], sentadilla_kegel: ["sentadilla", 1], estocada: ["estocada", 0], plancha: ["plancha", 0], relajacion: ["acostado", 0], cardio: ["caminata", 0] };
 
